@@ -7,12 +7,13 @@
 
   var SPONSOR_CONFIG = {
     enabled: true,
-    badge: 'SPONSORED',
-    title: 'พื้นที่โฆษณาสำหรับเว็บของคุณ (ตัวอย่าง)',
-    description: 'ใส่ชื่อร้าน โปรโมชั่น หรือรายละเอียดสินค้าเพื่อโปรโมตให้ผู้ที่มาซ้อมสอบเห็นได้ทันที',
-    ctaText: 'เยี่ยมชมเว็บไซต์ →',
-    url: '#',
-    imageUrl: '' // ใส่ URL หรือ path รูปโลโก้/สินค้า เช่น 'assets/img/shop-logo.png'
+    badge: 'STATESIDE THAILAND · USA → THAILAND',
+    title: 'Stateside Secondhand Finder — ฝากหาของมือสอง & ส่งของจากอเมริกากลับไทย',
+    description: 'ตามหาเบส กีตาร์ กล้อง Sony, Nikon, Canon และของสะสมวินเทจจาก eBay & Reverb หรือสั่งซื้อเองแล้วฝากส่งกลับไทยก็ได้',
+    ctaText: 'ฝากหาของ / ดูเว็บ ↗',
+    url: 'https://statesidethailand.com/?utm_source=openbot',
+    imageUrl: 'assets/img/stateside-cover.webp',
+    imageAlt: 'Stateside Secondhand Finder — เบส กีตาร์ กล้อง และของสะสมบนโต๊ะไม้'
   };
 
   function createSponsorCard(cfg) {
@@ -32,7 +33,9 @@
     if (cfg.imageUrl) {
       var img = document.createElement('img');
       img.src = cfg.imageUrl;
-      img.alt = cfg.title || 'Sponsor';
+      img.alt = cfg.imageAlt || cfg.title || 'Sponsor';
+      img.loading = 'lazy';
+      img.decoding = 'async';
       media.appendChild(img);
     } else {
       media.textContent = '🛍️';
