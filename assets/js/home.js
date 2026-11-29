@@ -4,41 +4,124 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   renderLicenseGrid();
+  initSampleExam();
   initSupportModal();
 });
 
+const LINE_ICONS = {
+  c: `<svg viewBox="0 0 64 36" width="56" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M8 23h48v-5c0-2-1.5-3.5-4-4l-7-1.2-6-6.8H21l-7 6.8-4 1.2c-1.5.5-2 1.8-2 3.5V23z"/>
+        <circle cx="18" cy="24" r="4.5" fill="#fff"/>
+        <circle cx="46" cy="24" r="4.5" fill="#fff"/>
+      </svg>`,
+  m1: `<svg viewBox="0 0 64 36" width="56" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="15" cy="24" r="6"/>
+        <circle cx="49" cy="24" r="6"/>
+        <path d="M15 24l9-9h10l6 9M27 15l-3-5h-5M39 10h6l4 14"/>
+      </svg>`,
+  other: `<svg viewBox="0 0 64 36" width="56" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="6" y="7" width="32" height="17" rx="2"/>
+        <path d="M38 12h11l7 6v6H38V12z"/>
+        <circle cx="16" cy="25" r="4" fill="#fff"/>
+        <circle cx="48" cy="25" r="4" fill="#fff"/>
+      </svg>`,
+};
+
+function buildCanvaCard(lic, isPrimary) {
+  const anyAvailable = Object.values(lic.modes).some(m => m.available && m.url);
+  const card = document.createElement('a');
+  card.className = 'license-card-canva' + (isPrimary ? ' is-featured' : '');
+  card.href = `license.html?type=${lic.id}`;
+  card.setAttribute('role', 'listitem');
+  card.setAttribute('aria-label', lic.name);
+
+  const iconSvg = LINE_ICONS[lic.id] || `<span style="font-size:1.7rem">${lic.icon}</span>`;
+  const shortName = lic.name.replace(/^[^—]+— /, '');
+
+  card.innerHTML = `
+    <div class="lcc-icon">${iconSvg}</div>
+    <div class="lcc-code">${lic.code}</div>
+    <div class="lcc-name">${shortName}</div>
+    <div class="lcc-footer">
+      <span class="lcc-status ${anyAvailable ? 'is-ready' : 'is-soon'}">
+        ${anyAvailable ? 'พร้อมใช้งาน' : 'เร็ว ๆ นี้'}
+      </span>
+      <span class="lcc-chevron" aria-hidden="true">›</span>
+    </div>
+  `;
+  return card;
+}
+
 function renderLicenseGrid() {
   const grid = document.getElementById('license-grid');
+  const extraGrid = document.getElementById('license-grid-extra');
   if (!grid) return;
 
-  LICENSE_TYPES.forEach(lic => {
-    const anyAvailable = Object.values(lic.modes).some(m => m.available && m.url);
-    const card = document.createElement('a');
-    card.className = 'license-card';
-    card.href = `license.html?type=${lic.id}`;
-    card.setAttribute('role', 'listitem');
-    card.setAttribute('aria-label', lic.name);
-    card.style.setProperty('--card-color', lic.color);
+  const classC = LICENSE_TYPES.find(l => l.id === 'c');
+  const classM1 = LICENSE_TYPES.find(l => l.id === 'm1');
+  const others = LICENSE_TYPES.filter(l => l.id !== 'c' && l.id !== 'm1');
 
-    card.innerHTML = `
-      <div class="license-card-top"></div>
-      <div class="license-card-body">
-        <div class="license-card-icon">${lic.icon}</div>
-        <div class="license-card-code">${lic.code}</div>
-        <div class="license-card-name">${lic.name.replace(/^[^—]+— /, '')}</div>
-        <div class="license-card-desc">${lic.desc}</div>
-        <div class="license-card-footer">
-          <span class="license-card-status ${anyAvailable ? 'status-available' : 'status-soon'}">
-            ${anyAvailable ? 'พร้อมใช้งาน' : 'เร็ว ๆ นี้'}
-          </span>
-          <svg class="license-card-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </div>
+  if (classC) grid.appendChild(buildCanvaCard(classC, true));
+  if (classM1) grid.appendChild(buildCanvaCard(classM1, false));
+
+  if (others.length > 0 && extraGrid) {
+    const moreCard = document.createElement('button');
+    moreCard.type = 'button';
+    moreCard.className = 'license-card-canva lcc-more-btn';
+    moreCard.setAttribute('aria-expanded', 'false');
+    moreCard.innerHTML = `
+      <div class="lcc-icon">${LINE_ICONS.other}</div>
+      <div class="lcc-code">หมวดอื่น ๆ</div>
+      <div class="lcc-name">ใบขับขี่ประเภทอื่น</div>
+      <div class="lcc-footer">
+        <span class="lcc-status is-soon">เร็ว ๆ นี้</span>
+        <span class="lcc-chevron" aria-hidden="true">›</span>
       </div>
     `;
-    grid.appendChild(card);
+    moreCard.addEventListener('click', () => {
+      const collapsed = extraGrid.classList.toggle('is-collapsed');
+      moreCard.setAttribute('aria-expanded', String(!collapsed));
+    });
+    grid.appendChild(moreCard);
+
+    others.forEach(lic => extraGrid.appendChild(buildCanvaCard(lic, false)));
+  }
+}
+
+function initSampleExam() {
+  const card = document.getElementById('sample-exam-card');
+  if (!card) return;
+  const choices = card.querySelectorAll('.sample-choice');
+  const expBox = document.getElementById('sample-explanation');
+
+  choices.forEach(btn => {
+    btn.addEventListener('click', () => {
+      choices.forEach(c => {
+        c.classList.remove('is-correct', 'is-wrong');
+        const oldCheck = c.querySelector('.sample-check');
+        if (oldCheck) oldCheck.remove();
+      });
+
+      const isRight = btn.dataset.correct === 'true';
+      if (isRight) {
+        btn.classList.add('is-correct');
+        const chk = document.createElement('span');
+        chk.className = 'sample-check';
+        chk.textContent = '✓';
+        btn.appendChild(chk);
+      } else {
+        btn.classList.add('is-wrong');
+        const correctBtn = card.querySelector('.sample-choice[data-correct="true"]');
+        if (correctBtn) {
+          correctBtn.classList.add('is-correct');
+          const chk = document.createElement('span');
+          chk.className = 'sample-check';
+          chk.textContent = '✓';
+          correctBtn.appendChild(chk);
+        }
+      }
+      if (expBox) expBox.style.display = 'block';
+    });
   });
 }
 
