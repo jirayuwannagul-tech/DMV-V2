@@ -111,8 +111,8 @@
 
   /* ── 3. GOOGLE ADSENSE CONFIG ───────────────────────────────────────── */
   var ADSENSE_CONFIG = {
-    enabled: false,
-    publisherId: '',
+    enabled: true,
+    publisherId: 'ca-pub-7182598237675011',
     autoAds: true,
     slots: {
       'home-bottom': '',
