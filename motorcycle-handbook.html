@@ -363,15 +363,27 @@
     <div class="handbook-hero">
       <h1 id="mhb-hero-title">California Motorcycle Handbook (DL 600M)</h1>
       <p id="mhb-hero-sub">Key 8-chapter study summary based on the official California Motorcycle Handbook (DL 600M)</p>
+      <a id="mhb-official-link" href="https://www.dmv.ca.gov/portal/handbook/motorcycle-handbook/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#dbeafe;font-size:.84rem;font-weight:600;text-decoration:underline;">Official California DMV Handbook ↗</a>
     </div>
 
-    <div id="mhb-en-notice" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:16px 20px;margin-bottom:22px;color:#0b3b8c;font-size:.92rem;line-height:1.55;">
-      <strong data-i18n="hb.notice.title">Official California DMV Handbook:</strong>
-      <span data-i18n="hb.notice.body">The audio study guide below is our Thai-narrated summary. Read the official California DMV Handbook in your language here:</span>
-      <a href="https://www.dmv.ca.gov/portal/handbook/motorcycle-handbook/" target="_blank" rel="noopener noreferrer" style="color:#0057ff;font-weight:700;text-decoration:underline;" data-i18n="hb.notice.link">Official California DMV Handbooks ↗</a>
-      — <a href="motorcycle.html" style="color:#0057ff;font-weight:700;text-decoration:underline;" data-i18n="hb.notice.practice">Start Practice Questions in Your Language →</a>
+    <div id="mhb-i18n-wrap" style="display:none;">
+      <div class="tts-toolbar" role="region" aria-label="Audio handbook reader">
+        <button type="button" class="tts-all-btn" id="mhb-i18n-all">🔊 Read All</button>
+        <button type="button" class="tts-stop-btn" id="mhb-i18n-stop" hidden>⏹ Stop</button>
+        <label class="tts-speed-label" id="mhb-i18n-speed-label" for="mhb-i18n-speed">Speed:</label>
+        <select class="tts-speed-select" id="mhb-i18n-speed">
+          <option value="0.75">0.75×</option>
+          <option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option>
+          <option value="1.5">1.5×</option>
+          <option value="2">2×</option>
+        </select>
+        <span class="tts-status" id="mhb-i18n-status">Ready to read aloud</span>
+      </div>
+      <div id="mhb-i18n-content"></div>
     </div>
 
+    <div id="mhb-thai-wrap">
     <div class="tts-toolbar" role="region" aria-label="ตัวเล่นเสียงบรรยายคู่มือ">
       <button type="button" class="tts-all-btn" id="tts-all-btn">🔊 อ่านทั้งหมด</button>
       <button type="button" class="tts-stop-btn" id="tts-stop-btn" hidden>⏹ หยุด</button>
@@ -531,40 +543,101 @@
       <li>เมื่อจอดริมขอบทาง ให้จอดทำมุม 45 ถึง 90 องศาโดยเอาล้อหลังชิดขอบถนน เข้าเกียร์ 1 ไว้ และวางแผ่นรองขาตั้งหากพื้นนิ่มหรือร้อนจัด</li>
     </ul>
   </section>
+    </div><!-- /#mhb-thai-wrap -->
 
 
     <div class="community-inline-bar" data-community-bar>
-      <a href="community.html" class="cbar-fallback-link">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 Share your exam result / cheer on the creator &amp; read all reviews →</a>
     </div>
 
-    <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="พื้นที่โฆษณา"></div>
+    <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="Sponsored" data-i18n-attr="aria-label:ad.label"></div>
 
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — 6 Languages | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
     <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
 
   <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/handbook-i18n.js"></script>
   <script>
     (function () {
-      function syncMotoHandbookLang() {
-        var isTh = typeof I18N !== 'undefined' && I18N.isThai();
-        var notice = document.getElementById('mhb-en-notice');
-        if (notice) notice.style.display = isTh ? 'none' : 'block';
+      var thaiWrap = document.getElementById('mhb-thai-wrap');
+      var i18nWrap = document.getElementById('mhb-i18n-wrap');
+      var i18nContent = document.getElementById('mhb-i18n-content');
+      var allBtn = document.getElementById('mhb-i18n-all');
+      var stopBtn = document.getElementById('mhb-i18n-stop');
+      var statusEl = document.getElementById('mhb-i18n-status');
+      var speedLabel = document.getElementById('mhb-i18n-speed-label');
+      var speedSelect = document.getElementById('mhb-i18n-speed');
+      var officialLink = document.getElementById('mhb-official-link');
+      var renderToken = 0;
+
+      var speechCtrl = DMVHandbookI18n.createSpeechController({
+        onStateChange: function (st) {
+          var lang = I18N.getLanguage();
+          stopBtn.hidden = !st.playing;
+          allBtn.textContent = st.playing ? DMVHandbookI18n.ui('reading', lang) : DMVHandbookI18n.ui('readAll', lang);
+          statusEl.textContent = st.status;
+        }
+      });
+
+      speedSelect.addEventListener('change', function (e) { speechCtrl.setRate(e.target.value); });
+      allBtn.addEventListener('click', function () {
+        if (speechCtrl.isPlaying()) speechCtrl.stop();
+        else speechCtrl.playFrom(0, true);
+      });
+      stopBtn.addEventListener('click', function () { speechCtrl.stop(); });
+
+      async function syncMotoHandbookLang() {
+        var myToken = ++renderToken;
+        var lang = typeof I18N !== 'undefined' ? I18N.getLanguage() : 'en';
+        speechCtrl.stop();
+        var thStop = document.getElementById('tts-stop-btn');
+        if (thStop) try { thStop.click(); } catch (_) {}
+
+        if (officialLink) officialLink.textContent = DMVHandbookI18n.ui('officialRef', lang);
+        speedLabel.textContent = DMVHandbookI18n.ui('speed', lang);
+        stopBtn.textContent = DMVHandbookI18n.ui('stop', lang);
+        allBtn.textContent = DMVHandbookI18n.ui('readAll', lang);
+        statusEl.textContent = DMVHandbookI18n.ui('ready', lang);
+
         var t = document.getElementById('mhb-hero-title');
         var s = document.getElementById('mhb-hero-sub');
         var b = document.getElementById('mhb-back-link');
-        if (t) t.textContent = isTh ? 'คู่มือผู้ขับขี่มอเตอร์ไซค์ California' : 'California Motorcycle Handbook (DL 600M)';
-        if (s) s.textContent = isTh
-          ? 'สรุปเนื้อหาสำคัญ 8 บทจาก California Motorcycle Handbook (DL 600M) พร้อมเสียงบรรยาย AI'
-          : 'Key 8-chapter study summary based on the official California Motorcycle Handbook (DL 600M)';
-        if (b) b.textContent = isTh ? '← หมวดมอเตอร์ไซค์' : '← Class M1';
+        if (b) b.textContent = I18N.t('nav.back.category');
+
+        if (lang === 'th') {
+          if (thaiWrap) thaiWrap.style.display = 'block';
+          if (i18nWrap) i18nWrap.style.display = 'none';
+          if (t) t.textContent = 'คู่มือผู้ขับขี่มอเตอร์ไซค์ California';
+          if (s) s.textContent = 'สรุปเนื้อหาสำคัญ 8 บทจาก California Motorcycle Handbook (DL 600M) พร้อมเสียงบรรยาย AI';
+          document.title = 'คู่มือผู้ขับขี่มอเตอร์ไซค์ California — ฉบับภาษาไทย';
+          return;
+        }
+
+        if (thaiWrap) thaiWrap.style.display = 'none';
+        if (i18nWrap) i18nWrap.style.display = 'block';
+        if (t) t.textContent = DMVHandbookI18n.ui('loading', lang);
+
+        var hb = await DMVHandbookI18n.ensureHandbookTranslation('m1', lang);
+        if (myToken !== renderToken) return;
+        if (!hb) {
+          if (thaiWrap) thaiWrap.style.display = 'block';
+          if (i18nWrap) i18nWrap.style.display = 'none';
+          return;
+        }
+        if (t) t.textContent = hb.title;
+        if (s) s.textContent = hb.subtitle || '';
+        document.title = hb.title;
+        DMVHandbookI18n.renderStructuredHandbook(i18nContent, hb, lang, speechCtrl);
       }
+
       document.addEventListener('DOMContentLoaded', syncMotoHandbookLang);
       document.addEventListener('dmv:languagechange', syncMotoHandbookLang);
+      window.addEventListener('beforeunload', function () { speechCtrl.stop(); });
     })();
   </script>
 

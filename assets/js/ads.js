@@ -44,12 +44,69 @@
     badgeKey: 'ads.sponsor2.badge',
     titleKey: 'ads.sponsor2.title',
     descriptionKey: 'ads.sponsor2.desc',
+    highlightsKeys: [
+      'ads.sponsor2.hl1',
+      'ads.sponsor2.hl2',
+      'ads.sponsor2.hl3'
+    ],
     contactEmail: 'jirayuwannagul@gmail.com',
     ctaKey: 'ads.sponsor2.cta',
-    url: 'mailto:jirayuwannagul@gmail.com?subject=Sponsor%20Inquiry%20on%20cadmvthai.com',
+    detailsCtaKey: 'ads.sponsor2.details',
+    detailsUrl: 'contact.html#sponsor',
+    url: 'mailto:jirayuwannagul@gmail.com?subject=Monthly%20Sponsor%20Inquiry%20on%20cadmvthai.com',
     icon: '📢',
     imageUrl: '',
     imageAlt: 'Sponsor space on cadmvthai.com'
+  };
+
+  /* ── 2.5 AFFILIATE / RECOMMENDED SERVICES CONFIG ──────────────────────
+     To activate affiliate tracking, paste your approved partner link into
+     `affiliateUrl` for each item below. When `affiliateUrl` is empty, the
+     safe `fallbackUrl` is used without tracking tags.
+     ────────────────────────────────────────────────────────────────────── */
+  var AFFILIATE_CONFIG = {
+    enabled: true,
+    showOnPassSummary: true,
+    showOnHandbookBottom: true,
+    badgeKey: 'ads.affiliate.badge',
+    headingKey: 'ads.affiliate.heading',
+    subtitleKey: 'ads.affiliate.subtitle',
+    disclosureKey: 'ads.affiliate.disclosure',
+    items: [
+      {
+        id: 'ca-auto-insurance',
+        icon: '🛡️',
+        tagKey: 'ads.affiliate.ins.tag',
+        titleKey: 'ads.affiliate.ins.title',
+        descKey: 'ads.affiliate.ins.desc',
+        ctaKey: 'ads.affiliate.ins.cta',
+        // Affiliate URL placeholder (e.g., Policygenius / The Zebra / Compare.com)
+        affiliateUrl: '',
+        fallbackUrl: 'https://www.insurance.ca.gov/01-consumers/105-type/95-guides/01-auto/'
+      },
+      {
+        id: 'ca-driving-traffic-school',
+        icon: '🚗',
+        tagKey: 'ads.affiliate.school.tag',
+        titleKey: 'ads.affiliate.school.title',
+        descKey: 'ads.affiliate.school.desc',
+        ctaKey: 'ads.affiliate.school.cta',
+        // Affiliate URL placeholder (e.g., Aceable / DriversEd.com / I Drive Safely)
+        affiliateUrl: '',
+        fallbackUrl: 'https://www.dmv.ca.gov/portal/driver-education-and-safety/driver-training-schools/'
+      },
+      {
+        id: 'ca-car-essentials',
+        icon: '📦',
+        tagKey: 'ads.affiliate.gear.tag',
+        titleKey: 'ads.affiliate.gear.title',
+        descKey: 'ads.affiliate.gear.desc',
+        ctaKey: 'ads.affiliate.gear.cta',
+        // Affiliate URL placeholder (e.g., Amazon Associates URL with ?tag=YOUR_TAG-20)
+        affiliateUrl: '',
+        fallbackUrl: 'https://www.amazon.com/s?k=car+phone+mount+dash+cam+new+driver+essentials'
+      }
+    ]
   };
 
   /* ── 3. GOOGLE ADSENSE CONFIG ───────────────────────────────────────── */
@@ -180,8 +237,10 @@
     if (!summaryCard) return;
 
     var existing = summaryCard.querySelector('.pass-donation-box');
+    var existingAff = summaryCard.querySelector('.affiliate-section--pass');
     if (!passed) {
       if (existing) existing.remove();
+      if (existingAff) existingAff.remove();
       return;
     }
 
@@ -249,6 +308,18 @@
 
     box.appendChild(info);
     box.appendChild(actions);
+
+    if (AFFILIATE_CONFIG.enabled && AFFILIATE_CONFIG.showOnPassSummary) {
+      var prevAff = summaryCard.querySelector('.affiliate-section--pass');
+      var newAff = createAffiliateSection('pass');
+      if (prevAff) {
+        prevAff.replaceWith(newAff);
+      } else if (box.nextSibling) {
+        summaryCard.insertBefore(newAff, box.nextSibling);
+      } else {
+        summaryCard.appendChild(newAff);
+      }
+    }
   }
 
   /* ============================================================
@@ -258,12 +329,14 @@
     var isHttp = /^https?:\/\//i.test(cfg.url || '');
     var isInquiry = cfg.mode === 'inquiry' || !cfg.imageUrl;
 
-    var link = document.createElement('a');
-    link.className = 'sponsor-card' + (isInquiry ? ' sponsor-card--inquiry' : '');
-    link.href = cfg.url || '#';
-    if (isHttp) {
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer sponsored';
+    var card = document.createElement(isInquiry ? 'div' : 'a');
+    card.className = 'sponsor-card' + (isInquiry ? ' sponsor-card--inquiry' : '');
+    if (!isInquiry) {
+      card.href = cfg.url || '#';
+      if (isHttp) {
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer sponsored';
+      }
     }
 
     var left = document.createElement('div');
@@ -307,6 +380,20 @@
       body.appendChild(desc);
     }
 
+    if (Array.isArray(cfg.highlightsKeys) && cfg.highlightsKeys.length) {
+      var pills = document.createElement('div');
+      pills.className = 'sponsor-highlights';
+      cfg.highlightsKeys.forEach(function (hk) {
+        var hText = t(hk, '');
+        if (!hText || hText === hk) return;
+        var pill = document.createElement('span');
+        pill.className = 'sponsor-pill';
+        pill.textContent = hText;
+        pills.appendChild(pill);
+      });
+      if (pills.childNodes.length) body.appendChild(pills);
+    }
+
     if (cfg.contactEmail) {
       var meta = document.createElement('div');
       meta.className = 'sponsor-contact';
@@ -316,17 +403,35 @@
 
     left.appendChild(media);
     left.appendChild(body);
-    link.appendChild(left);
+    card.appendChild(left);
 
     var ctaText = txt(cfg.ctaText, cfg.ctaKey);
-    if (ctaText) {
+    if (isInquiry) {
+      var actionsWrap = document.createElement('div');
+      actionsWrap.className = 'sponsor-cta-group';
+      if (ctaText) {
+        var primaryBtn = document.createElement('a');
+        primaryBtn.className = 'sponsor-cta';
+        primaryBtn.href = cfg.url || '#';
+        primaryBtn.textContent = ctaText;
+        actionsWrap.appendChild(primaryBtn);
+      }
+      if (cfg.detailsUrl) {
+        var detailsBtn = document.createElement('a');
+        detailsBtn.className = 'sponsor-cta-secondary';
+        detailsBtn.href = cfg.detailsUrl;
+        detailsBtn.textContent = txt('', cfg.detailsCtaKey) || 'Details →';
+        actionsWrap.appendChild(detailsBtn);
+      }
+      card.appendChild(actionsWrap);
+    } else if (ctaText) {
       var cta = document.createElement('span');
       cta.className = 'sponsor-cta';
       cta.textContent = ctaText;
-      link.appendChild(cta);
+      card.appendChild(cta);
     }
 
-    return link;
+    return card;
   }
 
   function renderSponsorSlots() {
@@ -339,6 +444,116 @@
       if (SPONSOR_INQUIRY_CONFIG.enabled) {
         slot.appendChild(createSponsorCard(SPONSOR_INQUIRY_CONFIG));
       }
+    });
+  }
+
+  /* ============================================================
+     2.5 AFFILIATE / RECOMMENDED SERVICES SECTION
+     ============================================================ */
+  function resolveAffiliateUrl(item) {
+    var aff = (item && item.affiliateUrl ? item.affiliateUrl : '').trim();
+    if (/^https?:\/\//i.test(aff)) return aff;
+    var fb = (item && item.fallbackUrl ? item.fallbackUrl : '').trim();
+    if (/^https?:\/\//i.test(fb)) return fb;
+    return '#';
+  }
+
+  function createAffiliateSection(variant) {
+    var section = document.createElement('section');
+    section.className = 'affiliate-section' + (variant ? ' affiliate-section--' + variant : '');
+    section.setAttribute('aria-label', t(AFFILIATE_CONFIG.headingKey, 'Recommended Next Steps for California Drivers'));
+
+    var header = document.createElement('div');
+    header.className = 'affiliate-header';
+
+    var badgeText = t(AFFILIATE_CONFIG.badgeKey, 'USEFUL RESOURCES · PARTNER PICKS');
+    if (badgeText) {
+      var badge = document.createElement('span');
+      badge.className = 'affiliate-badge';
+      badge.textContent = badgeText;
+      header.appendChild(badge);
+    }
+
+    var heading = document.createElement('h3');
+    heading.className = 'affiliate-heading';
+    heading.textContent = t(AFFILIATE_CONFIG.headingKey, 'Next Steps After Your CA DMV Test');
+    header.appendChild(heading);
+
+    var subtitle = document.createElement('p');
+    subtitle.className = 'affiliate-subtitle';
+    subtitle.textContent = t(AFFILIATE_CONFIG.subtitleKey, 'Helpful tools and services commonly needed by new California drivers.');
+    header.appendChild(subtitle);
+
+    section.appendChild(header);
+
+    var grid = document.createElement('div');
+    grid.className = 'affiliate-grid';
+
+    (AFFILIATE_CONFIG.items || []).forEach(function (item) {
+      var card = document.createElement('a');
+      card.className = 'affiliate-card';
+      card.href = resolveAffiliateUrl(item);
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer sponsored';
+      card.setAttribute('data-affiliate-id', item.id || '');
+
+      var top = document.createElement('div');
+      top.className = 'affiliate-card-top';
+
+      var icon = document.createElement('span');
+      icon.className = 'affiliate-card-icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = item.icon || '🔗';
+      top.appendChild(icon);
+
+      var tag = document.createElement('span');
+      tag.className = 'affiliate-card-tag';
+      tag.textContent = t(item.tagKey, '');
+      top.appendChild(tag);
+
+      var title = document.createElement('div');
+      title.className = 'affiliate-card-title';
+      title.textContent = t(item.titleKey, '');
+
+      var desc = document.createElement('p');
+      desc.className = 'affiliate-card-desc';
+      desc.textContent = t(item.descKey, '');
+
+      var cta = document.createElement('span');
+      cta.className = 'affiliate-card-cta';
+      cta.textContent = t(item.ctaKey, 'Explore ↗');
+
+      card.appendChild(top);
+      card.appendChild(title);
+      card.appendChild(desc);
+      card.appendChild(cta);
+      grid.appendChild(card);
+    });
+
+    section.appendChild(grid);
+
+    var disclosureText = t(AFFILIATE_CONFIG.disclosureKey, 'Some links may be partner or affiliate links that help keep cadmvthai.com 100% free at no extra cost to you.');
+    if (disclosureText) {
+      var note = document.createElement('p');
+      note.className = 'affiliate-disclosure';
+      note.textContent = disclosureText;
+      section.appendChild(note);
+    }
+
+    return section;
+  }
+
+  function renderAffiliateHandbookSlots() {
+    document.querySelectorAll('.affiliate-section--handbook').forEach(function (el) {
+      el.remove();
+    });
+    if (!AFFILIATE_CONFIG.enabled || !AFFILIATE_CONFIG.showOnHandbookBottom) return;
+
+    var handbookSlots = document.querySelectorAll('.sponsor-slot[data-ad-slot="handbook-bottom"]');
+    handbookSlots.forEach(function (slot) {
+      if (!slot.parentNode) return;
+      var section = createAffiliateSection('handbook');
+      slot.parentNode.insertBefore(section, slot);
     });
   }
 
@@ -399,6 +614,7 @@
      ============================================================ */
   function refreshLocalized() {
     renderSponsorSlots();
+    renderAffiliateHandbookSlots();
     var existingModal = document.getElementById('support-modal');
     if (existingModal) syncStripeButtonInModal(existingModal);
     if (lastPassRenderArgs) {
@@ -417,11 +633,14 @@
     config: {
       donation: DONATION_CONFIG,
       sponsor: SPONSOR_CONFIG,
+      sponsorInquiry: SPONSOR_INQUIRY_CONFIG,
+      affiliate: AFFILIATE_CONFIG,
       adsense: ADSENSE_CONFIG
     },
     renderPassDonation: renderPassDonation,
     openSupportModal: openSupportModal,
     renderSponsorSlots: renderSponsorSlots,
+    renderAffiliateHandbookSlots: renderAffiliateHandbookSlots,
     initAdSense: initAdSense
   };
 

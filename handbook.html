@@ -360,17 +360,28 @@
 
   <div class="handbook-hero">
     <h1 id="hb-hero-title">California Driver's Handbook — Study Guide</h1>
-    <p id="hb-hero-sub">Based on the California Quick Reference Driver's Handbook (DL 600X) — California DMV<br>
-    Original © California Department of Motor Vehicles (CC BY-NC 4.0)</p>
+    <p id="hb-hero-sub">Based on the California Quick Reference Driver's Handbook (DL 600X) — California DMV</p>
+    <a id="hb-official-link" href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;margin-top:10px;color:#dbeafe;font-size:.84rem;font-weight:600;text-decoration:underline;">Official California DMV Handbook ↗</a>
   </div>
 
-  <div id="handbook-en-notice" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:16px 20px;margin-bottom:22px;color:#0b3b8c;font-size:.92rem;line-height:1.55;">
-    <strong data-i18n="hb.notice.title">Official California DMV Handbook:</strong>
-    <span data-i18n="hb.notice.body">The audio study guide below is our Thai-narrated summary. Read the official California DMV Handbook in your language here:</span>
-    <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" target="_blank" rel="noopener noreferrer" style="color:#0057ff;font-weight:700;text-decoration:underline;" data-i18n="hb.notice.link">Official California DMV Handbooks ↗</a>
-    — <a href="practice.html" style="color:#0057ff;font-weight:700;text-decoration:underline;" data-i18n="hb.notice.practice">Start Practice Questions in Your Language →</a>
+  <div id="hb-i18n-wrap" style="display:none;">
+    <div class="tts-bar" role="toolbar" aria-label="Audio handbook reader" style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff;border:1px solid #dbe4f3;border-radius:12px;padding:12px 16px;margin-bottom:24px;">
+      <button type="button" class="tts-all-btn" id="i18n-tts-all" style="background:#1d4ed8;color:#fff;border:none;border-radius:8px;padding:8px 16px;font-weight:600;cursor:pointer;">🔊 Read All</button>
+      <button type="button" class="tts-stop-btn" id="i18n-tts-stop" hidden style="background:#fee2e2;color:#b91c1c;border:none;border-radius:8px;padding:8px 14px;font-weight:600;cursor:pointer;">⏹ Stop</button>
+      <label id="i18n-tts-speed-label" for="i18n-tts-speed" style="font-size:.85rem;color:#475569;margin-left:auto;">Speed:</label>
+      <select id="i18n-tts-speed" style="border:1px solid #cbd5e1;border-radius:6px;padding:4px 8px;font-family:inherit;font-size:.85rem;">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+      <span id="i18n-tts-status" style="font-size:.82rem;color:#64748b;width:100%;">Ready to read aloud</span>
+    </div>
+    <div id="hb-i18n-content"></div>
   </div>
 
+  <div id="hb-thai-wrap">
   <!-- สารบัญ -->
   <div class="toc-box">
     <h2>สารบัญ</h2>
@@ -1116,39 +1127,99 @@
       <li>ติดตั้งกระจกมองข้างขวาเพิ่มเติม</li>
     </ul>
   </section>
+  </div><!-- /#hb-thai-wrap -->
 
   <hr class="divider">
 
   <div class="community-inline-bar" data-community-bar>
-    <a href="community.html" class="cbar-fallback-link">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+    <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 Share your exam result / cheer on the creator &amp; read all reviews →</a>
   </div>
 
   <!-- Sponsor / Ad space -->
-  <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="พื้นที่โฆษณา"></div>
+  <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="Sponsored" data-i18n-attr="aria-label:ad.label"></div>
 
-  <div style="text-align:center; padding: 20px 0 10px; color: #6b7280; font-size: .85rem;">
-    แปลจาก <em>California Quick Reference Driver's Handbook (DL 600X)</em> — California DMV 2025<br>
-    เนื้อหานี้ใช้สำหรับการศึกษาเท่านั้น อ้างอิงต้นฉบับภาษาอังกฤษที่ <strong>dmv.ca.gov</strong> เสมอ
+  <div style="text-align:center; padding: 20px 0 10px; color: #6b7280; font-size: .85rem;" data-i18n="footer.text">
+    California DMV Written Test Practice — 6 Languages | Based on the official California Driver Handbook
   </div>
 
 </main>
 
 <script src="assets/js/i18n.js"></script>
+<script src="assets/js/handbook-i18n.js"></script>
 <script>
   (function () {
-    function syncHandbookLang() {
-      var isTh = typeof I18N !== 'undefined' && I18N.isThai();
-      var notice = document.getElementById('handbook-en-notice');
-      if (notice) notice.style.display = isTh ? 'none' : 'block';
+    var thaiWrap = document.getElementById('hb-thai-wrap');
+    var i18nWrap = document.getElementById('hb-i18n-wrap');
+    var i18nContent = document.getElementById('hb-i18n-content');
+    var allBtn = document.getElementById('i18n-tts-all');
+    var stopBtn = document.getElementById('i18n-tts-stop');
+    var statusEl = document.getElementById('i18n-tts-status');
+    var speedLabel = document.getElementById('i18n-tts-speed-label');
+    var speedSelect = document.getElementById('i18n-tts-speed');
+    var officialLink = document.getElementById('hb-official-link');
+    var renderToken = 0;
+
+    var speechCtrl = DMVHandbookI18n.createSpeechController({
+      onStateChange: function (st) {
+        var lang = I18N.getLanguage();
+        stopBtn.hidden = !st.playing;
+        allBtn.textContent = st.playing ? DMVHandbookI18n.ui('reading', lang) : DMVHandbookI18n.ui('readAll', lang);
+        statusEl.textContent = st.status;
+      }
+    });
+
+    speedSelect.addEventListener('change', function (e) { speechCtrl.setRate(e.target.value); });
+    allBtn.addEventListener('click', function () {
+      if (speechCtrl.isPlaying()) speechCtrl.stop();
+      else speechCtrl.playFrom(0, true);
+    });
+    stopBtn.addEventListener('click', function () { speechCtrl.stop(); });
+
+    async function syncHandbookLang() {
+      var myToken = ++renderToken;
+      var lang = typeof I18N !== 'undefined' ? I18N.getLanguage() : 'en';
+      speechCtrl.stop();
+      var thStop = document.getElementById('tts-stop-btn');
+      if (thStop) try { thStop.click(); } catch (_) {}
+
+      if (officialLink) officialLink.textContent = DMVHandbookI18n.ui('officialRef', lang);
+      speedLabel.textContent = DMVHandbookI18n.ui('speed', lang);
+      stopBtn.textContent = DMVHandbookI18n.ui('stop', lang);
+      allBtn.textContent = DMVHandbookI18n.ui('readAll', lang);
+      statusEl.textContent = DMVHandbookI18n.ui('ready', lang);
+
       var t = document.getElementById('hb-hero-title');
       var s = document.getElementById('hb-hero-sub');
-      if (t) t.textContent = isTh ? 'คู่มือผู้ขับขี่ California ฉบับย่อ' : "California Driver's Handbook — Study Guide";
-      if (s) s.innerHTML = isTh
-        ? "แปลจาก California Quick Reference Driver's Handbook (DL 600X) — California DMV 2025<br>ลิขสิทธิ์ต้นฉบับ © 2025 California Department of Motor Vehicles (CC BY-NC 4.0)"
-        : "Based on the California Quick Reference Driver's Handbook (DL 600X) — California DMV<br>Original © California Department of Motor Vehicles (CC BY-NC 4.0)";
+
+      if (lang === 'th') {
+        if (thaiWrap) thaiWrap.style.display = 'block';
+        if (i18nWrap) i18nWrap.style.display = 'none';
+        if (t) t.textContent = 'คู่มือผู้ขับขี่ California ฉบับย่อ';
+        if (s) s.textContent = "แปลจาก California Quick Reference Driver's Handbook (DL 600X) — California DMV";
+        document.title = 'คู่มือผู้ขับขี่ California — ฉบับภาษาไทย';
+        return;
+      }
+
+      if (thaiWrap) thaiWrap.style.display = 'none';
+      if (i18nWrap) i18nWrap.style.display = 'block';
+      if (t) t.textContent = DMVHandbookI18n.ui('loading', lang);
+
+      var hb = await DMVHandbookI18n.ensureHandbookTranslation('class-c', lang);
+      if (myToken !== renderToken) return;
+      if (!hb) {
+        if (thaiWrap) thaiWrap.style.display = 'block';
+        if (i18nWrap) i18nWrap.style.display = 'none';
+        return;
+      }
+      if (t) t.textContent = hb.title;
+      if (s) s.textContent = hb.subtitle || '';
+      document.title = hb.title;
+      DMVHandbookI18n.renderStructuredHandbook(i18nContent, hb, lang, speechCtrl);
     }
+
     document.addEventListener('DOMContentLoaded', syncHandbookLang);
     document.addEventListener('dmv:languagechange', syncHandbookLang);
+    window.addEventListener('beforeunload', function () { speechCtrl.stop(); });
   })();
 </script>
 <script src="assets/js/comments.js"></script>

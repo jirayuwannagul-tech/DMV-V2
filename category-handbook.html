@@ -3,34 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>California DMV Driver Handbook</title>
+  <title>California DMV Study Handbook</title>
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
     .handbook-wrapper { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
-    .handbook-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; border-radius: 14px; padding: 28px 28px 24px; margin-bottom: 20px; }
+    .handbook-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; border-radius: 14px; padding: 28px 28px 24px; margin-bottom: 16px; }
     .handbook-hero h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 6px; }
-    .handbook-hero p { margin: 0; opacity: .88; font-size: .92rem; }
-    .en-notice-banner {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-left: 4px solid #2563eb;
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin-bottom: 22px;
-      color: #1e3a5f;
-      font-size: .93rem;
-      line-height: 1.6;
+    .handbook-hero p { margin: 0; opacity: .9; font-size: .92rem; }
+    .hb-ref-link {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
+      color: #dbeafe; font-size: .84rem; font-weight: 600; text-decoration: underline;
     }
-    .en-notice-banner strong { display: block; font-size: .98rem; margin-bottom: 6px; color: #1d4ed8; }
-    .en-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
-    .en-notice-actions a {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: .86rem; text-decoration: none;
-    }
-    .en-notice-primary { background: #1d4ed8; color: #fff; }
-    .en-notice-primary:hover { background: #1e40af; }
-    .en-notice-secondary { background: #fff; color: #1d4ed8; border: 1px solid #bfdbfe; }
-    .en-notice-secondary:hover { background: #dbeafe; }
+    .hb-ref-link:hover { color: #ffffff; }
     .toc-box { background: #f0f4ff; border: 1px solid #c7d7f5; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
     .toc-box h2 { font-size: 1rem; font-weight: 700; color: #1e3a5f; margin: 0 0 10px; }
     .toc-box ol { margin: 0; padding-left: 20px; }
@@ -59,7 +43,7 @@
     <div class="logo-seal" aria-hidden="true"><span>CA<br>DMV</span></div>
     <div class="header-text">
       <span class="header-title">Department of Motor Vehicles</span>
-      <span class="header-sub" id="hb-header-sub">State of California — Driver Handbook</span>
+      <span class="header-sub" id="hb-header-sub">State of California — Study Handbook</span>
     </div>
     <a class="header-home-btn" id="hb-back-link" href="index.html">← Back to Category</a>
   </header>
@@ -68,17 +52,7 @@
     <div class="handbook-hero">
       <h1 id="hb-title">Loading handbook...</h1>
       <p id="hb-subtitle"></p>
-    </div>
-
-    <div class="en-notice-banner" id="en-notice-banner" role="note" style="display:none;">
-      <strong data-i18n="hb.notice.title">Official California DMV Handbook:</strong>
-      <span data-i18n="hb.notice.body">
-        The audio study guide below is our Thai-narrated summary. Read the official California DMV Handbook in your language here:
-      </span>
-      <div class="en-notice-actions">
-        <a class="en-notice-primary" href="https://www.dmv.ca.gov/portal/driver-handbooks/" target="_blank" rel="noopener noreferrer" data-i18n="hb.notice.link">Official California DMV Handbooks ↗</a>
-        <a class="en-notice-secondary" id="en-notice-practice" href="category-practice.html" data-i18n="hb.notice.practice">Start Practice Questions in Your Language →</a>
-      </div>
+      <a class="hb-ref-link" id="hb-official-link" href="https://www.dmv.ca.gov/portal/driver-handbooks/" target="_blank" rel="noopener noreferrer">Official California DMV Handbook ↗</a>
     </div>
 
     <div class="tts-toolbar" role="region" aria-label="Audio handbook reader">
@@ -92,7 +66,7 @@
         <option value="1.5">1.5×</option>
         <option value="2">2×</option>
       </select>
-      <span class="tts-status" id="tts-status">Ready to read</span>
+      <span class="tts-status" id="tts-status">Ready to read aloud</span>
     </div>
 
     <div id="hb-content"></div>
@@ -104,7 +78,7 @@
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — 6 Languages | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
     <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
@@ -112,198 +86,101 @@
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/license-data.js"></script>
   <script src="assets/js/category-runner.js"></script>
+  <script src="assets/js/handbook-i18n.js"></script>
   <script src="assets/js/comments.js"></script>
   <script src="assets/js/ads.js"></script>
   <script>
-    (async function () {
+    (function () {
       const typeId = DMVCategory.getType();
       const meta = DMVCategory.getLicenseMeta(typeId);
       document.getElementById('hb-back-link').href = `license.html?type=${typeId}`;
-      document.getElementById('en-notice-practice').href = `category-practice.html?type=${typeId}`;
 
       const allBtn = document.getElementById('tts-all-btn');
       const stopBtn = document.getElementById('tts-stop-btn');
       const statusEl = document.getElementById('tts-status');
       const speedLabel = document.getElementById('tts-speed-label');
-      const noticeBanner = document.getElementById('en-notice-banner');
+      const speedSelect = document.getElementById('tts-speed');
+      const officialLink = document.getElementById('hb-official-link');
+      const container = document.getElementById('hb-content');
 
-      let hb = null;
-      let tocHeadingEl = null;
-      const speakBlocks = [];
-      let playing = false;
-      let activeIdx = -1;
+      let thaiLoaded = false;
+      let renderToken = 0;
 
-      function updateChrome() {
-        const loc = getLicenseLocalized(meta);
-        const hbMode = loc.mode ? loc.mode('handbook') : null;
+      const speechCtrl = DMVHandbookI18n.createSpeechController({
+        onStateChange: function (st) {
+          const lang = I18N.getLanguage();
+          stopBtn.hidden = !st.playing;
+          allBtn.textContent = st.playing ? DMVHandbookI18n.ui('reading', lang) : DMVHandbookI18n.ui('readAll', lang);
+          statusEl.textContent = st.status;
+        }
+      });
+
+      speedSelect.addEventListener('change', function (e) {
+        speechCtrl.setRate(e.target.value);
+      });
+      allBtn.addEventListener('click', function () {
+        if (speechCtrl.isPlaying()) speechCtrl.stop();
+        else speechCtrl.playFrom(0, true);
+      });
+      stopBtn.addEventListener('click', function () {
+        speechCtrl.stop();
+      });
+
+      function updateToolbarChrome(lang) {
         document.getElementById('hb-back-link').textContent = I18N.t('nav.back.category');
         document.getElementById('hb-header-sub').textContent = `${meta.code} — ${I18N.t('mode.handbook.label')}`;
-        noticeBanner.style.display = I18N.isThai() ? 'none' : 'block';
-        I18N.apply(noticeBanner);
-
-        if (hb) {
-          const localizedTitle = `${loc.name} — ${hbMode ? hbMode.label : I18N.t('mode.handbook.label')}`;
-          const localizedSub = hbMode ? hbMode.desc : loc.desc;
-          document.title = I18N.isThai() ? hb.title : localizedTitle;
-          document.getElementById('hb-title').textContent = I18N.isThai() ? hb.title : localizedTitle;
-          document.getElementById('hb-subtitle').textContent = I18N.isThai() ? (hb.subtitle || '') : localizedSub;
-        } else {
-          document.getElementById('hb-title').textContent = I18N.pick('Loading handbook...', 'กำลังโหลดคู่มือ...');
+        officialLink.textContent = DMVHandbookI18n.ui('officialRef', lang);
+        speedLabel.textContent = DMVHandbookI18n.ui('speed', lang);
+        stopBtn.textContent = DMVHandbookI18n.ui('stop', lang);
+        allBtn.textContent = speechCtrl.isPlaying()
+          ? DMVHandbookI18n.ui('reading', lang)
+          : DMVHandbookI18n.ui('readAll', lang);
+        if (!speechCtrl.isPlaying()) {
+          statusEl.textContent = DMVHandbookI18n.ui('ready', lang);
         }
-
-        if (tocHeadingEl) {
-          tocHeadingEl.textContent = I18N.pick('Table of Contents (Thai Study Guide)', 'สารบัญ');
-        }
-
-        speedLabel.textContent = I18N.pick('Speed:', 'ความเร็ว:');
-        stopBtn.textContent = I18N.pick('⏹ Stop', '⏹ หยุด');
-        allBtn.textContent = playing
-          ? I18N.pick('⏸ Reading...', '⏸ กำลังอ่าน...')
-          : I18N.pick('🔊 Read All (Thai Audio)', '🔊 อ่านทั้งหมด');
-        if (!playing) {
-          statusEl.textContent = I18N.pick('Ready to read (Thai voice)', 'พร้อมอ่านเสียง');
-        } else if (activeIdx >= 0 && speakBlocks[activeIdx]) {
-          statusEl.textContent = I18N.pick('Reading: ', 'กำลังอ่าน: ') + speakBlocks[activeIdx].headingEl.querySelector('span').textContent;
-        }
-        speakBlocks.forEach((b, i) => {
-          b.btn.textContent = (playing && activeIdx === i)
-            ? I18N.pick('⏹ Stop', '⏹ หยุด')
-            : I18N.pick('🔊 Listen', '🔊 ฟัง');
-        });
       }
 
-      updateChrome();
+      async function loadAndRender() {
+        const myToken = ++renderToken;
+        const lang = I18N.getLanguage();
+        speechCtrl.stop();
+        updateToolbarChrome(lang);
+        document.getElementById('hb-title').textContent = DMVHandbookI18n.ui('loading', lang);
 
-      await DMVCategory.loadScript(`assets/js/banks/${typeId}-handbook.js`);
-      hb = (window.DMV_CATEGORY_HANDBOOK || {})[typeId];
-      if (!hb) {
-        document.getElementById('hb-title').textContent = I18N.pick('Handbook data not found', 'ไม่พบข้อมูลคู่มือ');
-        return;
-      }
-
-      const container = document.getElementById('hb-content');
-      const toc = document.createElement('div');
-      toc.className = 'toc-box';
-      tocHeadingEl = document.createElement('h2');
-      const ol = document.createElement('ol');
-      hb.chapters.forEach(c => {
-        const li = document.createElement('li');
-        const a = document.createElement('a');
-        a.href = `#${c.id}`;
-        a.textContent = c.title;
-        li.appendChild(a);
-        ol.appendChild(li);
-      });
-      toc.appendChild(tocHeadingEl);
-      toc.appendChild(ol);
-      container.appendChild(toc);
-
-      hb.chapters.forEach(ch => {
-        const sec = document.createElement('section');
-        sec.className = 'hb-section';
-        sec.id = ch.id;
-        const h2 = document.createElement('h2');
-        h2.className = 'hb-section-title';
-        h2.textContent = ch.title;
-        sec.appendChild(h2);
-
-        ch.blocks.forEach(blk => {
-          const idx = speakBlocks.length;
-          const h3 = document.createElement('h3');
-          h3.className = 'hb-sub';
-          const span = document.createElement('span');
-          span.textContent = blk.heading;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'tts-sec-btn';
-          btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
-          btn.addEventListener('click', () => playFrom(idx, false));
-          h3.appendChild(span);
-          h3.appendChild(btn);
-
-          const p = document.createElement('p');
-          p.textContent = blk.body;
-
-          sec.appendChild(h3);
-          sec.appendChild(p);
-          speakBlocks.push({ text: blk.heading + ' — ' + blk.body, headingEl: h3, btn });
-        });
-        container.appendChild(sec);
-      });
-
-      const synth = window.speechSynthesis;
-      let rate = 1;
-
-      document.getElementById('tts-speed').addEventListener('change', e => {
-        rate = parseFloat(e.target.value) || 1;
-      });
-
-      function stopSpeech() {
-        playing = false;
-        activeIdx = -1;
-        if (synth) synth.cancel();
-        speakBlocks.forEach(b => {
-          b.headingEl.classList.remove('is-speaking-heading');
-          b.btn.classList.remove('is-playing');
-          b.btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
-        });
-        allBtn.textContent = I18N.pick('🔊 Read All (Thai Audio)', '🔊 อ่านทั้งหมด');
-        stopBtn.hidden = true;
-        statusEl.textContent = I18N.pick('Ready to read (Thai voice)', 'พร้อมอ่านเสียง');
-      }
-
-      function playFrom(idx, continuous) {
-        if (!synth) {
-          statusEl.textContent = I18N.pick('Browser does not support text-to-speech', 'เบราว์เซอร์ไม่รองรับเสียงอ่านอัตโนมัติ');
-          return;
-        }
-        if (playing && activeIdx === idx && !continuous) {
-          stopSpeech();
-          return;
-        }
-        stopSpeech();
-        playing = true;
-        activeIdx = idx;
-        stopBtn.hidden = false;
-        allBtn.textContent = I18N.pick('⏸ Reading...', '⏸ กำลังอ่าน...');
-
-        function next(i) {
-          if (!playing || i >= speakBlocks.length) {
-            stopSpeech();
-            return;
+        let hb = null;
+        if (lang === 'th') {
+          if (!thaiLoaded) {
+            await DMVCategory.loadScript(`assets/js/banks/${typeId}-handbook.js`).catch(() => {});
+            thaiLoaded = true;
           }
-          activeIdx = i;
-          const b = speakBlocks[i];
-          b.headingEl.classList.add('is-speaking-heading');
-          b.btn.classList.add('is-playing');
-          b.btn.textContent = I18N.pick('⏹ Stop', '⏹ หยุด');
-          statusEl.textContent = I18N.pick('Reading: ', 'กำลังอ่าน: ') + b.headingEl.querySelector('span').textContent;
-
-          const u = new SpeechSynthesisUtterance(b.text);
-          u.lang = 'th-TH';
-          u.rate = rate;
-          u.onend = () => {
-            b.headingEl.classList.remove('is-speaking-heading');
-            b.btn.classList.remove('is-playing');
-            b.btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
-            if (continuous && playing) next(i + 1);
-            else stopSpeech();
-          };
-          u.onerror = () => stopSpeech();
-          synth.speak(u);
+          hb = (window.DMV_CATEGORY_HANDBOOK || {})[typeId] || null;
+        } else {
+          hb = await DMVHandbookI18n.ensureHandbookTranslation(typeId, lang);
+          if (!hb) {
+            if (!thaiLoaded) {
+              await DMVCategory.loadScript(`assets/js/banks/${typeId}-handbook.js`).catch(() => {});
+              thaiLoaded = true;
+            }
+            hb = (window.DMV_CATEGORY_HANDBOOK || {})[typeId] || null;
+          }
         }
-        next(idx);
+
+        if (myToken !== renderToken) return;
+        if (!hb) return;
+
+        document.title = hb.title;
+        document.getElementById('hb-title').textContent = hb.title;
+        document.getElementById('hb-subtitle').textContent = hb.subtitle || '';
+        DMVHandbookI18n.renderStructuredHandbook(container, hb, lang, speechCtrl);
+        updateToolbarChrome(lang);
       }
 
-      allBtn.addEventListener('click', () => {
-        if (playing) stopSpeech();
-        else playFrom(0, true);
-      });
-      stopBtn.addEventListener('click', stopSpeech);
-
-      document.addEventListener('dmv:languagechange', updateChrome);
-      updateChrome();
+      document.addEventListener('DOMContentLoaded', loadAndRender);
+      document.addEventListener('dmv:languagechange', loadAndRender);
+      window.addEventListener('beforeunload', function () { speechCtrl.stop(); });
     })();
   </script>
+<!-- Cloudflare Web Analytics -->
+<script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc0050c87f024d8ab27a82caa3b9b9db"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
