@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DMV — ฝึกซ้อม 200 ข้อ</title>
+  <title>DMV — Practice Mode (200 Questions)</title>
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
@@ -11,31 +11,31 @@
     <div class="logo-seal" aria-hidden="true"><span>CA<br>DMV</span></div>
     <div class="header-text">
       <span class="header-title">Department of Motor Vehicles</span>
-      <span class="header-sub" id="header-sub">State of California — ฝึกซ้อม</span>
+      <span class="header-sub" id="header-sub">State of California — Practice Mode</span>
     </div>
   </header>
 
   <main class="page-wrapper" role="main">
     <div class="exam-container" id="exam-area">
-      <div class="exam-header" role="region" aria-label="ข้อมูลการฝึกซ้อม">
+      <div class="exam-header" role="region" aria-label="Practice Info">
         <div class="exam-header-left">
-          <span class="exam-header-label" id="cat-label">ฝึกซ้อม</span>
-          <span class="exam-header-title" id="exam-title">200 ข้อ</span>
+          <span class="exam-header-label" id="cat-label">Practice Mode</span>
+          <span class="exam-header-title" id="exam-title">200 Questions</span>
         </div>
         <div class="exam-progress" role="status" aria-live="polite">
           <span class="progress-label" id="progress-label">1 / 200</span>
-          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress">
             <div class="progress-fill" id="progress-fill" style="width:1%"></div>
           </div>
         </div>
       </div>
 
-      <nav class="question-dots" id="question-dots" aria-label="ข้อที่"></nav>
+      <nav class="question-dots" id="question-dots" aria-label="Question numbers"></nav>
 
-      <article class="question-card" aria-label="คำถาม">
+      <article class="question-card" aria-label="Question">
         <div class="question-card-top">
-          <span id="question-num-label">คำถามที่ 1 จาก 200</span>
-          <span id="score-label" style="font-size:.82rem;font-weight:600;color:var(--dmv-green);">ถูก 0 | ผิด 0</span>
+          <span id="question-num-label">Question 1 of 200</span>
+          <span id="score-label" style="font-size:.82rem;font-weight:600;color:var(--dmv-green);">Correct 0 | Wrong 0</span>
         </div>
         <div class="question-card-body">
           <p class="question-text" id="question-text" role="heading" aria-level="2"></p>
@@ -44,63 +44,92 @@
         </div>
       </article>
 
-      <nav class="exam-nav" aria-label="นำทางข้อสอบ">
-        <a id="back-link" href="index.html" class="btn btn-outline">← กลับหน้าหมวด</a>
-        <button class="btn btn-primary" id="btn-next" style="display:none;">ถัดไป →</button>
-        <button class="btn btn-submit" id="btn-finish" style="display:none;">ดูผลสรุป</button>
+      <nav class="exam-nav" aria-label="Exam Navigation">
+        <a id="back-link" href="index.html" class="btn btn-outline">← Back to Category</a>
+        <button class="btn btn-primary" id="btn-next" style="display:none;">Next →</button>
+        <button class="btn btn-submit" id="btn-finish" style="display:none;">View Summary</button>
       </nav>
     </div>
 
     <div id="summary-area" style="display:none; width:100%; max-width:960px;">
       <div class="summary-card">
         <div class="summary-icon" aria-hidden="true">📋</div>
-        <h2 class="summary-title" id="summary-title">สรุปการฝึกซ้อม 200 ข้อ</h2>
-        <p class="summary-subtitle">
-          คะแนน <strong id="summary-score">0</strong>/<strong id="summary-total-score">200</strong>
-          &nbsp;|&nbsp; ถูก <strong id="summary-correct">0</strong> ข้อ
-          &nbsp;/&nbsp; ผิด <strong id="summary-wrong">0</strong> ข้อ
+        <h2 class="summary-title" id="summary-title">Practice Summary</h2>
+        <p class="summary-subtitle" id="summary-subtitle">
+          Score <strong id="summary-score">0</strong>/<strong id="summary-total-score">200</strong>
+          &nbsp;|&nbsp; Correct <strong id="summary-correct">0</strong>
+          &nbsp;/&nbsp; Wrong <strong id="summary-wrong">0</strong>
         </p>
         <div style="display:flex;gap:12px;justify-content:center;margin-top:20px;">
-          <button class="btn btn-primary" id="btn-retry">ฝึกใหม่อีกครั้ง</button>
-          <a id="summary-back-link" href="index.html" class="btn btn-outline">กลับหน้าหมวด</a>
+          <button class="btn btn-primary" id="btn-retry">Practice Again</button>
+          <a id="summary-back-link" href="index.html" class="btn btn-outline">Back to Category</a>
         </div>
       </div>
-      <div class="sponsor-slot" data-ad-slot="exam-summary" aria-label="พื้นที่โฆษณา"></div>
+      <div class="sponsor-slot" data-ad-slot="exam-summary" aria-label="Sponsored" data-i18n-attr="aria-label:ad.label"></div>
     </div>
 
     <div class="community-inline-bar" data-community-bar>
-      <a href="community.html" class="cbar-fallback-link">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 Share your exam result / cheer on the creator &amp; read all reviews →</a>
     </div>
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span data-i18n="footer.text">California DMV Written Test Practice — ภาษาไทย</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
-    <a href="community.html" class="footer-community-link">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
 
+  <script src="assets/js/i18n.js"></script>
+  <script src="assets/js/question-i18n.js"></script>
   <script src="assets/js/license-data.js"></script>
   <script src="assets/js/category-runner.js"></script>
   <script src="assets/js/comments.js"></script>
   <script src="assets/js/ads.js"></script>
   <script>
     (async function () {
-      const LETTERS = ['ก', 'ข', 'ค'];
       const typeId = DMVCategory.getType();
       const meta = DMVCategory.getLicenseMeta(typeId);
       document.getElementById('back-link').href = `license.html?type=${typeId}`;
       document.getElementById('summary-back-link').href = `license.html?type=${typeId}`;
-      document.getElementById('cat-label').textContent = `ฝึกซ้อม — ${meta.code}`;
-      document.getElementById('header-sub').textContent = `${meta.code} — ฝึกซ้อม 200 ข้อ`;
-      document.title = `DMV — ฝึกซ้อม ${meta.code}`;
 
-      await DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`);
-      const bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
-      let questions = DMVCategory.shuffleArray(bank);
+      let bank = [];
+      let questions = [];
       let currentIndex = 0;
       let answers = {};
       let correctCount = 0;
       let wrongCount = 0;
+      let inSummary = false;
+
+      function getLetters() {
+        return I18N.isThai() ? ['ก', 'ข', 'ค', 'ง'] : ['A', 'B', 'C', 'D'];
+      }
+
+      function updateChrome() {
+        const loc = getLicenseLocalized(meta);
+        const total = questions.length || bank.length || 200;
+        document.getElementById('cat-label').textContent = I18N.pick(`Practice Mode — ${meta.code}`, `ฝึกซ้อม — ${meta.code}`);
+        document.getElementById('header-sub').textContent = I18N.pick(
+          `${loc.name} — Practice (${total} Questions)`,
+          `${loc.name} — ฝึกซ้อม ${total} ข้อ`
+        );
+        document.title = I18N.pick(`DMV — Practice ${meta.code}`, `DMV — ฝึกซ้อม ${meta.code}`);
+        document.getElementById('back-link').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
+        document.getElementById('summary-back-link').textContent = I18N.pick('Back to Category', 'กลับหน้าหมวด');
+        document.getElementById('btn-next').textContent = I18N.pick('Next →', 'ถัดไป →');
+        document.getElementById('btn-finish').textContent = I18N.pick('View Summary', 'ดูผลสรุป');
+        document.getElementById('btn-retry').textContent = I18N.pick('Practice Again', 'ฝึกใหม่อีกครั้ง');
+      }
+
+      updateChrome();
+
+      await Promise.all([
+        DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`),
+        DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
+      ]);
+
+      bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
+      questions = DMVCategory.shuffleArray(bank);
+      updateChrome();
 
       function buildDots() {
         const dots = document.getElementById('question-dots');
@@ -114,17 +143,42 @@
         });
       }
 
+      function renderSummary() {
+        inSummary = true;
+        const total = questions.length;
+        document.getElementById('exam-area').style.display = 'none';
+        document.getElementById('summary-area').style.display = 'block';
+        document.getElementById('summary-title').textContent = I18N.pick(
+          `Practice Summary — ${meta.code} (${total} Questions)`,
+          `สรุปการฝึกซ้อม — ${meta.code} (${total} ข้อ)`
+        );
+        document.getElementById('summary-subtitle').innerHTML = I18N.pick(
+          `Score <strong id="summary-score">${correctCount}</strong>/<strong id="summary-total-score">${total}</strong> &nbsp;|&nbsp; Correct <strong id="summary-correct">${correctCount}</strong> &nbsp;/&nbsp; Wrong <strong id="summary-wrong">${wrongCount}</strong>`,
+          `คะแนน <strong id="summary-score">${correctCount}</strong>/<strong id="summary-total-score">${total}</strong> &nbsp;|&nbsp; ถูก <strong id="summary-correct">${correctCount}</strong> ข้อ &nbsp;/&nbsp; ผิด <strong id="summary-wrong">${wrongCount}</strong> ข้อ`
+        );
+      }
+
       function render(idx) {
+        if (!questions.length) return;
         currentIndex = idx;
-        const q = questions[idx];
+        const rawQ = questions[idx];
+        const q = translateQuestion(rawQ, I18N.getLanguage(), typeId);
         const total = questions.length;
         const pct = Math.round(((idx + 1) / total) * 100);
-        document.getElementById('exam-title').textContent = `${total} ข้อ`;
+        const letters = getLetters();
+
+        document.getElementById('exam-title').textContent = I18N.pick(`${total} Questions`, `${total} ข้อ`);
         document.getElementById('progress-fill').style.width = pct + '%';
         document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
-        document.getElementById('question-num-label').textContent = `คำถามที่ ${idx + 1} จาก ${total}`;
+        document.getElementById('question-num-label').textContent = I18N.pick(
+          `Question ${idx + 1} of ${total}`,
+          `คำถามที่ ${idx + 1} จาก ${total}`
+        );
         document.getElementById('question-text').textContent = q.question;
-        document.getElementById('score-label').textContent = `ถูก ${correctCount} | ผิด ${wrongCount}`;
+        document.getElementById('score-label').textContent = I18N.pick(
+          `Correct ${correctCount} | Wrong ${wrongCount}`,
+          `ถูก ${correctCount} | ผิด ${wrongCount}`
+        );
 
         const list = document.getElementById('choices-list');
         list.innerHTML = '';
@@ -132,7 +186,8 @@
         q.choices.forEach((text, ci) => {
           const btn = document.createElement('button');
           btn.className = 'choice-btn';
-          btn.innerHTML = `<span class="choice-letter">${LETTERS[ci]}</span><span class="choice-text">${text}</span>`;
+          btn.innerHTML = `<span class="choice-letter">${letters[ci] || (ci + 1)}</span><span class="choice-text"></span>`;
+          btn.querySelector('.choice-text').textContent = text;
           if (chosen !== undefined) {
             btn.disabled = true;
             if (ci === q.answer) btn.classList.add('is-correct');
@@ -153,8 +208,18 @@
           const ok = chosen === q.answer;
           fb.style.display = 'block';
           fb.className = 'practice-feedback ' + (ok ? 'is-correct' : 'is-wrong');
-          fb.innerHTML = `<strong>${ok ? '✓ ถูกต้อง!' : '✗ ยังไม่ถูก — เฉลย: ' + q.answerText}</strong>` +
-            (q.explanation ? `<p style="margin:6px 0 0;font-size:.9rem;">${q.explanation}</p>` : '');
+          fb.innerHTML = '';
+          const strong = document.createElement('strong');
+          strong.textContent = ok
+            ? I18N.pick('✓ Correct!', '✓ ถูกต้อง!')
+            : I18N.pick('✗ Incorrect — Answer: ' + q.answerText, '✗ ยังไม่ถูก — เฉลย: ' + q.answerText);
+          fb.appendChild(strong);
+          if (q.explanation) {
+            const p = document.createElement('p');
+            p.style.cssText = 'margin:6px 0 0;font-size:.9rem;';
+            p.textContent = q.explanation;
+            fb.appendChild(p);
+          }
           document.getElementById('btn-next').style.display = idx < total - 1 ? 'inline-flex' : 'none';
           document.getElementById('btn-finish').style.display = idx === total - 1 ? 'inline-flex' : 'none';
         } else {
@@ -174,23 +239,23 @@
       document.getElementById('btn-next').addEventListener('click', () => {
         if (currentIndex < questions.length - 1) render(currentIndex + 1);
       });
-      document.getElementById('btn-finish').addEventListener('click', () => {
-        document.getElementById('exam-area').style.display = 'none';
-        document.getElementById('summary-area').style.display = 'block';
-        document.getElementById('summary-score').textContent = correctCount;
-        document.getElementById('summary-total-score').textContent = questions.length;
-        document.getElementById('summary-correct').textContent = correctCount;
-        document.getElementById('summary-wrong').textContent = wrongCount;
-      });
+      document.getElementById('btn-finish').addEventListener('click', renderSummary);
       document.getElementById('btn-retry').addEventListener('click', () => {
         questions = DMVCategory.shuffleArray(bank);
         answers = {};
         correctCount = 0;
         wrongCount = 0;
+        inSummary = false;
         document.getElementById('summary-area').style.display = 'none';
         document.getElementById('exam-area').style.display = 'block';
         buildDots();
         render(0);
+      });
+
+      document.addEventListener('dmv:languagechange', () => {
+        updateChrome();
+        if (inSummary) renderSummary();
+        else render(currentIndex);
       });
 
       buildDots();

@@ -1,15 +1,36 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือผู้ขับขี่ California DMV — ภาษาไทย</title>
+  <title>California DMV Driver Handbook</title>
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
     .handbook-wrapper { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
-    .handbook-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; border-radius: 14px; padding: 28px 28px 24px; margin-bottom: 24px; }
+    .handbook-hero { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); color: #fff; border-radius: 14px; padding: 28px 28px 24px; margin-bottom: 20px; }
     .handbook-hero h1 { font-size: 1.5rem; font-weight: 700; margin: 0 0 6px; }
     .handbook-hero p { margin: 0; opacity: .88; font-size: .92rem; }
+    .en-notice-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      color: #1e3a5f;
+      font-size: .93rem;
+      line-height: 1.6;
+    }
+    .en-notice-banner strong { display: block; font-size: .98rem; margin-bottom: 6px; color: #1d4ed8; }
+    .en-notice-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .en-notice-actions a {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 8px; font-weight: 600; font-size: .86rem; text-decoration: none;
+    }
+    .en-notice-primary { background: #1d4ed8; color: #fff; }
+    .en-notice-primary:hover { background: #1e40af; }
+    .en-notice-secondary { background: #fff; color: #1d4ed8; border: 1px solid #bfdbfe; }
+    .en-notice-secondary:hover { background: #dbeafe; }
     .toc-box { background: #f0f4ff; border: 1px solid #c7d7f5; border-radius: 10px; padding: 18px 22px; margin-bottom: 28px; }
     .toc-box h2 { font-size: 1rem; font-weight: 700; color: #1e3a5f; margin: 0 0 10px; }
     .toc-box ol { margin: 0; padding-left: 20px; }
@@ -38,21 +59,32 @@
     <div class="logo-seal" aria-hidden="true"><span>CA<br>DMV</span></div>
     <div class="header-text">
       <span class="header-title">Department of Motor Vehicles</span>
-      <span class="header-sub" id="hb-header-sub">California DMV Handbook — ภาษาไทย</span>
+      <span class="header-sub" id="hb-header-sub">State of California — Driver Handbook</span>
     </div>
-    <a class="header-home-btn" id="hb-back-link" href="index.html">← กลับหน้าหมวด</a>
+    <a class="header-home-btn" id="hb-back-link" href="index.html">← Back to Category</a>
   </header>
 
   <main class="handbook-wrapper" role="main">
     <div class="handbook-hero">
-      <h1 id="hb-title">กำลังโหลดคู่มือ...</h1>
+      <h1 id="hb-title">Loading handbook...</h1>
       <p id="hb-subtitle"></p>
     </div>
 
-    <div class="tts-toolbar" role="region" aria-label="ตัวเล่นเสียงอ่านคู่มือ">
-      <button type="button" class="tts-all-btn" id="tts-all-btn">🔊 อ่านทั้งหมด</button>
-      <button type="button" class="tts-stop-btn" id="tts-stop-btn" hidden>⏹ หยุด</button>
-      <label class="tts-speed-label" for="tts-speed">ความเร็ว:</label>
+    <div class="en-notice-banner" id="en-notice-banner" role="note" style="display:none;">
+      <strong>Official English California DMV Handbook &amp; Full English Practice</strong>
+      <span>
+        The summarized audio study guide below is currently available in Thai. You can read the official English handbook directly on the California DMV website — and all 200 practice, test-set, and mock exam questions for this category are available in full English!
+      </span>
+      <div class="en-notice-actions">
+        <a class="en-notice-primary" href="https://www.dmv.ca.gov/portal/driver-handbooks/" target="_blank" rel="noopener noreferrer">📘 Official CA DMV Handbooks (English) ↗</a>
+        <a class="en-notice-secondary" id="en-notice-practice" href="category-practice.html">📝 Practice 200 Questions in English →</a>
+      </div>
+    </div>
+
+    <div class="tts-toolbar" role="region" aria-label="Audio handbook reader">
+      <button type="button" class="tts-all-btn" id="tts-all-btn">🔊 Read All</button>
+      <button type="button" class="tts-stop-btn" id="tts-stop-btn" hidden>⏹ Stop</button>
+      <label class="tts-speed-label" id="tts-speed-label" for="tts-speed">Speed:</label>
       <select class="tts-speed-select" id="tts-speed">
         <option value="0.75">0.75×</option>
         <option value="1" selected>1×</option>
@@ -60,22 +92,24 @@
         <option value="1.5">1.5×</option>
         <option value="2">2×</option>
       </select>
-      <span class="tts-status" id="tts-status">พร้อมอ่านเสียง</span>
+      <span class="tts-status" id="tts-status">Ready to read</span>
     </div>
 
     <div id="hb-content"></div>
+
     <div class="community-inline-bar" data-community-bar>
-      <a href="community.html" class="cbar-fallback-link">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 Share your exam result / cheer on the creator &amp; read all reviews →</a>
     </div>
-    <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="พื้นที่โฆษณา"></div>
+    <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="Sponsored" data-i18n-attr="aria-label:ad.label"></div>
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span data-i18n="footer.text">California DMV Written Test Practice — ภาษาไทย &nbsp;|&nbsp; อ้างอิงจาก California Driver Handbook</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
-    <a href="community.html" class="footer-community-link">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
 
+  <script src="assets/js/i18n.js"></script>
   <script src="assets/js/license-data.js"></script>
   <script src="assets/js/category-runner.js"></script>
   <script src="assets/js/comments.js"></script>
@@ -85,25 +119,87 @@
       const typeId = DMVCategory.getType();
       const meta = DMVCategory.getLicenseMeta(typeId);
       document.getElementById('hb-back-link').href = `license.html?type=${typeId}`;
-      document.getElementById('hb-header-sub').textContent = `${meta.code} — คู่มือภาษาไทย`;
+      document.getElementById('en-notice-practice').href = `category-practice.html?type=${typeId}`;
+
+      const allBtn = document.getElementById('tts-all-btn');
+      const stopBtn = document.getElementById('tts-stop-btn');
+      const statusEl = document.getElementById('tts-status');
+      const speedLabel = document.getElementById('tts-speed-label');
+      const noticeBanner = document.getElementById('en-notice-banner');
+
+      let hb = null;
+      let tocHeadingEl = null;
+      const speakBlocks = [];
+      let playing = false;
+      let activeIdx = -1;
+
+      function updateChrome() {
+        const loc = getLicenseLocalized(meta);
+        const hbMode = loc.mode ? loc.mode('handbook') : null;
+        document.getElementById('hb-back-link').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
+        document.getElementById('hb-header-sub').textContent = I18N.pick(
+          `${meta.code} — Study Handbook`,
+          `${meta.code} — คู่มือภาษาไทย`
+        );
+        noticeBanner.style.display = I18N.isThai() ? 'none' : 'block';
+
+        if (hb) {
+          const enTitle = `${loc.name} — ${hbMode ? hbMode.label : 'Study Handbook'}`;
+          const enSub = hbMode ? hbMode.desc : loc.desc;
+          document.title = I18N.pick(enTitle, hb.title);
+          document.getElementById('hb-title').textContent = I18N.pick(enTitle, hb.title);
+          document.getElementById('hb-subtitle').textContent = I18N.pick(enSub, hb.subtitle || '');
+        } else {
+          document.getElementById('hb-title').textContent = I18N.pick('Loading handbook...', 'กำลังโหลดคู่มือ...');
+        }
+
+        if (tocHeadingEl) {
+          tocHeadingEl.textContent = I18N.pick('Table of Contents (Thai Study Guide)', 'สารบัญ');
+        }
+
+        speedLabel.textContent = I18N.pick('Speed:', 'ความเร็ว:');
+        stopBtn.textContent = I18N.pick('⏹ Stop', '⏹ หยุด');
+        allBtn.textContent = playing
+          ? I18N.pick('⏸ Reading...', '⏸ กำลังอ่าน...')
+          : I18N.pick('🔊 Read All (Thai Audio)', '🔊 อ่านทั้งหมด');
+        if (!playing) {
+          statusEl.textContent = I18N.pick('Ready to read (Thai voice)', 'พร้อมอ่านเสียง');
+        } else if (activeIdx >= 0 && speakBlocks[activeIdx]) {
+          statusEl.textContent = I18N.pick('Reading: ', 'กำลังอ่าน: ') + speakBlocks[activeIdx].headingEl.querySelector('span').textContent;
+        }
+        speakBlocks.forEach((b, i) => {
+          b.btn.textContent = (playing && activeIdx === i)
+            ? I18N.pick('⏹ Stop', '⏹ หยุด')
+            : I18N.pick('🔊 Listen', '🔊 ฟัง');
+        });
+      }
+
+      updateChrome();
 
       await DMVCategory.loadScript(`assets/js/banks/${typeId}-handbook.js`);
-      const hb = (window.DMV_CATEGORY_HANDBOOK || {})[typeId];
+      hb = (window.DMV_CATEGORY_HANDBOOK || {})[typeId];
       if (!hb) {
-        document.getElementById('hb-title').textContent = 'ไม่พบข้อมูลคู่มือ';
+        document.getElementById('hb-title').textContent = I18N.pick('Handbook data not found', 'ไม่พบข้อมูลคู่มือ');
         return;
       }
-      document.title = hb.title;
-      document.getElementById('hb-title').textContent = hb.title;
-      document.getElementById('hb-subtitle').textContent = hb.subtitle || '';
 
       const container = document.getElementById('hb-content');
       const toc = document.createElement('div');
       toc.className = 'toc-box';
-      toc.innerHTML = '<h2>สารบัญ</h2><ol>' + hb.chapters.map(c => `<li><a href="#${c.id}">${c.title}</a></li>`).join('') + '</ol>';
+      tocHeadingEl = document.createElement('h2');
+      const ol = document.createElement('ol');
+      hb.chapters.forEach(c => {
+        const li = document.createElement('li');
+        const a = document.createElement('a');
+        a.href = `#${c.id}`;
+        a.textContent = c.title;
+        li.appendChild(a);
+        ol.appendChild(li);
+      });
+      toc.appendChild(tocHeadingEl);
+      toc.appendChild(ol);
       container.appendChild(toc);
 
-      const speakBlocks = [];
       hb.chapters.forEach(ch => {
         const sec = document.createElement('section');
         sec.className = 'hb-section';
@@ -122,7 +218,7 @@
           const btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'tts-sec-btn';
-          btn.textContent = '🔊 ฟัง';
+          btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
           btn.addEventListener('click', () => playFrom(idx, false));
           h3.appendChild(span);
           h3.appendChild(btn);
@@ -139,11 +235,6 @@
 
       const synth = window.speechSynthesis;
       let rate = 1;
-      let playing = false;
-      let activeIdx = -1;
-      const allBtn = document.getElementById('tts-all-btn');
-      const stopBtn = document.getElementById('tts-stop-btn');
-      const statusEl = document.getElementById('tts-status');
 
       document.getElementById('tts-speed').addEventListener('change', e => {
         rate = parseFloat(e.target.value) || 1;
@@ -151,20 +242,21 @@
 
       function stopSpeech() {
         playing = false;
+        activeIdx = -1;
         if (synth) synth.cancel();
         speakBlocks.forEach(b => {
           b.headingEl.classList.remove('is-speaking-heading');
           b.btn.classList.remove('is-playing');
-          b.btn.textContent = '🔊 ฟัง';
+          b.btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
         });
-        allBtn.textContent = '🔊 อ่านทั้งหมด';
+        allBtn.textContent = I18N.pick('🔊 Read All (Thai Audio)', '🔊 อ่านทั้งหมด');
         stopBtn.hidden = true;
-        statusEl.textContent = 'พร้อมอ่านเสียง';
+        statusEl.textContent = I18N.pick('Ready to read (Thai voice)', 'พร้อมอ่านเสียง');
       }
 
       function playFrom(idx, continuous) {
         if (!synth) {
-          statusEl.textContent = 'เบราว์เซอร์ไม่รองรับเสียงอ่านอัตโนมัติ';
+          statusEl.textContent = I18N.pick('Browser does not support text-to-speech', 'เบราว์เซอร์ไม่รองรับเสียงอ่านอัตโนมัติ');
           return;
         }
         if (playing && activeIdx === idx && !continuous) {
@@ -175,7 +267,7 @@
         playing = true;
         activeIdx = idx;
         stopBtn.hidden = false;
-        allBtn.textContent = '⏸ กำลังอ่าน...';
+        allBtn.textContent = I18N.pick('⏸ Reading...', '⏸ กำลังอ่าน...');
 
         function next(i) {
           if (!playing || i >= speakBlocks.length) {
@@ -186,8 +278,8 @@
           const b = speakBlocks[i];
           b.headingEl.classList.add('is-speaking-heading');
           b.btn.classList.add('is-playing');
-          b.btn.textContent = '⏹ หยุด';
-          statusEl.textContent = 'กำลังอ่าน: ' + b.headingEl.querySelector('span').textContent;
+          b.btn.textContent = I18N.pick('⏹ Stop', '⏹ หยุด');
+          statusEl.textContent = I18N.pick('Reading: ', 'กำลังอ่าน: ') + b.headingEl.querySelector('span').textContent;
 
           const u = new SpeechSynthesisUtterance(b.text);
           u.lang = 'th-TH';
@@ -195,7 +287,7 @@
           u.onend = () => {
             b.headingEl.classList.remove('is-speaking-heading');
             b.btn.classList.remove('is-playing');
-            b.btn.textContent = '🔊 ฟัง';
+            b.btn.textContent = I18N.pick('🔊 Listen', '🔊 ฟัง');
             if (continuous && playing) next(i + 1);
             else stopSpeech();
           };
@@ -210,6 +302,9 @@
         else playFrom(0, true);
       });
       stopBtn.addEventListener('click', stopSpeech);
+
+      document.addEventListener('dmv:languagechange', updateChrome);
+      updateChrome();
     })();
   </script>
 </body>

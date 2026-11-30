@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือผู้ขับขี่มอเตอร์ไซค์ California — ฉบับภาษาไทย</title>
+  <title>California Motorcycle Handbook — Study Guide</title>
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
     .handbook-wrapper {
@@ -351,18 +351,24 @@
     </div>
     <div class="header-text">
       <span class="header-title">Department of Motor Vehicles</span>
-      <span class="header-sub">California Motorcycle Handbook (DL 600M) — ภาษาไทย</span>
+      <span class="header-sub" data-i18n="header.sub">State of California — Driving Test Practice</span>
     </div>
-    <a class="header-home-btn" href="motorcycle.html" aria-label="กลับหน้าหมวดมอเตอร์ไซค์">
-      ← หมวดมอเตอร์ไซค์
+    <a class="header-home-btn" href="license.html?type=m1" aria-label="Back to Class M1" id="mhb-back-link">
+      ← Class M1
     </a>
   </header>
 
   <main class="handbook-wrapper" role="main">
 
     <div class="handbook-hero">
-      <h1>คู่มือผู้ขับขี่มอเตอร์ไซค์ California</h1>
-      <p>สรุปเนื้อหาสำคัญ 8 บทจาก California Motorcycle Handbook (DL 600M) พร้อมเสียงบรรยาย AI</p>
+      <h1 id="mhb-hero-title">California Motorcycle Handbook (DL 600M)</h1>
+      <p id="mhb-hero-sub">Key 8-chapter study summary based on the official California Motorcycle Handbook (DL 600M)</p>
+    </div>
+
+    <div id="mhb-en-notice" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:16px 20px;margin-bottom:22px;color:#0b3b8c;font-size:.92rem;line-height:1.55;">
+      <strong>🏍️ Official English Handbook:</strong> The audio study guide below is our Thai-narrated summary. For the full official English handbook, visit
+      <a href="https://www.dmv.ca.gov/portal/handbook/motorcycle-handbook/" target="_blank" rel="noopener noreferrer" style="color:#0057ff;font-weight:700;text-decoration:underline;">California DMV Motorcycle Handbook (Official English) ↗</a>
+      — or practice with our <a href="motorcycle.html" style="color:#0057ff;font-weight:700;text-decoration:underline;">200 English Class M1 Questions →</a>
     </div>
 
     <div class="tts-toolbar" role="region" aria-label="ตัวเล่นเสียงบรรยายคู่มือ">
@@ -535,10 +541,31 @@
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span>California DMV Motorcycle Test Practice — ภาษาไทย &nbsp;|&nbsp; อ้างอิงจาก California Motorcycle Handbook (DL 600M)</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
-    <a href="community.html" class="footer-community-link">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
+
+  <script src="assets/js/i18n.js"></script>
+  <script>
+    (function () {
+      function syncMotoHandbookLang() {
+        var isTh = typeof I18N !== 'undefined' && I18N.isThai();
+        var notice = document.getElementById('mhb-en-notice');
+        if (notice) notice.style.display = isTh ? 'none' : 'block';
+        var t = document.getElementById('mhb-hero-title');
+        var s = document.getElementById('mhb-hero-sub');
+        var b = document.getElementById('mhb-back-link');
+        if (t) t.textContent = isTh ? 'คู่มือผู้ขับขี่มอเตอร์ไซค์ California' : 'California Motorcycle Handbook (DL 600M)';
+        if (s) s.textContent = isTh
+          ? 'สรุปเนื้อหาสำคัญ 8 บทจาก California Motorcycle Handbook (DL 600M) พร้อมเสียงบรรยาย AI'
+          : 'Key 8-chapter study summary based on the official California Motorcycle Handbook (DL 600M)';
+        if (b) b.textContent = isTh ? '← หมวดมอเตอร์ไซค์' : '← Class M1';
+      }
+      document.addEventListener('DOMContentLoaded', syncMotoHandbookLang);
+      document.addEventListener('dmv:languagechange', syncMotoHandbookLang);
+    })();
+  </script>
 
   <script>
 (function () {

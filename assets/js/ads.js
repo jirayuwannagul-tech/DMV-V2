@@ -1,63 +1,102 @@
 /* ============================================================
    Monetization, Donation, Sponsor & AdSense Configuration
-   ศูนย์กลางตั้งค่าทั้ง 3 ส่วนในไฟล์เดียว (รองรับทุกหน้า)
-   1. DONATION_CONFIG  — ปุ่มบริจาคตอนสอบผ่าน (Zelle QR + Stripe)
-   2. SPONSOR_CONFIG   — ช่องรับสปอนเซอร์ (.sponsor-slot)
-   3. ADSENSE_CONFIG   — โครง Google AdSense (ยังไม่ยิง request จนกว่าจะมีรหัส ca-pub-...)
+   Bilingual (English default + Thai) via I18N
    ============================================================ */
 (function () {
   'use strict';
 
-  /* ── 1. DONATION CONFIG (รอเสียบลิงก์ Stripe Payment Link จริงตรงนี้) ── */
+  function isTh() {
+    return typeof I18N !== 'undefined' && I18N.isThai();
+  }
+  function pick(enText, thText) {
+    return isTh() ? thText : enText;
+  }
+
+  /* ── 1. DONATION CONFIG ─────────────────────────────────────────────── */
   var DONATION_CONFIG = {
     enabled: true,
     zelleQrUrl: 'assets/img/support-zelle-qr.jpg',
     zelleAccountName: 'Jirayu Wannagul',
-    // ★ จุดรอเสียบลิงก์ Stripe Payment Link จริง (เช่น 'https://buy.stripe.com/xxxxxxxxxx')
-    // เมื่อใส่ลิงก์จริงแล้ว ปุ่มบัตรเครดิต / Apple Pay จะเปิดใช้งานและกดจ่ายได้ทันทีทุกหน้า
     stripePaymentLinkUrl: 'https://donate.stripe.com/6oUaEQaIW5Yhc4RfMc04800',
-    // ข้อความบนกล่องบริจาคเมื่อสอบผ่าน
-    passHeading: '🎉 ยินดีด้วย! คุณสอบผ่านแล้ว',
-    passText: 'เว็บนี้เปิดให้ซ้อมฟรี 100% หากมีประโยชน์ สามารถเลี้ยงกาแฟหรือช่วยค่าเซิร์ฟเวอร์ผู้พัฒนาได้ตามสมัครใจครับ',
-    zelleBtnText: 'สแกน Zelle QR',
-    stripeBtnText: 'บัตรเครดิต / Apple Pay',
-    stripePendingText: 'บัตร / Apple Pay (รอเชื่อมต่อ Stripe)'
+    passHeading: {
+      en: '🎉 Congratulations! You Passed!',
+      th: '🎉 ยินดีด้วย! คุณสอบผ่านแล้ว'
+    },
+    passText: {
+      en: 'This practice site is 100% free. If it helped you pass, feel free to buy the creator a coffee or help cover server costs.',
+      th: 'เว็บนี้เปิดให้ซ้อมฟรี 100% หากมีประโยชน์ สามารถเลี้ยงกาแฟหรือช่วยค่าเซิร์ฟเวอร์ผู้พัฒนาได้ตามสมัครใจครับ'
+    },
+    zelleBtnText: {
+      en: 'Scan Zelle QR',
+      th: 'สแกน Zelle QR'
+    },
+    stripeBtnText: {
+      en: 'Credit Card / Apple Pay',
+      th: 'บัตรเครดิต / Apple Pay'
+    },
+    stripePendingText: {
+      en: 'Card / Apple Pay (Pending Stripe)',
+      th: 'บัตร / Apple Pay (รอเชื่อมต่อ Stripe)'
+    }
   };
 
   /* ── 2. SPONSOR CONFIG (.sponsor-slot) ──────────────────────────────── */
   var SPONSOR_CONFIG = {
     enabled: true,
     mode: 'banner',
-    badge: 'STATESIDE THAILAND · USA → THAILAND',
-    title: 'Stateside Secondhand Finder — ฝากหาของมือสอง & ส่งของจากอเมริกากลับไทย',
-    description: 'ตามหาเบส กีตาร์ กล้อง Sony, Nikon, Canon และของสะสมวินเทจจาก eBay & Reverb หรือสั่งซื้อเองแล้วฝากส่งกลับไทยก็ได้',
-    ctaText: 'ฝากหาของ / ดูเว็บ ↗',
+    badge: {
+      en: 'STATESIDE THAILAND · USA → THAILAND',
+      th: 'STATESIDE THAILAND · USA → THAILAND'
+    },
+    title: {
+      en: 'Stateside Secondhand Finder — US Vintage & Secondhand Sourcing to Thailand',
+      th: 'Stateside Secondhand Finder — ฝากหาของมือสอง & ส่งของจากอเมริกากลับไทย'
+    },
+    description: {
+      en: 'Find guitars, basses, Sony/Nikon/Canon cameras & vintage collectibles from eBay & Reverb, or shop yourself and ship to Thailand.',
+      th: 'ตามหาเบส กีตาร์ กล้อง Sony, Nikon, Canon และของสะสมวินเทจจาก eBay & Reverb หรือสั่งซื้อเองแล้วฝากส่งกลับไทยก็ได้'
+    },
+    ctaText: {
+      en: 'Visit Website ↗',
+      th: 'ฝากหาของ / ดูเว็บ ↗'
+    },
     url: 'https://statesidethailand.com/?utm_source=openbot',
     imageUrl: 'assets/img/stateside-cover.webp',
-    imageAlt: 'Stateside Secondhand Finder — เบส กีตาร์ กล้อง และของสะสมบนโต๊ะไม้'
+    imageAlt: 'Stateside Secondhand Finder'
   };
 
   var SPONSOR_INQUIRY_CONFIG = {
     enabled: true,
     mode: 'inquiry',
-    badge: 'เปิดรับสปอนเซอร์ · SPONSOR SPOT',
-    title: 'สนใจลงโฆษณา / สปอนเซอร์บน cadmvthai.com?',
-    description: 'เข้าถึงคนไทยในแคลิฟอร์เนียที่กำลังเตรียมสอบใบขับขี่โดยตรง เหมาะสำหรับโรงเรียนสอนขับรถ ประกันรถยนต์ ทนายความ และธุรกิจคนไทยใน CA',
+    badge: {
+      en: 'SPONSOR SPOT · ADVERTISE HERE',
+      th: 'เปิดรับสปอนเซอร์ · SPONSOR SPOT'
+    },
+    title: {
+      en: 'Want to sponsor or advertise on cadmvthai.com?',
+      th: 'สนใจลงโฆษณา / สปอนเซอร์บน cadmvthai.com?'
+    },
+    description: {
+      en: 'Reach California DMV test-takers directly — ideal for driving schools, auto insurance agents, attorneys, and local businesses.',
+      th: 'เข้าถึงคนไทยในแคลิฟอร์เนียที่กำลังเตรียมสอบใบขับขี่โดยตรง เหมาะสำหรับโรงเรียนสอนขับรถ ประกันรถยนต์ ทนายความ และธุรกิจคนไทยใน CA'
+    },
     contactEmail: 'jirayuwannagul@gmail.com',
-    ctaText: '✉️ ติดต่อลงโฆษณา',
-    url: 'mailto:jirayuwannagul@gmail.com?subject=%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%A5%E0%B8%87%E0%B8%AA%E0%B8%9B%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%99%20cadmvthai.com',
+    ctaText: {
+      en: '✉️ Contact to Sponsor',
+      th: '✉️ ติดต่อลงโฆษณา'
+    },
+    url: 'mailto:jirayuwannagul@gmail.com?subject=Sponsor%20Inquiry%20on%20cadmvthai.com',
     icon: '📢',
     imageUrl: '',
-    imageAlt: 'พื้นที่เปิดรับสปอนเซอร์บน cadmvthai.com'
+    imageAlt: 'Sponsor space on cadmvthai.com'
   };
 
-  /* ── 3. GOOGLE ADSENSE CONFIG (ยังไม่ยิง request จนกว่าจะมีรหัสจริง) ── */
+  /* ── 3. GOOGLE ADSENSE CONFIG ───────────────────────────────────────── */
   var ADSENSE_CONFIG = {
-    enabled: false,     // เปลี่ยนเป็น true เมื่อพร้อมเปิดใช้งาน AdSense จริง
-    publisherId: '',    // ใส่รหัส ca-pub-XXXXXXXXXXXXXXXX จากบัญชี Google AdSense
-    autoAds: true,      // ให้ Google วางตำแหน่งโฆษณาอัตโนมัติ (Auto Ads)
+    enabled: false,
+    publisherId: '',
+    autoAds: true,
     slots: {
-      // ใส่รหัส Ad Unit Slot ID (ตัวเลข 10 หลัก) หากต้องการใช้ Display Ad เฉพาะจุด
       'home-bottom': '',
       'license-hub': '',
       'exam-summary': '',
@@ -65,6 +104,8 @@
       'handbook-bottom': ''
     }
   };
+
+  var lastPassRenderArgs = null;
 
   /* ============================================================
      HELPERS
@@ -77,6 +118,11 @@
 
   function isValidAdSensePublisherId(id) {
     return /^ca-pub-\d{10,}$/.test((id || '').trim());
+  }
+
+  function txt(val) {
+    if (val && typeof val === 'object') return isTh() ? (val.th || val.en || '') : (val.en || val.th || '');
+    return val || '';
   }
 
   /* ============================================================
@@ -92,12 +138,18 @@
       modal.innerHTML =
         '<div class="support-backdrop" data-support-close></div>' +
         '<section class="support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">' +
-          '<button class="support-close" type="button" data-support-close aria-label="ปิดหน้าต่างสนับสนุน">×</button>' +
-          '<h2 id="support-title">สนับสนุนผู้พัฒนา</h2>' +
-          '<p>เว็บไซต์นี้จัดทำขึ้นเพื่อช่วยผู้สอบใบขับขี่ฟรี หากมีประโยชน์ สามารถสนับสนุนค่าเว็บไซต์ได้ตามสมัครใจครับ</p>' +
-          '<img src="' + DONATION_CONFIG.zelleQrUrl + '" alt="QR สำหรับสนับสนุนผ่าน Zelle ชื่อ ' + DONATION_CONFIG.zelleAccountName + '" class="support-qr">' +
+          '<button class="support-close" type="button" data-support-close data-i18n-attr="aria-label:home.support.close" aria-label="Close">×</button>' +
+          '<h2 id="support-title" data-i18n="home.support.modal.title">' + pick('Support the Creator', 'สนับสนุนผู้พัฒนา') + '</h2>' +
+          '<p data-i18n="home.support.modal.text">' + pick(
+            'This site is 100% free to help everyone prepare for the California DMV exam. If you found it helpful, you can optionally support server costs below.',
+            'เว็บไซต์นี้จัดทำขึ้นเพื่อช่วยผู้สอบใบขับขี่ฟรี 100% หากมีประโยชน์ สามารถสนับสนุนค่าเว็บไซต์ได้ตามสมัครใจครับ'
+          ) + '</p>' +
+          '<img src="' + DONATION_CONFIG.zelleQrUrl + '" alt="Zelle QR — ' + DONATION_CONFIG.zelleAccountName + '" class="support-qr">' +
           '<div class="support-modal-stripe-wrap" data-stripe-modal-slot></div>' +
-          '<p class="support-note">ไม่ใช่เว็บไซต์ทางการของ California DMV และไม่มีการบังคับชำระเงินเพื่อใช้งาน</p>' +
+          '<p class="support-note" data-i18n="home.support.modal.note">' + pick(
+            'Not an official California DMV website. No payment is ever required to use this site.',
+            'ไม่ใช่เว็บไซต์ทางการของ California DMV และไม่มีการบังคับชำระเงินเพื่อใช้งาน'
+          ) + '</p>' +
         '</section>';
       document.body.appendChild(modal);
     }
@@ -116,6 +168,7 @@
       });
     }
 
+    if (typeof I18N !== 'undefined') I18N.apply(modal);
     syncStripeButtonInModal(modal);
     return modal;
   }
@@ -146,7 +199,7 @@
       a.href = stripeUrl;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = '💳 ' + DONATION_CONFIG.stripeBtnText;
+      a.textContent = '💳 ' + txt(DONATION_CONFIG.stripeBtnText);
       wrap.appendChild(a);
     }
   }
@@ -163,13 +216,9 @@
     modal.setAttribute('aria-hidden', 'true');
   }
 
-  /**
-   * แสดงหรือซ่อนกล่องบริจาคในหน้าสรุปผลเมื่อสอบผ่าน
-   * @param {boolean} passed
-   * @param {object} [options] - { container: HTMLElement, score?: number, total?: number }
-   */
   function renderPassDonation(passed, options) {
     if (!DONATION_CONFIG.enabled) return;
+    lastPassRenderArgs = { passed: passed, options: options };
     options = options || {};
 
     var summaryCard = options.container || document.querySelector('#summary-area .summary-card');
@@ -186,12 +235,10 @@
       box = document.createElement('div');
       box.className = 'pass-donation-box';
       box.setAttribute('role', 'region');
-      box.setAttribute('aria-label', 'สนับสนุนผู้พัฒนา');
+      box.setAttribute('aria-label', pick('Support the Creator', 'สนับสนุนผู้พัฒนา'));
 
-      // แทรกไว้เหนือตารางสรุปคำตอบ (ใต้ข้อความสรุปคะแนน) เพื่อให้เห็นทันทีไม่ต้องเลื่อนลงล่างสุด
       var anchor = summaryCard.querySelector('.summary-table');
       if (anchor && anchor.parentNode && anchor.parentNode !== summaryCard) {
-        // กรณี table อยู่ใน wrapper div (เช่น category-exam.html)
         anchor = anchor.parentNode;
       }
       if (anchor && anchor.parentNode === summaryCard) {
@@ -208,26 +255,24 @@
 
     var heading = document.createElement('div');
     heading.className = 'pass-donation-title';
-    heading.textContent = DONATION_CONFIG.passHeading;
+    heading.textContent = txt(DONATION_CONFIG.passHeading);
     info.appendChild(heading);
 
     var desc = document.createElement('p');
     desc.className = 'pass-donation-text';
-    desc.textContent = DONATION_CONFIG.passText;
+    desc.textContent = txt(DONATION_CONFIG.passText);
     info.appendChild(desc);
 
     var actions = document.createElement('div');
     actions.className = 'pass-donation-actions';
 
-    // ปุ่ม 1: Zelle QR (เปิด Modal QR เดิม)
     var zelleBtn = document.createElement('button');
     zelleBtn.type = 'button';
     zelleBtn.className = 'btn-donate-zelle';
-    zelleBtn.textContent = '💜 ' + DONATION_CONFIG.zelleBtnText;
+    zelleBtn.textContent = '💜 ' + txt(DONATION_CONFIG.zelleBtnText);
     zelleBtn.addEventListener('click', openSupportModal);
     actions.appendChild(zelleBtn);
 
-    // ปุ่ม 2: บัตรเครดิต / Apple Pay ผ่าน Stripe Payment Link
     var stripeUrl = getStripeUrl();
     if (stripeUrl) {
       var stripeLink = document.createElement('a');
@@ -235,7 +280,7 @@
       stripeLink.href = stripeUrl;
       stripeLink.target = '_blank';
       stripeLink.rel = 'noopener noreferrer';
-      stripeLink.textContent = '💳 ' + DONATION_CONFIG.stripeBtnText;
+      stripeLink.textContent = '💳 ' + txt(DONATION_CONFIG.stripeBtnText);
       actions.appendChild(stripeLink);
     } else {
       var pendingBtn = document.createElement('button');
@@ -243,8 +288,7 @@
       pendingBtn.className = 'btn-donate-stripe is-pending';
       pendingBtn.disabled = true;
       pendingBtn.setAttribute('aria-disabled', 'true');
-      pendingBtn.title = 'รอใส่ลิงก์ Stripe Payment Link ใน assets/js/ads.js';
-      pendingBtn.textContent = '💳 ' + DONATION_CONFIG.stripePendingText;
+      pendingBtn.textContent = '💳 ' + txt(DONATION_CONFIG.stripePendingText);
       actions.appendChild(pendingBtn);
     }
 
@@ -275,7 +319,7 @@
     if (cfg.imageUrl) {
       var img = document.createElement('img');
       img.src = cfg.imageUrl;
-      img.alt = cfg.imageAlt || cfg.title || 'Sponsor';
+      img.alt = cfg.imageAlt || txt(cfg.title) || 'Sponsor';
       img.loading = 'lazy';
       img.decoding = 'async';
       media.appendChild(img);
@@ -287,29 +331,31 @@
     var body = document.createElement('div');
     body.className = 'sponsor-body';
 
-    if (cfg.badge) {
+    var badgeText = txt(cfg.badge);
+    if (badgeText) {
       var badge = document.createElement('span');
       badge.className = 'sponsor-badge';
-      badge.textContent = cfg.badge;
+      badge.textContent = badgeText;
       body.appendChild(badge);
     }
 
     var title = document.createElement('div');
     title.className = 'sponsor-title';
-    title.textContent = cfg.title;
+    title.textContent = txt(cfg.title);
     body.appendChild(title);
 
-    if (cfg.description) {
+    var descText = txt(cfg.description);
+    if (descText) {
       var desc = document.createElement('div');
       desc.className = 'sponsor-desc';
-      desc.textContent = cfg.description;
+      desc.textContent = descText;
       body.appendChild(desc);
     }
 
     if (cfg.contactEmail) {
       var meta = document.createElement('div');
       meta.className = 'sponsor-contact';
-      meta.textContent = 'ติดต่ออีเมล: ' + cfg.contactEmail;
+      meta.textContent = pick('Email: ', 'ติดต่ออีเมล: ') + cfg.contactEmail;
       body.appendChild(meta);
     }
 
@@ -317,10 +363,11 @@
     left.appendChild(body);
     link.appendChild(left);
 
-    if (cfg.ctaText) {
+    var ctaText = txt(cfg.ctaText);
+    if (ctaText) {
       var cta = document.createElement('span');
       cta.className = 'sponsor-cta';
-      cta.textContent = cfg.ctaText;
+      cta.textContent = ctaText;
       link.appendChild(cta);
     }
 
@@ -341,14 +388,13 @@
   }
 
   /* ============================================================
-     3. GOOGLE ADSENSE (Placeholder — ไม่ยิง request จนกว่าจะมีรหัสจริง)
+     3. GOOGLE ADSENSE
      ============================================================ */
   function initAdSense() {
     if (!ADSENSE_CONFIG.enabled) return;
     var pubId = (ADSENSE_CONFIG.publisherId || '').trim();
     if (!isValidAdSensePublisherId(pubId)) return;
 
-    // โหลดสคริปต์ Google AdSense เพียงครั้งเดียวเมื่อมีรหัส ca-pub-... จริง
     if (!document.querySelector('script[data-dmv-adsense="1"]')) {
       var script = document.createElement('script');
       script.async = true;
@@ -358,10 +404,8 @@
       document.head.appendChild(script);
     }
 
-    // เรนเดอร์ Display Ad เฉพาะจุดที่มีการตั้งค่า slot ID ไว้ใน ADSENSE_CONFIG.slots
     var containers = document.querySelectorAll('.adsense-slot[data-ad-slot]');
     if (!containers.length) {
-      // หากหน้ายังไม่ได้วาง .adsense-slot แยกไว้ ให้สร้างต่อท้าย .sponsor-slot สำหรับตำแหน่งที่มี slot ID
       document.querySelectorAll('.sponsor-slot[data-ad-slot]').forEach(function (sp) {
         var key = sp.getAttribute('data-ad-slot');
         var slotId = (ADSENSE_CONFIG.slots && ADSENSE_CONFIG.slots[key]) || '';
@@ -396,15 +440,23 @@
   }
 
   /* ============================================================
-     INIT & PUBLIC API
+     INIT & LANGUAGE SYNC
      ============================================================ */
-  function init() {
+  function refreshLocalized() {
     renderSponsorSlots();
-    // อัปเดต Support Modal ที่มีอยู่แล้ว (เช่น index.html, community.html) ให้แสดงปุ่ม Stripe เมื่อพร้อม
     var existingModal = document.getElementById('support-modal');
     if (existingModal) syncStripeButtonInModal(existingModal);
+    if (lastPassRenderArgs) {
+      renderPassDonation(lastPassRenderArgs.passed, lastPassRenderArgs.options);
+    }
+  }
+
+  function init() {
+    refreshLocalized();
     initAdSense();
   }
+
+  document.addEventListener('dmv:languagechange', refreshLocalized);
 
   window.DMVMonetization = {
     config: {

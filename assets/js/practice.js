@@ -13,7 +13,9 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('dmv:languagechange', () => {
-  if (questions.length) renderQuestion(currentIndex);
+  if (!questions.length) return;
+  renderQuestion(currentIndex);
+  if (document.getElementById('summary-area').style.display !== 'none') showSummary();
 });
 
 function shuffleArray(arr) {
@@ -48,9 +50,12 @@ function renderQuestion(index) {
 
   document.getElementById('progress-fill').style.width  = pct + '%';
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
-  document.getElementById('question-num-label').textContent = `คำถามที่ ${index + 1} จาก ${total}`;
+  document.getElementById('question-num-label').textContent = I18N.pick(
+    `Question ${index + 1} of ${total}`,
+    `คำถามที่ ${index + 1} จาก ${total}`
+  );
   document.getElementById('question-text').textContent  = q.question;
-  document.getElementById('exam-title').textContent     = `190 ข้อ`;
+  document.getElementById('exam-title').textContent     = I18N.pick(`${total} Questions`, `${total} ข้อ`);
 
   renderQuestionMedia(q);
   renderChoices(q);
@@ -139,10 +144,10 @@ function showFeedbackForAnswered(q) {
   let html;
   if (isCorrect) {
     box.className = 'practice-feedback feedback-correct';
-    html = `<strong>✓ ถูกต้อง!</strong>`;
+    html = `<strong>✓ ${I18N.pick('Correct!', 'ถูกต้อง!')}</strong>`;
   } else {
     box.className = 'practice-feedback feedback-wrong';
-    html = `<strong>✗ ผิด</strong> — เฉลย: <span class="feedback-answer">${correctText}</span>`;
+    html = `<strong>✗ ${I18N.pick('Incorrect', 'ผิด')}</strong> — ${I18N.pick('Answer', 'เฉลย')}: <span class="feedback-answer">${correctText}</span>`;
   }
 
   // Explanation (เหตุผล)
@@ -205,7 +210,10 @@ function updateDots() {
 }
 
 function updateScoreLabel() {
-  document.getElementById('score-label').textContent = `ถูก ${correctCount} | ผิด ${wrongCount}`;
+  document.getElementById('score-label').textContent = I18N.pick(
+    `Correct ${correctCount} | Wrong ${wrongCount}`,
+    `ถูก ${correctCount} | ผิด ${wrongCount}`
+  );
 }
 
 /* ── Summary ────────────────────────────────────────────────── */
@@ -237,13 +245,13 @@ function showSummary() {
       <td>
         ${hasAnswer
           ? `<span class="badge-answered">${q.choices[answers[q.id]]}</span>`
-          : '<span class="badge-skipped">ยังไม่ตอบ</span>'
+          : `<span class="badge-skipped">${I18N.pick('Skipped', 'ยังไม่ตอบ')}</span>`
         }
       </td>
       <td><span class="badge-answer">${q.answerText || q.choices[q.answer]}</span></td>
       <td>
         <span class="${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
-          ${isCorrect ? 'ถูก' : 'ผิด'}
+          ${isCorrect ? I18N.pick('Correct', 'ถูก') : I18N.pick('Wrong', 'ผิด')}
         </span>
       </td>
     `;

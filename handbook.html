@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>คู่มือผู้ขับขี่ California — ฉบับภาษาไทย</title>
+  <title>California Driver's Handbook — Study Guide</title>
   <link rel="stylesheet" href="assets/css/main.css" />
   <style>
     .handbook-wrapper {
@@ -359,9 +359,15 @@
   </a>
 
   <div class="handbook-hero">
-    <h1>คู่มือผู้ขับขี่ California ฉบับย่อ</h1>
-    <p>แปลจาก California Quick Reference Driver's Handbook (DL 600X) — California DMV 2025<br>
-    ลิขสิทธิ์ต้นฉบับ © 2025 California Department of Motor Vehicles (CC BY-NC 4.0)</p>
+    <h1 id="hb-hero-title">California Driver's Handbook — Study Guide</h1>
+    <p id="hb-hero-sub">Based on the California Quick Reference Driver's Handbook (DL 600X) — California DMV<br>
+    Original © California Department of Motor Vehicles (CC BY-NC 4.0)</p>
+  </div>
+
+  <div id="handbook-en-notice" style="display:none;background:#eff6ff;border:1px solid #93c5fd;border-radius:12px;padding:16px 20px;margin-bottom:22px;color:#0b3b8c;font-size:.92rem;line-height:1.55;">
+    <strong>📘 Official English Handbook:</strong> The audio study guide below is our Thai-narrated summary. For the full official English handbook, visit
+    <a href="https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/" target="_blank" rel="noopener noreferrer" style="color:#0057ff;font-weight:700;text-decoration:underline;">California DMV Driver's Handbook (Official English) ↗</a>
+    — or jump right into our <a href="practice.html" style="color:#0057ff;font-weight:700;text-decoration:underline;">205 English Practice Questions →</a>
   </div>
 
   <!-- สารบัญ -->
@@ -1127,6 +1133,23 @@
 </main>
 
 <script src="assets/js/i18n.js"></script>
+<script>
+  (function () {
+    function syncHandbookLang() {
+      var isTh = typeof I18N !== 'undefined' && I18N.isThai();
+      var notice = document.getElementById('handbook-en-notice');
+      if (notice) notice.style.display = isTh ? 'none' : 'block';
+      var t = document.getElementById('hb-hero-title');
+      var s = document.getElementById('hb-hero-sub');
+      if (t) t.textContent = isTh ? 'คู่มือผู้ขับขี่ California ฉบับย่อ' : "California Driver's Handbook — Study Guide";
+      if (s) s.innerHTML = isTh
+        ? "แปลจาก California Quick Reference Driver's Handbook (DL 600X) — California DMV 2025<br>ลิขสิทธิ์ต้นฉบับ © 2025 California Department of Motor Vehicles (CC BY-NC 4.0)"
+        : "Based on the California Quick Reference Driver's Handbook (DL 600X) — California DMV<br>Original © California Department of Motor Vehicles (CC BY-NC 4.0)";
+    }
+    document.addEventListener('DOMContentLoaded', syncHandbookLang);
+    document.addEventListener('dmv:languagechange', syncHandbookLang);
+  })();
+</script>
 <script src="assets/js/comments.js"></script>
 <script src="assets/js/ads.js"></script>
 <script>

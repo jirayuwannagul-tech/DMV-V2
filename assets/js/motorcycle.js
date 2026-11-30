@@ -13,7 +13,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('dmv:languagechange', () => {
-  if (questions.length) renderQuestion(currentIndex);
+  if (!questions.length) return;
+  updateDotAriaLabels();
+  renderQuestion(currentIndex);
+  if (document.getElementById('summary-area').style.display !== 'none') showSummary();
 });
 
 function shuffleArray(arr) {
@@ -33,9 +36,15 @@ function initUI() {
     const dot = document.createElement('button');
     dot.className = 'q-dot';
     dot.textContent = i + 1;
-    dot.setAttribute('aria-label', `ข้อที่ ${i + 1}`);
+    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
     dot.addEventListener('click', () => goToQuestion(i));
     dotsEl.appendChild(dot);
+  });
+}
+
+function updateDotAriaLabels() {
+  document.querySelectorAll('.q-dot').forEach((dot, i) => {
+    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
   });
 }
 
@@ -48,9 +57,12 @@ function renderQuestion(index) {
 
   document.getElementById('progress-fill').style.width  = pct + '%';
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
-  document.getElementById('question-num-label').textContent = `คำถามที่ ${index + 1} จาก ${total}`;
+  document.getElementById('question-num-label').textContent = I18N.pick(
+    `Question ${index + 1} of ${total}`,
+    `คำถามที่ ${index + 1} จาก ${total}`
+  );
   document.getElementById('question-text').textContent  = q.question;
-  document.getElementById('exam-title').textContent     = `${total} ข้อ`;
+  document.getElementById('exam-title').textContent     = I18N.pick(`${total} Questions`, `${total} ข้อ`);
 
   renderQuestionMedia(q);
   renderChoices(q);
@@ -101,7 +113,9 @@ function selectChoice(q, choiceIndex) {
   if (answers[q.id] !== undefined) return;  // already answered
 
   answers[q.id] = choiceIndex;
-  const isCorrect = choiceIndex === q.answer;
+  const rawQ = questions.find(item => item.id === q.id) || q;
+  const tq   = translateQuestion(rawQ, I18N.getLanguage(), 'moto');
+  const isCorrect = choiceIndex === tq.answer;
 
   if (isCorrect) {
     correctCount++;
@@ -109,8 +123,8 @@ function selectChoice(q, choiceIndex) {
     wrongCount++;
   }
 
-  lockChoices(q);
-  showFeedbackForAnswered(q);
+  lockChoices(tq);
+  showFeedbackForAnswered(tq);
   updateDots();
   updateScoreLabel();
   showNextOrFinish(currentIndex, questions.length);
@@ -139,10 +153,10 @@ function showFeedbackForAnswered(q) {
   let html;
   if (isCorrect) {
     box.className = 'practice-feedback feedback-correct';
-    html = `<strong>✓ ถูกต้อง!</strong>`;
+    html = `<strong>${I18N.pick('✓ Correct!', '✓ ถูกต้อง!')}</strong>`;
   } else {
     box.className = 'practice-feedback feedback-wrong';
-    html = `<strong>✗ ผิด</strong> — เฉลย: <span class="feedback-answer">${correctText}</span>`;
+    html = `<strong>${I18N.pick('✗ Incorrect', '✗ ผิด')}</strong> — ${I18N.pick('Answer', 'เฉลย')}: <span class="feedback-answer">${correctText}</span>`;
   }
 
   // Explanation (เหตุผล)
@@ -205,7 +219,10 @@ function updateDots() {
 }
 
 function updateScoreLabel() {
-  document.getElementById('score-label').textContent = `ถูก ${correctCount} | ผิด ${wrongCount}`;
+  document.getElementById('score-label').textContent = I18N.pick(
+    `Correct ${correctCount} | Wrong ${wrongCount}`,
+    `ถูก ${correctCount} | ผิด ${wrongCount}`
+  );
 }
 
 /* ── Summary ────────────────────────────────────────────────── */
@@ -226,6 +243,10 @@ function showSummary() {
 
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';
+  const unansweredText = I18N.pick('Unanswered', 'ยังไม่ตอบ');
+  const correctLabel   = I18N.pick('Correct', 'ถูก');
+  const wrongLabel     = I18N.pick('Wrong', 'ผิด');
+
   questions.forEach((rawQ, i) => {
     const q = translateQuestion(rawQ, I18N.getLanguage(), 'moto');
     const hasAnswer = answers[q.id] !== undefined;
@@ -237,13 +258,13 @@ function showSummary() {
       <td>
         ${hasAnswer
           ? `<span class="badge-answered">${q.choices[answers[q.id]]}</span>`
-          : '<span class="badge-skipped">ยังไม่ตอบ</span>'
+          : `<span class="badge-skipped">${unansweredText}</span>`
         }
       </td>
       <td><span class="badge-answer">${q.answerText || q.choices[q.answer]}</span></td>
       <td>
         <span class="${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
-          ${isCorrect ? 'ถูก' : 'ผิด'}
+          ${isCorrect ? correctLabel : wrongLabel}
         </span>
       </td>
     `;

@@ -30,15 +30,21 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 document.addEventListener('dmv:languagechange', () => {
-  if (questions.length) renderQuestion(currentIndex);
+  if (!questions.length) return;
+  updateHeaderLabels();
+  renderQuestion(currentIndex);
+  if (document.getElementById('summary-area').style.display !== 'none') showSummary();
 });
+
+function updateHeaderLabels() {
+  document.getElementById('exam-label').textContent = I18N.pick('Test Set', 'ชุดข้อสอบ');
+  document.getElementById('exam-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
+  document.title = I18N.pick(`DMV — Test Set ${testNumber}`, `DMV — ชุดที่ ${testNumber}`);
+}
 
 /* ── UI init ────────────────────────────────────────────────── */
 function initUI() {
-  // header labels
-  document.getElementById('exam-label').textContent    = 'ชุดข้อสอบ';
-  document.getElementById('exam-title').textContent    = `ชุดที่ ${testNumber}`;
-  document.title = `DMV — ชุดที่ ${testNumber}`;
+  updateHeaderLabels();
 
   // build question dots
   const dotsEl = document.getElementById('question-dots');
@@ -70,8 +76,10 @@ function renderQuestion(index) {
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
 
   // question heading
-  document.getElementById('question-num-label').textContent =
-    `คำถามที่ ${index + 1} จาก ${total}`;
+  document.getElementById('question-num-label').textContent = I18N.pick(
+    `Question ${index + 1} of ${total}`,
+    `คำถามที่ ${index + 1} จาก ${total}`
+  );
 
   // question text
   document.getElementById('question-text').textContent = q.question;
@@ -270,7 +278,10 @@ function submitExam() {
 
   if (unanswered > 0) {
     const confirmed = window.confirm(
-      `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
+      I18N.pick(
+        `You have ${unanswered} unanswered question(s).\nSubmit exam anyway?`,
+        `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
+      )
     );
     if (!confirmed) return;
   }
@@ -291,7 +302,7 @@ function showSummary() {
     return sum + (answers[q.id] === q.answer ? 1 : 0);
   }, 0);
 
-  document.getElementById('summary-test-title').textContent = `ชุดที่ ${testNumber}`;
+  document.getElementById('summary-test-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
   document.getElementById('summary-total').textContent      = total;
   document.getElementById('summary-total-score').textContent = total;
   document.getElementById('summary-score').textContent      = score;
@@ -312,7 +323,7 @@ function showSummary() {
     const tr = document.createElement('tr');
     const hasAnswer = answers[q.id] !== undefined;
     const isCorrect = hasAnswer && answers[q.id] === q.answer;
-    const selectedText = hasAnswer ? q.choices[answers[q.id]] : 'ยังไม่ตอบ';
+    const selectedText = hasAnswer ? q.choices[answers[q.id]] : I18N.pick('Unanswered', 'ยังไม่ตอบ');
     const correctText = q.answerText || q.choices[q.answer];
 
     tr.innerHTML = `
@@ -321,13 +332,13 @@ function showSummary() {
       <td>
         ${hasAnswer
           ? `<span class="badge-answered">${selectedText}</span>`
-          : '<span class="badge-skipped">ยังไม่ตอบ</span>'
+          : `<span class="badge-skipped">${I18N.pick('Unanswered', 'ยังไม่ตอบ')}</span>`
         }
       </td>
       <td><span class="badge-answer">${correctText}</span></td>
       <td>
         <span class="${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
-          ${isCorrect ? 'ถูก' : 'ผิด'}
+          ${isCorrect ? I18N.pick('Correct', 'ถูก') : I18N.pick('Wrong', 'ผิด')}
         </span>
       </td>
     `;

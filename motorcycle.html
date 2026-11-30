@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="ฝึกซ้อมข้อสอบใบขับขี่มอเตอร์ไซค์ — สุ่มคำถามทั้งหมด พร้อมเฉลยทันที" />
-  <title data-i18n="moto.title">DMV — ฝึกซ้อมข้อสอบใบขับขี่มอเตอร์ไซค์</title>
+  <meta name="description" content="Practice all California DMV Class M1 motorcycle questions shuffled with instant answers." />
+  <title data-i18n="moto.title">DMV — Motorcycle Practice (Class M1)</title>
   <link rel="stylesheet" href="assets/css/main.css" />
 </head>
 <body>
@@ -15,7 +15,7 @@
     </div>
     <div class="header-text">
       <span class="header-title">Department of Motor Vehicles</span>
-      <span class="header-sub" data-i18n="header.sub">State of California — ซ้อมสอบใบขับขี่</span>
+      <span class="header-sub" data-i18n="header.sub">State of California — Driving Test Practice</span>
     </div>
   </header>
 
@@ -24,29 +24,29 @@
     <!-- ─── EXAM AREA ──────────────────────────────────────────── -->
     <div class="exam-container" id="exam-area">
 
-      <div class="exam-header" role="region" aria-label="ข้อมูลการฝึกซ้อม">
+      <div class="exam-header" role="region" aria-label="Practice Info">
         <div class="exam-header-left">
-          <span class="exam-header-label" data-i18n="moto.label">มอเตอร์ไซค์</span>
-          <span class="exam-header-title" id="exam-title">ฝึกซ้อม</span>
+          <span class="exam-header-label" data-i18n="moto.label">Motorcycle</span>
+          <span class="exam-header-title" id="exam-title">Practice</span>
         </div>
         <div class="exam-progress" role="status" aria-live="polite">
           <span class="progress-label" id="progress-label">1 / 1</span>
           <div class="progress-track" role="progressbar"
                aria-valuemin="0" aria-valuemax="100"
-               aria-label="ความคืบหน้า">
+               aria-label="Progress">
             <div class="progress-fill" id="progress-fill" style="width:1%"></div>
           </div>
         </div>
       </div>
 
       <nav class="question-dots" id="question-dots"
-           aria-label="ข้อที่" role="navigation">
+           aria-label="Question numbers" role="navigation">
       </nav>
 
-      <article class="question-card" aria-label="คำถาม">
+      <article class="question-card" aria-label="Question">
         <div class="question-card-top">
-          <span id="question-num-label">คำถามที่ 1 จาก 1</span>
-          <span id="score-label" style="font-size:.82rem;font-weight:600;color:var(--dmv-green);">ถูก 0 | ผิด 0</span>
+          <span id="question-num-label">Question 1 of 1</span>
+          <span id="score-label" style="font-size:.82rem;font-weight:600;color:var(--dmv-green);">Correct 0 | Wrong 0</span>
         </div>
         <div class="question-card-body">
           <p class="question-text" id="question-text" role="heading" aria-level="2"></p>
@@ -56,23 +56,23 @@
         </div>
       </article>
 
-      <nav class="exam-nav" aria-label="นำทางข้อสอบ">
-        <a href="index.html" class="btn btn-outline" aria-label="กลับหน้าหลัก" data-i18n-attr="aria-label:nav.back">
+      <nav class="exam-nav" aria-label="Exam Navigation">
+        <a href="index.html" class="btn btn-outline" aria-label="Back to Home" data-i18n-attr="aria-label:nav.back">
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 8l6-6 6 6M4 6v7h3v-4h2v4h3V6" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span data-i18n="nav.back">หน้าหลัก</span>
+          <span data-i18n="nav.home">Home</span>
         </a>
         <button class="btn btn-primary" id="btn-next" style="display:none;" onclick="nextQuestion()">
-          ถัดไป
+          <span data-i18n="btn.next">Next</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M6 3l4 5-4 5" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         <button class="btn btn-submit" id="btn-finish" style="display:none;" onclick="showSummary()">
-          ดูผลสรุป
+          <span data-i18n="btn.finish">View Summary</span>
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <path d="M2 8h12M9 4l5 4-5 4" stroke="currentColor" stroke-width="1.8"
                   stroke-linecap="round" stroke-linejoin="round"/>
@@ -84,27 +84,27 @@
 
     <!-- ─── SUMMARY AREA ───────────────────────────────────────── -->
     <div id="summary-area" style="display:none; width:100%; max-width:960px;">
-      <div class="summary-card" role="region" aria-label="สรุปผลการฝึกซ้อม">
+      <div class="summary-card" role="region" aria-label="Practice Summary">
         <div class="summary-icon" aria-hidden="true">🏍️</div>
-        <h2 class="summary-title" data-i18n="moto.summary.title">สรุปผลการฝึกซ้อม — ใบขับขี่มอเตอร์ไซค์</h2>
+        <h2 class="summary-title" data-i18n="moto.summary.title">Practice Summary — Motorcycle (Class M1)</h2>
         <p class="summary-subtitle">
-          คะแนน <strong id="summary-score">0</strong>/<strong id="summary-total-score">0</strong>
+          <span data-i18n="summary.stat.score">Score</span> <strong id="summary-score">0</strong>/<strong id="summary-total-score">0</strong>
           &nbsp;|&nbsp;
-          ถูก <strong id="summary-correct">0</strong> ข้อ
+          <span data-i18n="summary.stat.correct">Correct</span> <strong id="summary-correct">0</strong>
           &nbsp;/&nbsp;
-          ผิด <strong id="summary-wrong">0</strong> ข้อ
+          <span data-i18n="summary.stat.wrong">Wrong</span> <strong id="summary-wrong">0</strong>
           &nbsp;/&nbsp;
-          ไม่ตอบ <strong id="summary-skipped">0</strong> ข้อ
+          <span data-i18n="summary.stat.skipped">Skipped</span> <strong id="summary-skipped">0</strong>
         </p>
 
-        <table class="summary-table" role="table" aria-label="รายละเอียดคำตอบ">
+        <table class="summary-table" role="table" aria-label="Answer Details">
           <thead>
             <tr>
-              <th scope="col" style="width:48px">ข้อ</th>
-              <th scope="col">คำถาม</th>
-              <th scope="col" style="width:180px">คำตอบที่เลือก</th>
-              <th scope="col" style="width:180px">เฉลย</th>
-              <th scope="col" style="width:80px">ผล</th>
+              <th scope="col" style="width:48px" data-i18n="summary.th.num">#</th>
+              <th scope="col" data-i18n="summary.th.question">Question</th>
+              <th scope="col" style="width:180px" data-i18n="summary.th.yours">Your Answer</th>
+              <th scope="col" style="width:180px" data-i18n="summary.th.correct">Correct Answer</th>
+              <th scope="col" style="width:80px" data-i18n="summary.th.result">Result</th>
             </tr>
           </thead>
           <tbody id="summary-tbody"></tbody>
@@ -116,34 +116,35 @@
               <path d="M2 8a6 6 0 1 0 1.5-4M2 4v4h4" stroke="currentColor"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            เริ่มใหม่
+            <span data-i18n="btn.restart">Practice Again</span>
           </button>
           <button class="btn btn-primary" onclick="window.location.href='index.html'">
             <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M2 8l6-6 6 6M4 6v7h3v-4h2v4h3V6" stroke="currentColor"
                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span data-i18n="nav.back">กลับหน้าหลัก</span>
+            <span data-i18n="nav.back">Back to Home</span>
           </button>
         </div>
       </div>
     </div>
 
     <div class="community-inline-bar" data-community-bar>
-      <a href="community.html" class="cbar-fallback-link">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 Share your exam result / cheer on the creator &amp; read all reviews →</a>
     </div>
 
   </main>
 
   <footer class="site-footer" role="contentinfo">
-    <span data-i18n="footer.text">California DMV Written Test Practice — ภาษาไทย &nbsp;|&nbsp; ข้อมูลอ้างอิงจาก California Driver Handbook</span>
+    <span data-i18n="footer.text">California DMV Written Test Practice — English &amp; Thai | Based on the official California Driver Handbook</span>
     <span class="footer-sep" aria-hidden="true">|</span>
-    <a href="community.html" class="footer-community-link">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ Exam Reviews &amp; Support Creator</a>
   </footer>
 
   <script src="assets/js/motorcycle-data.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/question-i18n.js"></script>
+  <script src="assets/js/translations/m1-en.js"></script>
   <script src="assets/js/motorcycle.js"></script>
   <script src="assets/js/comments.js"></script>
 <!-- Cloudflare Web Analytics -->

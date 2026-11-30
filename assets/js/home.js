@@ -1,11 +1,15 @@
 /**
- * home.js — Logic สำหรับหน้าหลัก (index.html)
+ * home.js — Logic สำหรับหน้าหลัก (index.html) รองรับ English & Thai
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   renderLicenseGrid();
   initSampleExam();
   initSupportModal();
+});
+
+document.addEventListener('dmv:languagechange', () => {
+  renderLicenseGrid();
 });
 
 const LINE_ICONS = {
@@ -29,15 +33,19 @@ const LINE_ICONS = {
 
 function buildCanvaCard(lic, isPrimary) {
   const anyAvailable = Object.values(lic.modes).some(m => m.available && m.url);
+  const loc = typeof getLicenseLocalized === 'function' ? getLicenseLocalized(lic) : { name: lic.name };
+  const readyLabel = typeof I18N !== 'undefined' ? I18N.t('home.card.ready') : 'Available';
+  const soonLabel = typeof I18N !== 'undefined' ? I18N.t('home.card.soon') : 'Coming Soon';
+
   const card = document.createElement('a');
   card.className = 'license-card-canva' + (isPrimary ? ' is-featured' : '');
   card.dataset.licId = lic.id;
   card.href = `license.html?type=${lic.id}`;
   card.setAttribute('role', 'listitem');
-  card.setAttribute('aria-label', lic.name);
+  card.setAttribute('aria-label', loc.name);
 
   const iconSvg = LINE_ICONS[lic.id] || `<span style="font-size:1.7rem">${lic.icon}</span>`;
-  const shortName = lic.name.replace(/^[^—]+— /, '');
+  const shortName = loc.name.replace(/^[^—]+— /, '');
 
   card.innerHTML = `
     <div class="lcc-icon">${iconSvg}</div>
@@ -45,7 +53,7 @@ function buildCanvaCard(lic, isPrimary) {
     <div class="lcc-name">${shortName}</div>
     <div class="lcc-footer">
       <span class="lcc-status ${anyAvailable ? 'is-ready' : 'is-soon'}">
-        ${anyAvailable ? 'พร้อมใช้งาน' : 'เร็ว ๆ นี้'}
+        ${anyAvailable ? readyLabel : soonLabel}
       </span>
       <span class="lcc-chevron" aria-hidden="true">›</span>
     </div>
@@ -58,6 +66,10 @@ function renderLicenseGrid() {
   const extraGrid = document.getElementById('license-grid-extra');
   if (!grid) return;
 
+  const wasExpanded = extraGrid && !extraGrid.classList.contains('is-collapsed');
+  grid.innerHTML = '';
+  if (extraGrid) extraGrid.innerHTML = '';
+
   const classC = LICENSE_TYPES.find(l => l.id === 'c');
   const classM1 = LICENSE_TYPES.find(l => l.id === 'm1');
   const others = LICENSE_TYPES.filter(l => l.id !== 'c' && l.id !== 'm1');
@@ -66,16 +78,20 @@ function renderLicenseGrid() {
   if (classM1) grid.appendChild(buildCanvaCard(classM1, false));
 
   if (others.length > 0 && extraGrid) {
+    const otherCode = typeof I18N !== 'undefined' ? I18N.t('home.card.other.code') : 'Other Classes';
+    const otherName = typeof I18N !== 'undefined' ? I18N.t('home.card.other.name') : 'M2, RV/Trailer & CDL';
+    const readyLabel = typeof I18N !== 'undefined' ? I18N.t('home.card.ready') : 'Available';
+
     const moreCard = document.createElement('button');
     moreCard.type = 'button';
     moreCard.className = 'license-card-canva lcc-more-btn';
-    moreCard.setAttribute('aria-expanded', 'false');
+    moreCard.setAttribute('aria-expanded', String(!!wasExpanded));
     moreCard.innerHTML = `
       <div class="lcc-icon">${LINE_ICONS.other}</div>
-      <div class="lcc-code">หมวดอื่น ๆ</div>
-      <div class="lcc-name">ใบขับขี่ประเภทอื่น</div>
+      <div class="lcc-code">${otherCode}</div>
+      <div class="lcc-name">${otherName}</div>
       <div class="lcc-footer">
-        <span class="lcc-status is-ready">พร้อมใช้งาน</span>
+        <span class="lcc-status is-ready">${readyLabel}</span>
         <span class="lcc-chevron" aria-hidden="true">›</span>
       </div>
     `;
