@@ -2683,3 +2683,396 @@ body.canva-theme {
     justify-content: center;
   }
 }
+
+/* ============================================================
+   VIBRANT ROAD-SIGN COLOR REFRESH (BLUE · YELLOW · RED · GREEN)
+   Preserves 100% of existing layout & element positions
+   ============================================================ */
+
+/* Subtle California road-sign stripe across headers & footers */
+.site-header {
+  background: linear-gradient(125deg, #0b3b8c 0%, #0057ff 58%, #0284c7 100%);
+  border-bottom: 3px solid #facc15;
+  box-shadow: 0 6px 22px rgba(0, 87, 255, 0.20);
+}
+.site-header .logo-seal {
+  background: linear-gradient(145deg, #fef08a 0%, #facc15 55%, #f59e0b 100%);
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.32), inset 0 0 0 2px #ffffff;
+}
+.site-header .logo-seal span {
+  color: #0b295e;
+}
+
+.site-header-light {
+  background: #ffffff !important;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #0057ff 0%, #0057ff 38%, #facc15 38%, #facc15 68%, #ef4444 68%, #ef4444 86%, #16a34a 86%, #16a34a 100%) 1;
+  border-bottom: 2px solid #93c5fd !important;
+  box-shadow: 0 4px 16px rgba(0, 87, 255, 0.08);
+}
+.site-header-light .logo-seal {
+  background: linear-gradient(145deg, #0057ff 0%, #1d4ed8 100%);
+  box-shadow: 0 4px 12px rgba(0, 87, 255, 0.26), inset 0 0 0 2.5px #facc15;
+}
+.site-header-light .logo-seal span {
+  color: #ffffff;
+}
+.header-nav .nav-link:nth-child(2):hover {
+  color: #0284c7;
+}
+.header-nav .nav-link:nth-child(3) {
+  color: #b45309;
+  font-weight: 600;
+}
+.header-nav .nav-link:nth-child(3):hover {
+  color: #d97706;
+}
+.header-nav .nav-link-support {
+  background: linear-gradient(135deg, #ef4444 0%, #e11d48 100%);
+  color: #ffffff;
+  border-color: #dc2626;
+  box-shadow: 0 3px 10px rgba(225, 29, 72, 0.24);
+}
+.header-nav .nav-link-support:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #be123c 100%);
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(225, 29, 72, 0.34);
+}
+.site-header-light .lang-switcher select {
+  background-color: #eff6ff;
+  border-color: #93c5fd;
+  color: #0b3b8c;
+}
+
+@media (max-width: 960px) {
+  .site-header-light .header-nav .nav-link:nth-child(2) {
+    background: #eff6ff;
+    border-color: #bfdbfe;
+    color: #0057ff;
+  }
+  .site-header-light .header-nav .nav-link:nth-child(3) {
+    background: #fef9c3;
+    border-color: #fde047;
+    color: #a16207;
+  }
+  .site-header-light .header-nav .nav-link-support {
+    background: linear-gradient(135deg, #ef4444 0%, #e11d48 100%);
+    color: #ffffff;
+    border-color: #dc2626;
+  }
+}
+
+/* Vibrant California sun + sky hero */
+body.canva-theme {
+  background:
+    radial-gradient(800px 380px at 8% 35%, rgba(0, 87, 255, 0.05), transparent 70%),
+    radial-gradient(760px 360px at 92% 45%, rgba(250, 204, 21, 0.08), transparent 70%),
+    #f5f8ff;
+}
+.canva-hero {
+  background:
+    radial-gradient(560px 300px at 84% 48%, rgba(250, 204, 21, 0.28), transparent 68%),
+    radial-gradient(520px 280px at 66% 18%, rgba(239, 68, 68, 0.11), transparent 66%),
+    radial-gradient(640px 340px at 14% 25%, rgba(56, 189, 248, 0.24), transparent 70%),
+    linear-gradient(180deg, #dbeafe 0%, #eff6ff 58%, #ffffff 100%);
+  border-bottom: 2px solid rgba(0, 87, 255, 0.10);
+}
+.canva-hero-left h1 {
+  background: linear-gradient(115deg, #0b295e 0%, #0057ff 62%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Colorful stats pill: Blue (190 ข้อ) · Gold/Yellow (19 ชุด) · Red/Green (เกณฑ์ผ่าน 83%) */
+.hero-stats-pill {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  border: 1.5px solid #bfdbfe;
+  box-shadow: 0 8px 24px rgba(0, 87, 255, 0.10);
+}
+.hero-stat-item:nth-of-type(1) svg * {
+  stroke: #0057ff !important;
+}
+.hero-stat-item:nth-of-type(1) strong {
+  color: #0057ff;
+}
+.hero-stat-item:nth-of-type(3) svg * {
+  stroke: #eab308 !important;
+}
+.hero-stat-item:nth-of-type(3) strong {
+  color: #ca8a04;
+}
+.hero-stat-item:nth-of-type(5) svg * {
+  stroke: #ef4444 !important;
+}
+.hero-stat-item:nth-of-type(5) span {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+/* Bright primary Blue CTA & California Amber-Yellow Mock Exam CTA */
+.btn-hero-primary {
+  background: linear-gradient(135deg, #0066ff 0%, #0047d6 100%);
+  box-shadow: 0 8px 22px rgba(0, 87, 255, 0.34);
+}
+.btn-hero-primary:hover {
+  background: linear-gradient(135deg, #0057ff 0%, #003bb5 100%);
+  box-shadow: 0 10px 26px rgba(0, 87, 255, 0.42);
+}
+.btn-hero-outline {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: #0f172a;
+  border: 1.5px solid #eab308;
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.28);
+}
+.btn-hero-outline:hover {
+  background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+  border-color: #d97706;
+  color: #0f172a;
+  transform: translateY(-1px);
+}
+
+/* Road-sign accents on Hero Mockups */
+.mockup-progress-line span {
+  background: linear-gradient(90deg, #0057ff 0%, #06b6d4 55%, #facc15 100%);
+}
+.road-sign-speed {
+  background: #ffffff;
+  border: 2.5px solid #dc2626;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.18);
+}
+.road-sign-speed small {
+  color: #dc2626;
+}
+.road-sign-us {
+  background: #fef9c3;
+  border: 2.5px solid #eab308;
+  box-shadow: 0 4px 12px rgba(234, 179, 8, 0.22);
+}
+
+/* Colorful License Category Cards (Blue · Yellow · Red · Teal · Green · Purple) */
+.license-card-canva {
+  position: relative;
+  overflow: hidden;
+  border-top-width: 4px;
+}
+/* Class C — Highway Blue */
+.license-card-canva[data-lic-id="c"],
+.license-card-canva.is-featured {
+  border-color: #93c5fd;
+  border-top-color: #0057ff;
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 52%);
+  box-shadow: 0 8px 22px rgba(0, 87, 255, 0.10);
+}
+.license-card-canva[data-lic-id="c"] .lcc-icon {
+  background: linear-gradient(135deg, #0057ff 0%, #2563eb 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 87, 255, 0.25);
+}
+/* Class M1 — Warning Sign Yellow/Amber */
+.license-card-canva[data-lic-id="m1"] {
+  border-color: #fde047;
+  border-top-color: #f59e0b;
+  background: linear-gradient(180deg, #fefce8 0%, #ffffff 55%);
+  box-shadow: 0 8px 22px rgba(245, 158, 11, 0.11);
+}
+.license-card-canva[data-lic-id="m1"] .lcc-icon {
+  background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.28);
+}
+.license-card-canva[data-lic-id="m1"]:hover {
+  border-color: #f59e0b;
+  box-shadow: 0 10px 24px rgba(245, 158, 11, 0.20);
+}
+/* Other Categories Button — STOP Sign Red */
+.license-card-canva.lcc-more-btn {
+  border-color: #fecaca;
+  border-top-color: #ef4444;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%);
+  box-shadow: 0 8px 22px rgba(239, 68, 68, 0.10);
+}
+.license-card-canva.lcc-more-btn .lcc-icon {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.26);
+}
+.license-card-canva.lcc-more-btn:hover {
+  border-color: #ef4444;
+  box-shadow: 0 10px 24px rgba(239, 68, 68, 0.20);
+}
+/* Extra license cards when expanded */
+.license-card-canva[data-lic-id="m2"] {
+  border-color: #a5f3fc;
+  border-top-color: #06b6d4;
+  background: linear-gradient(180deg, #ecfeff 0%, #ffffff 55%);
+}
+.license-card-canva[data-lic-id="m2"] .lcc-icon { background: #cffafe; }
+.license-card-canva[data-lic-id="nc-a"] {
+  border-color: #bbf7d0;
+  border-top-color: #16a34a;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 55%);
+}
+.license-card-canva[data-lic-id="nc-a"] .lcc-icon { background: #dcfce7; }
+.license-card-canva[data-lic-id="nc-b"] {
+  border-color: #99f6e4;
+  border-top-color: #0d9488;
+  background: linear-gradient(180deg, #f0fdfa 0%, #ffffff 55%);
+}
+.license-card-canva[data-lic-id="nc-b"] .lcc-icon { background: #ccfbf1; }
+.license-card-canva[data-lic-id="cdl-ab"] {
+  border-color: #ddd6fe;
+  border-top-color: #7c3aed;
+  background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 55%);
+}
+.license-card-canva[data-lic-id="cdl-ab"] .lcc-icon { background: #ede9fe; }
+.license-card-canva[data-lic-id="cdl-c"] {
+  border-color: #fde68a;
+  border-top-color: #eab308;
+  background: linear-gradient(180deg, #fefce8 0%, #ffffff 55%);
+}
+.license-card-canva[data-lic-id="cdl-c"] .lcc-icon { background: #fef3c7; }
+
+/* Interactive Sample STOP Sign Card — Red/Yellow/Blue accents */
+.sample-exam-card {
+  border: 1.5px solid #fecaca;
+  border-top: 4px solid #ef4444;
+  background: linear-gradient(180deg, #fffafa 0%, #ffffff 32%);
+  box-shadow: 0 12px 30px rgba(220, 38, 38, 0.08), 0 4px 12px rgba(0, 87, 255, 0.05);
+}
+.sample-progress-bar span {
+  background: linear-gradient(90deg, #ef4444 0%, #f59e0b 52%, #0057ff 100%);
+}
+.sample-sign-wrap svg {
+  filter: drop-shadow(0 6px 14px rgba(220, 38, 38, 0.28));
+}
+.sample-choice:nth-child(1) .sample-badge { background: #dbeafe; color: #1d4ed8; }
+.sample-choice:nth-child(3) .sample-badge { background: #fef3c7; color: #b45309; }
+.sample-choice:nth-child(4) .sample-badge { background: #fee2e2; color: #dc2626; }
+.sample-explanation {
+  background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+  border: 1px solid #93c5fd;
+  border-left: 4px solid #0057ff;
+}
+
+/* Feature Strip — Blue · Yellow · Red icons */
+.feature-strip {
+  background: linear-gradient(90deg, #eff6ff 0%, #fefce8 50%, #fff1f2 100%);
+  border-top: 1px solid rgba(0, 87, 255, 0.10);
+  border-bottom: 1px solid rgba(239, 68, 68, 0.10);
+}
+.feature-item:nth-of-type(1) svg path { stroke: #0057ff; }
+.feature-item:nth-of-type(1) svg circle { fill: #0057ff; }
+.feature-item:nth-of-type(3) svg * { stroke: #eab308; }
+.feature-item:nth-of-type(5) svg * { stroke: #ef4444; }
+
+.site-footer-canva {
+  background: linear-gradient(135deg, #091e42 0%, #0f2f6b 60%, #173f8a 100%);
+  border-top: 3px solid #facc15;
+}
+
+/* ── Inner Pages: License Hub, Mode Cards & Exam Pages ─────── */
+body:not(.canva-theme) {
+  background:
+    radial-gradient(850px 380px at 15% -60px, rgba(0, 87, 255, 0.10), transparent 70%),
+    radial-gradient(700px 340px at 88% 8%, rgba(250, 204, 21, 0.12), transparent 70%),
+    radial-gradient(640px 320px at 50% 95%, rgba(239, 68, 68, 0.06), transparent 70%),
+    #f4f8ff;
+}
+
+.license-hub-header {
+  background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 70%, #fefce8 100%);
+  border-color: #bfdbfe;
+  box-shadow: 0 8px 24px rgba(0, 87, 255, 0.07);
+}
+.license-hub-icon {
+  background: linear-gradient(135deg, #eff6ff 0%, #fef9c3 100%);
+  border-color: #93c5fd;
+}
+
+/* 4 Mode Cards in License Hub: Blue · Green · Yellow · Red */
+.mode-grid .mode-card:nth-child(1) {
+  border-top: 4px solid #0057ff;
+  background: linear-gradient(180deg, #f0f7ff 0%, #ffffff 55%);
+}
+.mode-grid .mode-card:nth-child(1) .badge-available {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.mode-grid .mode-card:nth-child(2) {
+  border-top: 4px solid #16a34a;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 55%);
+}
+.mode-grid .mode-card:nth-child(2) .badge-available {
+  background: #dcfce7;
+  color: #15803d;
+}
+.mode-grid .mode-card:nth-child(3) {
+  border-top: 4px solid #f59e0b;
+  background: linear-gradient(180deg, #fefce8 0%, #ffffff 55%);
+}
+.mode-grid .mode-card:nth-child(3) .badge-available {
+  background: #fef3c7;
+  color: #b45309;
+}
+.mode-grid .mode-card:nth-child(4) {
+  border-top: 4px solid #ef4444;
+  background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%);
+}
+.mode-grid .mode-card:nth-child(4) .badge-available {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+/* Exam & Practice Cards — Brighter headers, progress bar & start screen */
+.exam-header {
+  border-top: 3px solid #0057ff;
+  background: linear-gradient(180deg, #f8fbff 0%, #ffffff 100%);
+}
+.progress-fill {
+  background: linear-gradient(90deg, #0057ff 0%, #06b6d4 55%, #facc15 100%);
+}
+.question-card-top {
+  background: linear-gradient(90deg, #0b3b8c 0%, #0057ff 65%, #0284c7 100%);
+  border-bottom: 3px solid #facc15;
+}
+.q-dot.active {
+  background: linear-gradient(135deg, #0057ff 0%, #2563eb 100%);
+  border-color: #0057ff;
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.45);
+}
+.btn-primary {
+  background: linear-gradient(135deg, #0066ff 0%, #0047d6 100%);
+  box-shadow: 0 5px 14px rgba(0, 87, 255, 0.28);
+}
+.btn-submit {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 5px 14px rgba(220, 38, 38, 0.28);
+}
+.mock-start-card {
+  border-top: 5px solid #ef4444;
+  background: linear-gradient(180deg, #fffafa 0%, #ffffff 28%);
+}
+.mock-rule-item:nth-child(1) .mock-rule-icon { background: #0057ff; }
+.mock-rule-item:nth-child(2) .mock-rule-icon { background: #16a34a; }
+.mock-rule-item:nth-child(3) .mock-rule-icon { background: #f59e0b; color: #0f172a; }
+.mock-rule-item:nth-child(4) .mock-rule-icon { background: #ef4444; }
+.timer-box {
+  background: #fef9c3;
+  border-color: #facc15;
+  color: #854d0e;
+}
+
+/* Compact Community Bar subtle colorful touch */
+.cbar-form {
+  border-color: #bfdbfe;
+  background: linear-gradient(90deg, #ffffff 0%, #f8fbff 100%);
+}
+.cbar-tag-select {
+  background-color: #fef9c3;
+  border-color: #fde047;
+  color: #854d0e;
+}
+.cbar-send-btn {
+  background: linear-gradient(135deg, #0066ff 0%, #0047d6 100%);
+}

@@ -31,6 +31,7 @@ function buildCanvaCard(lic, isPrimary) {
   const anyAvailable = Object.values(lic.modes).some(m => m.available && m.url);
   const card = document.createElement('a');
   card.className = 'license-card-canva' + (isPrimary ? ' is-featured' : '');
+  card.dataset.licId = lic.id;
   card.href = `license.html?type=${lic.id}`;
   card.setAttribute('role', 'listitem');
   card.setAttribute('aria-label', lic.name);
