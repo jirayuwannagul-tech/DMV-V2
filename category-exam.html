@@ -124,7 +124,7 @@
         for (let t = 1; t <= maxTest; t++) {
           const opt = document.createElement('option');
           opt.value = t;
-          opt.textContent = I18N.pick(`Set ${t}`, `ชุดที่ ${t}`);
+          opt.textContent = I18N.tf('dyn.set_n', { n: t });
           if (t === testNum) opt.selected = true;
           sel.appendChild(opt);
         }
@@ -132,29 +132,29 @@
 
       function updateChrome() {
         const loc = getLicenseLocalized(meta);
-        document.getElementById('cat-label').textContent = I18N.pick(`Test Sets — ${meta.code}`, `ชุดข้อสอบ — ${meta.code}`);
-        document.getElementById('header-sub').textContent = I18N.pick(
-          `${loc.name} — Test Sets (${maxTest} Sets)`,
-          `${loc.name} — ข้อสอบเป็นชุด (${maxTest} ชุด)`
-        );
-        document.getElementById('exam-title').textContent = I18N.pick(`Set ${testNum}`, `ชุดที่ ${testNum}`);
-        document.title = I18N.pick(`DMV ${meta.code} — Set ${testNum}`, `DMV ${meta.code} — ชุดที่ ${testNum}`);
-        sel.setAttribute('aria-label', I18N.pick('Select test set', 'เลือกชุดข้อสอบ'));
-        document.getElementById('back-link').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
-        document.getElementById('btn-prev').textContent = I18N.pick('← Previous', '← ก่อนหน้า');
-        document.getElementById('btn-next').textContent = I18N.pick('Next →', 'ถัดไป →');
-        document.getElementById('btn-submit').textContent = I18N.pick('Submit Exam', 'ส่งคำตอบ');
-        document.getElementById('btn-retry').textContent = I18N.pick('Retake This Set', 'ทำชุดนี้อีกครั้ง');
-        document.getElementById('btn-next-set').textContent = I18N.pick('Next Set →', 'ชุดถัดไป →');
-        document.getElementById('summary-back-link').textContent = I18N.pick('Back to Category', 'กลับหน้าหมวด');
+        document.getElementById('cat-label').textContent = `${I18N.t('exam.label')} — ${meta.code}`;
+        document.getElementById('header-sub').textContent = `${loc.name} — ${I18N.t('exam.label')}`;
+        document.getElementById('exam-title').textContent = I18N.tf('dyn.set_n', { n: testNum });
+        document.title = `DMV ${meta.code} — ${I18N.tf('dyn.set_n', { n: testNum })}`;
+        sel.setAttribute('aria-label', I18N.t('exam.label'));
+        document.getElementById('back-link').textContent = I18N.t('nav.back.category');
+        document.getElementById('btn-prev').textContent = `← ${I18N.t('btn.prev')}`;
+        document.getElementById('btn-next').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('btn-submit').textContent = I18N.t('btn.submit');
+        document.getElementById('btn-retry').textContent = I18N.t('btn.retake');
+        document.getElementById('btn-next-set').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('summary-back-link').textContent = I18N.t('nav.back.category');
         populateSetSelect();
       }
 
+      if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace(typeId);
       updateChrome();
 
       await Promise.all([
         DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`),
-        DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
+        window.ensureQuestionTranslations
+          ? window.ensureQuestionTranslations(typeId, I18N.getLanguage())
+          : DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
       ]);
 
       bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
@@ -194,10 +194,7 @@
 
         document.getElementById('progress-fill').style.width = Math.round(((idx + 1) / total) * 100) + '%';
         document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
-        document.getElementById('question-num-label').textContent = I18N.pick(
-          `Question ${idx + 1} of ${total}`,
-          `คำถามที่ ${idx + 1} จาก ${total}`
-        );
+        document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: idx + 1, total });
         document.getElementById('question-text').textContent = q.question;
 
         const list = document.getElementById('choices-list');
@@ -243,22 +240,18 @@
           tdQ.textContent = q.question;
           const tdAns = document.createElement('td');
           tdAns.style.color = ok ? 'var(--dmv-green)' : 'var(--dmv-red)';
-          tdAns.textContent = chosen !== undefined ? q.choices[chosen] : I18N.pick('Unanswered', 'ไม่ตอบ');
+          tdAns.textContent = chosen !== undefined ? q.choices[chosen] : I18N.t('dyn.unanswered');
           const tdCorrect = document.createElement('td');
           tdCorrect.textContent = q.answerText;
           tr.append(tdNum, tdQ, tdAns, tdCorrect);
           tbody.appendChild(tr);
         });
         const pct = Math.round((correct / questions.length) * 100);
+        const passScore = Math.ceil(questions.length * 0.83);
         const passed = pct >= 83;
         document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
-        document.getElementById('summary-title').textContent = passed
-          ? I18N.pick(`Passed! (${pct}%)`, `ผ่านเกณฑ์! (${pct}%)`)
-          : I18N.pick(`Not Passed Yet (${pct}%)`, `ยังไม่ผ่านเกณฑ์ (${pct}%)`);
-        document.getElementById('summary-subtitle').textContent = I18N.pick(
-          `Set ${testNum}: ${correct} of ${questions.length} correct (83% to pass)`,
-          `ชุดที่ ${testNum}: ถูก ${correct} จาก ${questions.length} ข้อ (เกณฑ์ผ่าน 83%)`
-        );
+        document.getElementById('summary-title').textContent = `${passed ? I18N.t('dyn.pass') : I18N.t('dyn.fail')} (${pct}%)`;
+        document.getElementById('summary-subtitle').textContent = `${I18N.tf('dyn.set_n', { n: testNum })}: ${I18N.tf('dyn.result_note', { score: correct, total: questions.length, pct, pass: passScore })}`;
         if (triggerDonation && window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
           window.DMVMonetization.renderPassDonation(passed, { score: correct, total: questions.length });
         }

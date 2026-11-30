@@ -10,6 +10,13 @@
   var LIKED_COMMENTS_KEY = 'dmv_liked_comments_v1';
   var VISIBLE_STEP = 10;
 
+  function t(key, fallback) {
+    if (typeof I18N !== 'undefined' && typeof I18N.t === 'function') {
+      var val = I18N.t(key);
+      if (val && val !== key) return val;
+    }
+    return fallback || key;
+  }
   function isTh() {
     return typeof I18N !== 'undefined' && I18N.isThai();
   }
@@ -18,47 +25,19 @@
   }
 
   var TAG_META = {
-    passed: {
-      icon: '✅',
-      label: { en: 'Passed!', th: 'สอบผ่านแล้ว!' },
-      shortLabel: { en: '✅ Passed', th: '✅ สอบผ่าน' },
-      cls: 'tag-passed',
-      placeholder: { en: 'Share your exam result or a quick tip...', th: 'พิมพ์แชร์ผลสอบสั้น ๆ...' }
-    },
-    failed: {
-      icon: '💪',
-      label: { en: 'Not Passed Yet', th: 'ยังไม่ผ่าน (สู้ใหม่)' },
-      shortLabel: { en: '💪 Not Passed', th: '💪 ไม่ผ่าน' },
-      cls: 'tag-failed',
-      placeholder: { en: 'Share tricky questions or get encouragement...', th: 'พิมพ์แชร์จุดที่พลาดหรือขอกำลังใจ...' }
-    },
-    cheer: {
-      icon: '💖',
-      label: { en: 'Encouragement', th: 'ส่งกำลังใจ' },
-      shortLabel: { en: '💖 Cheer', th: '💖 ส่งกำลังใจ' },
-      cls: 'tag-cheer',
-      placeholder: { en: 'Leave a quick word of encouragement...', th: 'พิมพ์ส่งกำลังใจสั้น ๆ...' }
-    },
-    studying: {
-      icon: '📚',
-      label: { en: 'Studying', th: 'เตรียมสอบ' },
-      shortLabel: { en: '📚 Studying', th: '📚 เตรียมสอบ' },
-      cls: 'tag-studying',
-      placeholder: { en: 'Write a quick comment...', th: 'พิมพ์คอมเมนต์สั้น ๆ...' }
-    },
-    feedback: {
-      icon: '💡',
-      label: { en: 'Feedback', th: 'แนะนำติชม' },
-      shortLabel: { en: '💡 Feedback', th: '💡 แนะนำติชม' },
-      cls: 'tag-feedback',
-      placeholder: { en: 'Share feedback or suggestions...', th: 'พิมพ์คำแนะนำสั้น ๆ...' }
-    }
+    passed: { icon: '✅', labelKey: 'community.tag.passed', shortKey: 'community.tag.passed.short', cls: 'tag-passed', phKey: 'community.ph.passed' },
+    failed: { icon: '💪', labelKey: 'community.tag.failed', shortKey: 'community.tag.failed.short', cls: 'tag-failed', phKey: 'community.ph.failed' },
+    cheer: { icon: '💖', labelKey: 'community.tag.cheer', shortKey: 'community.tag.cheer.short', cls: 'tag-cheer', phKey: 'community.ph.cheer' },
+    studying: { icon: '📚', labelKey: 'community.tag.studying', shortKey: 'community.tag.studying.short', cls: 'tag-studying', phKey: 'community.ph.studying' },
+    feedback: { icon: '💡', labelKey: 'community.tag.feedback', shortKey: 'community.tag.feedback.short', cls: 'tag-feedback', phKey: 'community.ph.feedback' }
   };
 
   function tagText(meta, field) {
-    var v = meta && meta[field];
-    if (v && typeof v === 'object') return isTh() ? v.th : v.en;
-    return v || '';
+    if (!meta) return '';
+    if (field === 'label') return t(meta.labelKey, '');
+    if (field === 'shortLabel') return t(meta.shortKey, '');
+    if (field === 'placeholder') return t(meta.phKey, '');
+    return '';
   }
 
   var state = {
@@ -455,15 +434,15 @@
       var sendBtn = document.createElement('button');
       sendBtn.type = 'submit';
       sendBtn.className = 'cbar-send-btn';
-      sendBtn.textContent = pick('Post', 'ส่ง');
+      sendBtn.textContent = t('community.post_btn', 'Post');
 
       var readLink = document.createElement('a');
       readLink.href = communityHref;
       readLink.className = 'cbar-read-btn';
-      readLink.title = pick('Read all comments', 'เปิดอ่านคอมเมนต์ทั้งหมด');
-      readLink.setAttribute('aria-label', pick('Read all comments', 'เปิดอ่านคอมเมนต์ทั้งหมด'));
+      readLink.title = t('community.read_btn', 'Read');
+      readLink.setAttribute('aria-label', t('community.read_btn', 'Read'));
       readLink.innerHTML =
-        '<span class="cbar-read-label">' + pick('Read', 'อ่าน') + '</span>' +
+        '<span class="cbar-read-label">' + t('community.read_btn', 'Read') + '</span>' +
         '<span class="cbar-read-icon" aria-hidden="true">💬</span>' +
         '<span class="cbar-count-badge" data-cbar-count>0</span>' +
         '<span aria-hidden="true">›</span>';
@@ -557,13 +536,13 @@
 
   function syncCommunityPageLabels() {
     var backLink = document.getElementById('community-back-link');
-    if (backLink) backLink.textContent = pick('← Back to Previous Page', '← ย้อนกลับหน้าเดิม');
+    if (backLink) backLink.textContent = t('nav.back.prev', '← Back to Previous Page');
 
     var allLabel = document.querySelector('[data-community-all-label]');
-    if (allLabel) allLabel.textContent = pick('All Posts', 'ข้อความทั้งหมด');
+    if (allLabel) allLabel.textContent = t('community.all_posts', 'All Posts');
 
     var submitBtn = document.getElementById('community-submit-btn');
-    if (submitBtn && !submitBtn.disabled) submitBtn.textContent = pick('Post', 'ส่ง');
+    if (submitBtn && !submitBtn.disabled) submitBtn.textContent = t('community.post_btn', 'Post');
 
     var tagSelect = document.getElementById('community-tag-select');
     var msgInput = document.getElementById('community-message');

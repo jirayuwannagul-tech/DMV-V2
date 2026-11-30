@@ -121,31 +121,30 @@
 
       function updateChrome() {
         const loc = getLicenseLocalized(meta);
-        const totalBank = bank.length || 200;
         const examCount = questions.length || 46;
-        document.getElementById('start-title').textContent = I18N.pick(`Mock Exam — ${meta.code}`, `สอบจำลอง — ${meta.code}`);
-        document.getElementById('start-subtitle').innerHTML = I18N.pick(
-          `Random <strong>46 questions</strong> from a ${totalBank}-question bank • Pass with <strong>38/46 (≥83%)</strong> • <strong>40-minute</strong> timer`,
-          `สุ่มคำถาม <strong>46 ข้อ</strong> จากคลัง ${totalBank} ข้อ • เกณฑ์ผ่าน <strong>38 ข้อ (≥83%)</strong> • เวลา <strong>40 นาที</strong>`
-        );
-        document.getElementById('header-sub').textContent = I18N.pick(`${loc.name} — Mock Exam`, `${loc.name} — สอบจำลอง`);
-        document.title = I18N.pick(`DMV — Mock Exam ${meta.code}`, `DMV — สอบจำลอง ${meta.code}`);
-        document.getElementById('btn-start').textContent = I18N.pick('Start Mock Exam', 'เริ่มสอบจำลอง');
-        document.getElementById('start-back').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
-        document.getElementById('mock-label').textContent = I18N.pick('Mock Exam', 'สอบจำลอง');
-        document.getElementById('exam-title').textContent = I18N.pick(`${examCount} Questions`, `${examCount} ข้อ`);
-        document.getElementById('btn-prev').textContent = I18N.pick('← Previous', '← ก่อนหน้า');
-        document.getElementById('btn-next').textContent = I18N.pick('Next →', 'ถัดไป →');
-        document.getElementById('btn-submit').textContent = I18N.pick('Submit Exam', 'ส่งข้อสอบ');
-        document.getElementById('btn-retry').textContent = I18N.pick('Retake Mock Exam', 'สอบจำลองอีกครั้ง');
-        document.getElementById('summary-back').textContent = I18N.pick('Back to Category', 'กลับหน้าหมวด');
+        document.getElementById('start-title').textContent = `${I18N.t('nav.mock')} — ${meta.code}`;
+        document.getElementById('start-subtitle').textContent = `${I18N.t('mock.rule.questions')} • ${I18N.t('mock.rule.pass')} • ${I18N.t('mock.rule.time')}`;
+        document.getElementById('header-sub').textContent = `${loc.name} — ${I18N.t('nav.mock')}`;
+        document.title = `DMV — ${I18N.t('nav.mock')} ${meta.code}`;
+        document.getElementById('btn-start').textContent = I18N.t('btn.start.mock');
+        document.getElementById('start-back').textContent = I18N.t('nav.back.category');
+        document.getElementById('mock-label').textContent = I18N.t('nav.mock');
+        document.getElementById('exam-title').textContent = I18N.tf('dyn.n_questions', { n: examCount });
+        document.getElementById('btn-prev').textContent = `← ${I18N.t('btn.prev')}`;
+        document.getElementById('btn-next').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('btn-submit').textContent = I18N.t('btn.submit');
+        document.getElementById('btn-retry').textContent = I18N.t('btn.retake');
+        document.getElementById('summary-back').textContent = I18N.t('nav.back.category');
       }
 
+      if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace(typeId);
       updateChrome();
 
       await Promise.all([
         DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`),
-        DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
+        window.ensureQuestionTranslations
+          ? window.ensureQuestionTranslations(typeId, I18N.getLanguage())
+          : DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
       ]);
 
       bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
@@ -193,10 +192,7 @@
         const letters = getLetters();
 
         document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
-        document.getElementById('question-num-label').textContent = I18N.pick(
-          `Question ${idx + 1} of ${total}`,
-          `คำถามที่ ${idx + 1} จาก ${total}`
-        );
+        document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: idx + 1, total });
         document.getElementById('question-text').textContent = q.question;
 
         const list = document.getElementById('choices-list');
@@ -239,21 +235,17 @@
           tdQ.textContent = q.question;
           const tdAns = document.createElement('td');
           tdAns.style.color = ok ? 'var(--dmv-green)' : 'var(--dmv-red)';
-          tdAns.textContent = chosen !== undefined ? q.choices[chosen] : I18N.pick('Unanswered', 'ไม่ตอบ');
+          tdAns.textContent = chosen !== undefined ? q.choices[chosen] : I18N.t('dyn.unanswered');
           const tdCorrect = document.createElement('td');
           tdCorrect.textContent = q.answerText;
           tr.append(tdNum, tdQ, tdAns, tdCorrect);
           tbody.appendChild(tr);
         });
+        const pct = Math.round((correct / questions.length) * 100);
         const passed = correct >= 38;
         document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
-        document.getElementById('summary-title').textContent = passed
-          ? I18N.pick('Passed!', 'สอบผ่าน!')
-          : I18N.pick('Not Passed Yet', 'ยังไม่ผ่านเกณฑ์');
-        document.getElementById('summary-subtitle').textContent = I18N.pick(
-          `Score: ${correct} / ${questions.length} (38 / 83% required to pass)`,
-          `ได้ ${correct} / ${questions.length} ข้อ (เกณฑ์ผ่าน 38 ข้อ / 83%)`
-        );
+        document.getElementById('summary-title').textContent = passed ? I18N.t('dyn.pass') : I18N.t('dyn.fail');
+        document.getElementById('summary-subtitle').textContent = I18N.tf('dyn.result_note', { score: correct, total: questions.length, pct, pass: 38 });
         if (triggerDonation && window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
           window.DMVMonetization.renderPassDonation(passed, { score: correct, total: questions.length });
         }

@@ -107,24 +107,24 @@
       function updateChrome() {
         const loc = getLicenseLocalized(meta);
         const total = questions.length || bank.length || 200;
-        document.getElementById('cat-label').textContent = I18N.pick(`Practice Mode — ${meta.code}`, `ฝึกซ้อม — ${meta.code}`);
-        document.getElementById('header-sub').textContent = I18N.pick(
-          `${loc.name} — Practice (${total} Questions)`,
-          `${loc.name} — ฝึกซ้อม ${total} ข้อ`
-        );
-        document.title = I18N.pick(`DMV — Practice ${meta.code}`, `DMV — ฝึกซ้อม ${meta.code}`);
-        document.getElementById('back-link').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
-        document.getElementById('summary-back-link').textContent = I18N.pick('Back to Category', 'กลับหน้าหมวด');
-        document.getElementById('btn-next').textContent = I18N.pick('Next →', 'ถัดไป →');
-        document.getElementById('btn-finish').textContent = I18N.pick('View Summary', 'ดูผลสรุป');
-        document.getElementById('btn-retry').textContent = I18N.pick('Practice Again', 'ฝึกใหม่อีกครั้ง');
+        document.getElementById('cat-label').textContent = `${I18N.t('practice.label')} — ${meta.code}`;
+        document.getElementById('header-sub').textContent = `${loc.name} — ${I18N.t('practice.label')} (${I18N.tf('dyn.n_questions', { n: total })})`;
+        document.title = `DMV — ${I18N.t('practice.label')} ${meta.code}`;
+        document.getElementById('back-link').textContent = I18N.t('nav.back.category');
+        document.getElementById('summary-back-link').textContent = I18N.t('nav.back.category');
+        document.getElementById('btn-next').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('btn-finish').textContent = I18N.t('btn.finish');
+        document.getElementById('btn-retry').textContent = I18N.t('btn.restart');
       }
 
+      if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace(typeId);
       updateChrome();
 
       await Promise.all([
         DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`),
-        DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
+        window.ensureQuestionTranslations
+          ? window.ensureQuestionTranslations(typeId, I18N.getLanguage())
+          : DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
       ]);
 
       bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
@@ -148,14 +148,8 @@
         const total = questions.length;
         document.getElementById('exam-area').style.display = 'none';
         document.getElementById('summary-area').style.display = 'block';
-        document.getElementById('summary-title').textContent = I18N.pick(
-          `Practice Summary — ${meta.code} (${total} Questions)`,
-          `สรุปการฝึกซ้อม — ${meta.code} (${total} ข้อ)`
-        );
-        document.getElementById('summary-subtitle').innerHTML = I18N.pick(
-          `Score <strong id="summary-score">${correctCount}</strong>/<strong id="summary-total-score">${total}</strong> &nbsp;|&nbsp; Correct <strong id="summary-correct">${correctCount}</strong> &nbsp;/&nbsp; Wrong <strong id="summary-wrong">${wrongCount}</strong>`,
-          `คะแนน <strong id="summary-score">${correctCount}</strong>/<strong id="summary-total-score">${total}</strong> &nbsp;|&nbsp; ถูก <strong id="summary-correct">${correctCount}</strong> ข้อ &nbsp;/&nbsp; ผิด <strong id="summary-wrong">${wrongCount}</strong> ข้อ`
-        );
+        document.getElementById('summary-title').textContent = `${I18N.t('summary.title.practice')} — ${meta.code} (${I18N.tf('dyn.n_questions', { n: total })})`;
+        document.getElementById('summary-subtitle').innerHTML = `${I18N.t('summary.stat.score')} <strong id="summary-score">${correctCount}</strong>/<strong id="summary-total-score">${total}</strong> &nbsp;|&nbsp; ${I18N.tf('dyn.score_cw', { c: `<strong id="summary-correct">${correctCount}</strong>`, w: `<strong id="summary-wrong">${wrongCount}</strong>` })}`;
       }
 
       function render(idx) {
@@ -167,18 +161,12 @@
         const pct = Math.round(((idx + 1) / total) * 100);
         const letters = getLetters();
 
-        document.getElementById('exam-title').textContent = I18N.pick(`${total} Questions`, `${total} ข้อ`);
+        document.getElementById('exam-title').textContent = I18N.tf('dyn.n_questions', { n: total });
         document.getElementById('progress-fill').style.width = pct + '%';
         document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
-        document.getElementById('question-num-label').textContent = I18N.pick(
-          `Question ${idx + 1} of ${total}`,
-          `คำถามที่ ${idx + 1} จาก ${total}`
-        );
+        document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: idx + 1, total });
         document.getElementById('question-text').textContent = q.question;
-        document.getElementById('score-label').textContent = I18N.pick(
-          `Correct ${correctCount} | Wrong ${wrongCount}`,
-          `ถูก ${correctCount} | ผิด ${wrongCount}`
-        );
+        document.getElementById('score-label').textContent = I18N.tf('dyn.score_cw', { c: correctCount, w: wrongCount });
 
         const list = document.getElementById('choices-list');
         list.innerHTML = '';
@@ -211,8 +199,8 @@
           fb.innerHTML = '';
           const strong = document.createElement('strong');
           strong.textContent = ok
-            ? I18N.pick('✓ Correct!', '✓ ถูกต้อง!')
-            : I18N.pick('✗ Incorrect — Answer: ' + q.answerText, '✗ ยังไม่ถูก — เฉลย: ' + q.answerText);
+            ? `✓ ${I18N.t('dyn.correct_excl')}`
+            : `✗ ${I18N.t('dyn.incorrect')} — ${I18N.t('dyn.answer_label')}: ${q.answerText}`;
           fb.appendChild(strong);
           if (q.explanation) {
             const p = document.createElement('p');

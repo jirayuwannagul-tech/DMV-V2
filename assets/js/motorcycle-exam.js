@@ -29,8 +29,18 @@ document.addEventListener('DOMContentLoaded', () => {
     return;
   }
 
+  if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace('moto');
   initUI();
   renderQuestion(0);
+  const lang = I18N.getLanguage();
+  if (window.ensureQuestionTranslations && lang !== 'en' && lang !== 'th') {
+    window.ensureQuestionTranslations('moto', lang).then(() => {
+      if (I18N.getLanguage() === lang) {
+        renderQuestion(currentIndex);
+        if (document.getElementById('summary-area').style.display !== 'none') showSummary();
+      }
+    });
+  }
 });
 
 document.addEventListener('dmv:languagechange', () => {
@@ -42,12 +52,9 @@ document.addEventListener('dmv:languagechange', () => {
 });
 
 function updateHeaderLabels() {
-  document.getElementById('exam-label').textContent = I18N.pick('Motorcycle Test Set', 'ชุดข้อสอบมอเตอร์ไซค์');
-  document.getElementById('exam-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
-  document.title = I18N.pick(
-    `DMV — Motorcycle Test Set ${testNumber}`,
-    `DMV — มอเตอร์ไซค์ ชุดที่ ${testNumber}`
-  );
+  document.getElementById('exam-label').textContent = `${I18N.t('moto.label')} — ${I18N.t('exam.label')}`;
+  document.getElementById('exam-title').textContent = I18N.tf('dyn.set_n', { n: testNumber });
+  document.title = `DMV — ${I18N.t('moto.label')} ${I18N.tf('dyn.set_n', { n: testNumber })}`;
 }
 
 /* ── UI init ────────────────────────────────────────────────── */
@@ -61,7 +68,7 @@ function initUI() {
     const dot = document.createElement('button');
     dot.className = 'q-dot';
     dot.textContent = i + 1;
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
     dot.addEventListener('click', () => goToQuestion(i));
     dotsEl.appendChild(dot);
   });
@@ -74,7 +81,7 @@ function initUI() {
 
 function updateDotAriaLabels() {
   document.querySelectorAll('.q-dot').forEach((dot, i) => {
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
   });
 }
 
@@ -90,10 +97,7 @@ function renderQuestion(index) {
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
 
   // question heading
-  document.getElementById('question-num-label').textContent = I18N.pick(
-    `Question ${index + 1} of ${total}`,
-    `คำถามที่ ${index + 1} จาก ${total}`
-  );
+  document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: index + 1, total });
 
   // question text
   document.getElementById('question-text').textContent = q.question;
@@ -291,12 +295,7 @@ function submitExam() {
   const unanswered    = total - answeredCount;
 
   if (unanswered > 0) {
-    const confirmed = window.confirm(
-      I18N.pick(
-        `You have ${unanswered} unanswered question(s).\nSubmit exam anyway?`,
-        `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
-      )
-    );
+    const confirmed = window.confirm(I18N.tf('dyn.confirm_submit', { n: unanswered }));
     if (!confirmed) return;
   }
 
@@ -316,7 +315,7 @@ function showSummary() {
     return sum + (answers[q.id] === q.answer ? 1 : 0);
   }, 0);
 
-  document.getElementById('summary-test-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
+  document.getElementById('summary-test-title').textContent = I18N.tf('dyn.set_n', { n: testNumber });
   document.getElementById('summary-total').textContent      = total;
   document.getElementById('summary-total-score').textContent = total;
   document.getElementById('summary-score').textContent      = score;
@@ -332,9 +331,9 @@ function showSummary() {
   // build detail table
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';
-  const unansweredText = I18N.pick('Unanswered', 'ยังไม่ตอบ');
-  const correctLabel   = I18N.pick('Correct', 'ถูก');
-  const wrongLabel     = I18N.pick('Wrong', 'ผิด');
+  const unansweredText = I18N.t('dyn.unanswered');
+  const correctLabel   = I18N.t('dyn.correct');
+  const wrongLabel     = I18N.t('dyn.wrong');
 
   questions.forEach((rawQ, i) => {
     const q = translateQuestion(rawQ, I18N.getLanguage(), 'moto');

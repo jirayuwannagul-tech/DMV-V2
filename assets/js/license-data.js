@@ -286,17 +286,18 @@ const LICENSE_TYPES = [
 ];
 
 function getLicenseLocalized(lic) {
-  const isTh = typeof I18N !== 'undefined' && I18N.isThai();
+  const hasI18N = typeof I18N !== 'undefined' && typeof I18N.t === 'function';
+  const modeGroup = (lic.id === 'c' || lic.id === 'm1') ? lic.id : 'cat';
   return {
-    name: isTh ? lic.name : (lic.nameEn || lic.name),
-    desc: isTh ? lic.desc : (lic.descEn || lic.desc),
+    name: hasI18N ? I18N.t('lic.' + lic.id + '.name') : (lic.nameEn || lic.name),
+    desc: hasI18N ? I18N.t('lic.' + lic.id + '.desc') : (lic.descEn || lic.desc),
     mode: function (key) {
       const m = lic.modes[key];
       return {
         url: m.url,
         available: m.available,
-        label: isTh ? m.label : (m.labelEn || m.label),
-        desc: isTh ? m.desc : (m.descEn || m.desc),
+        label: hasI18N ? I18N.t('mode.' + key + '.label') : (m.labelEn || m.label),
+        desc: hasI18N ? I18N.t('mode.' + modeGroup + '.' + key + '.desc') : (m.descEn || m.desc),
       };
     },
   };

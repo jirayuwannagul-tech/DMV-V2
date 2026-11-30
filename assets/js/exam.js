@@ -10,6 +10,7 @@ let answers      = {};   // { questionId: choiceIndex }
 
 /* ── Bootstrap ─────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace('car');
   const params = new URLSearchParams(window.location.search);
   testNumber = parseInt(params.get('test'), 10) || 1;
 
@@ -37,9 +38,9 @@ document.addEventListener('dmv:languagechange', () => {
 });
 
 function updateHeaderLabels() {
-  document.getElementById('exam-label').textContent = I18N.pick('Test Set', 'ชุดข้อสอบ');
-  document.getElementById('exam-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
-  document.title = I18N.pick(`DMV — Test Set ${testNumber}`, `DMV — ชุดที่ ${testNumber}`);
+  document.getElementById('exam-label').textContent = I18N.t('exam.label');
+  document.getElementById('exam-title').textContent = I18N.tf('dyn.set_n', { n: testNumber });
+  document.title = 'DMV — ' + I18N.tf('dyn.set_n', { n: testNumber });
 }
 
 /* ── UI init ────────────────────────────────────────────────── */
@@ -76,10 +77,7 @@ function renderQuestion(index) {
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
 
   // question heading
-  document.getElementById('question-num-label').textContent = I18N.pick(
-    `Question ${index + 1} of ${total}`,
-    `คำถามที่ ${index + 1} จาก ${total}`
-  );
+  document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: index + 1, total });
 
   // question text
   document.getElementById('question-text').textContent = q.question;
@@ -277,12 +275,7 @@ function submitExam() {
   const unanswered    = total - answeredCount;
 
   if (unanswered > 0) {
-    const confirmed = window.confirm(
-      I18N.pick(
-        `You have ${unanswered} unanswered question(s).\nSubmit exam anyway?`,
-        `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
-      )
-    );
+    const confirmed = window.confirm(I18N.tf('dyn.confirm_submit', { n: unanswered }));
     if (!confirmed) return;
   }
 
@@ -302,7 +295,7 @@ function showSummary() {
     return sum + (answers[q.id] === q.answer ? 1 : 0);
   }, 0);
 
-  document.getElementById('summary-test-title').textContent = I18N.pick(`Set ${testNumber}`, `ชุดที่ ${testNumber}`);
+  document.getElementById('summary-test-title').textContent = I18N.tf('dyn.set_n', { n: testNumber });
   document.getElementById('summary-total').textContent      = total;
   document.getElementById('summary-total-score').textContent = total;
   document.getElementById('summary-score').textContent      = score;
@@ -323,7 +316,7 @@ function showSummary() {
     const tr = document.createElement('tr');
     const hasAnswer = answers[q.id] !== undefined;
     const isCorrect = hasAnswer && answers[q.id] === q.answer;
-    const selectedText = hasAnswer ? q.choices[answers[q.id]] : I18N.pick('Unanswered', 'ยังไม่ตอบ');
+    const selectedText = hasAnswer ? q.choices[answers[q.id]] : I18N.t('dyn.unanswered');
     const correctText = q.answerText || q.choices[q.answer];
 
     tr.innerHTML = `
@@ -332,13 +325,13 @@ function showSummary() {
       <td>
         ${hasAnswer
           ? `<span class="badge-answered">${selectedText}</span>`
-          : `<span class="badge-skipped">${I18N.pick('Unanswered', 'ยังไม่ตอบ')}</span>`
+          : `<span class="badge-skipped">${I18N.t('dyn.unanswered')}</span>`
         }
       </td>
       <td><span class="badge-answer">${correctText}</span></td>
       <td>
         <span class="${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
-          ${isCorrect ? I18N.pick('Correct', 'ถูก') : I18N.pick('Wrong', 'ผิด')}
+          ${isCorrect ? I18N.t('dyn.correct') : I18N.t('dyn.wrong')}
         </span>
       </td>
     `;

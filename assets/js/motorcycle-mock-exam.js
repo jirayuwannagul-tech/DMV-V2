@@ -22,9 +22,19 @@ let remainingSeconds = EXAM_SECONDS;
 
 /* ── Bootstrap ──────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace('moto');
   pickQuestions();
   initStartScreen();
   document.getElementById('btn-start').addEventListener('click', startExam);
+  const lang = I18N.getLanguage();
+  if (window.ensureQuestionTranslations && lang !== 'en' && lang !== 'th') {
+    window.ensureQuestionTranslations('moto', lang).then(() => {
+      if (I18N.getLanguage() === lang) {
+        if (document.getElementById('exam-area').style.display !== 'none') renderQuestion(currentIndex);
+        if (document.getElementById('summary-area').style.display !== 'none') showSummary();
+      }
+    });
+  }
 });
 
 document.addEventListener('dmv:languagechange', () => {
@@ -38,44 +48,23 @@ document.addEventListener('dmv:languagechange', () => {
 
 function updateHeaderLabels() {
   const lbl = document.getElementById('mock-header-label');
-  if (lbl) lbl.textContent = I18N.pick('Motorcycle Mock Exam', 'สอบจำลองมอเตอร์ไซค์');
+  if (lbl) lbl.textContent = `${I18N.t('moto.label')} — ${I18N.t('nav.mock')}`;
   const title = document.getElementById('exam-title');
-  if (title) title.textContent = I18N.pick(
-    `California DMV — ${TOTAL_QUESTIONS} Questions`,
-    `California DMV — ${TOTAL_QUESTIONS} ข้อ`
-  );
+  if (title) title.textContent = 'California DMV — ' + I18N.tf('dyn.n_questions', { n: TOTAL_QUESTIONS });
 }
 
 function initStartScreen() {
   const startTitle = document.getElementById('mock-start-title');
   if (startTitle) {
-    startTitle.textContent = I18N.pick(
-      'Motorcycle Mock Exam (Class M1)',
-      'สอบจำลอง — ใบขับขี่มอเตอร์ไซค์'
-    );
+    startTitle.textContent = I18N.t('moto.mock.title');
   }
-  document.getElementById('mock-start-subtitle').innerHTML = I18N.pick(
-    `Simulates the real California DMV motorcycle test — <strong>${TOTAL_QUESTIONS} random questions</strong> from a bank of ${POOL_SIZE}.<br>
-     You need at least <strong>${PASS_THRESHOLD} correct answers</strong> to pass.`,
-    `จำลองการสอบใบขับขี่มอเตอร์ไซค์จริง สุ่มคำถาม <strong>${TOTAL_QUESTIONS} ข้อ</strong> จากคลัง ${POOL_SIZE} ข้อ<br>
-     ต้องตอบถูกอย่างน้อย <strong>${PASS_THRESHOLD} ข้อ</strong> จึงจะผ่าน`
-  );
+  document.getElementById('mock-start-subtitle').textContent = I18N.t('mock.start.desc');
   document.getElementById('rule-total-icon').textContent = TOTAL_QUESTIONS;
-  document.getElementById('rule-total-text').innerHTML = I18N.pick(
-    `<strong>${TOTAL_QUESTIONS} questions</strong> — randomly drawn from ${POOL_SIZE} questions, different every time`,
-    `คำถามทั้งหมด <strong>${TOTAL_QUESTIONS} ข้อ</strong> — สุ่มจากคลัง ${POOL_SIZE} ข้อ ทุกครั้งจะได้คำถามต่างกัน`
-  );
-  const passPct = Math.round((PASS_THRESHOLD / TOTAL_QUESTIONS) * 100);
-  document.getElementById('rule-pass-text').innerHTML = I18N.pick(
-    `Passing score: <strong>${PASS_THRESHOLD} or more (≥${passPct}%)</strong> — matches the official California DMV exam`,
-    `เกณฑ์ผ่าน <strong>${PASS_THRESHOLD} ข้อขึ้นไป (≥${passPct}%)</strong> — เหมือนข้อสอบจริงของ California DMV`
-  );
+  document.getElementById('rule-total-text').textContent = I18N.t('mock.rule.questions');
+  document.getElementById('rule-pass-text').textContent = I18N.t('mock.rule.pass');
   const timeText = document.getElementById('rule-time-text');
   if (timeText) {
-    timeText.innerHTML = I18N.pick(
-      `<strong>40-minute</strong> time limit — auto-submits when time runs out`,
-      `มีเวลา <strong>40 นาที</strong> — เมื่อหมดเวลาจะส่งข้อสอบอัตโนมัติ`
-    );
+    timeText.textContent = I18N.t('mock.rule.time');
   }
   const editText = document.getElementById('rule-edit-text');
   if (editText) {
@@ -142,7 +131,7 @@ function initUI() {
     const dot = document.createElement('button');
     dot.className = 'q-dot';
     dot.textContent = i + 1;
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
     dot.addEventListener('click', () => goToQuestion(i));
     dotsEl.appendChild(dot);
   });
@@ -150,7 +139,7 @@ function initUI() {
 
 function updateDotAriaLabels() {
   document.querySelectorAll('.q-dot').forEach((dot, i) => {
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
   });
 }
 
@@ -163,10 +152,7 @@ function renderQuestion(index) {
 
   document.getElementById('progress-fill').style.width  = pct + '%';
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
-  document.getElementById('question-num-label').textContent = I18N.pick(
-    `Question ${index + 1} of ${total}`,
-    `คำถามที่ ${index + 1} จาก ${total}`
-  );
+  document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: index + 1, total });
   document.getElementById('question-text').textContent = q.question;
 
   renderQuestionMedia(q);
@@ -237,10 +223,10 @@ function showMockFeedback(q, chosenIndex) {
 
   if (isCorrect) {
     box.className = 'mock-feedback feedback-correct';
-    box.innerHTML = `<strong>${I18N.pick('✓ Correct!', '✓ ถูกต้อง!')}</strong>`;
+    box.innerHTML = `<strong>✓ ${I18N.t('dyn.correct_excl')}</strong>`;
   } else {
     box.className = 'mock-feedback feedback-wrong';
-    box.innerHTML = `<strong>${I18N.pick('✗ Incorrect', '✗ ผิด')}</strong> — ${I18N.pick('Answer', 'เฉลย')}: <span class="feedback-answer">${correctText}</span>`;
+    box.innerHTML = `<strong>✗ ${I18N.t('dyn.incorrect')}</strong> — ${I18N.t('dyn.answer_label')}: <span class="feedback-answer">${correctText}</span>`;
     if (q.explanation) {
       box.innerHTML += `<div class="feedback-explanation">💡 ${q.explanation}</div>`;
     }
@@ -280,12 +266,7 @@ function updateDots() {
 function submitExam() {
   const unanswered = questions.length - Object.keys(answers).length;
   if (unanswered > 0) {
-    const ok = window.confirm(
-      I18N.pick(
-        `You have ${unanswered} unanswered question(s).\nSubmit exam anyway?`,
-        `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
-      )
-    );
+    const ok = window.confirm(I18N.tf('dyn.confirm_submit', { n: unanswered }));
     if (!ok) return;
   }
   if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -293,10 +274,7 @@ function submitExam() {
 }
 
 function confirmExit() {
-  if (window.confirm(I18N.pick(
-    'Exit the mock exam? All answers will be lost.',
-    'ออกจากการสอบ? คำตอบทั้งหมดจะหายไป'
-  ))) {
+  if (window.confirm(I18N.t('dyn.confirm_exit'))) {
     window.location.href = 'index.html';
   }
 }
@@ -317,16 +295,11 @@ function showSummary() {
   const banner = document.getElementById('result-banner');
   banner.className = 'result-banner ' + (passed ? 'pass' : 'fail');
   document.getElementById('result-icon').textContent  = passed ? '🎉' : '❌';
-  document.getElementById('result-label').textContent = passed
-    ? I18N.pick('PASSED (PASS)', 'ผ่าน (PASS)')
-    : I18N.pick('FAILED (FAIL)', 'ไม่ผ่าน (FAIL)');
-  document.getElementById('result-note').textContent  = I18N.pick(
-    `Score ${score}/${total} — ${pct}% — Passing score: ${PASS_THRESHOLD}`,
-    `คะแนน ${score}/${total} — ${pct}% — เกณฑ์ผ่าน ${PASS_THRESHOLD} ข้อ`
-  );
+  document.getElementById('result-label').textContent = passed ? I18N.t('dyn.pass') : I18N.t('dyn.fail');
+  document.getElementById('result-note').textContent  = I18N.tf('dyn.result_note', { score, total, pct, pass: PASS_THRESHOLD });
 
   const passLabel = document.getElementById('summary-pass-label');
-  if (passLabel) passLabel.textContent = I18N.pick('Pass', 'เกณฑ์ผ่าน');
+  if (passLabel) passLabel.textContent = I18N.t('dyn.pass');
 
   document.getElementById('summary-score').textContent       = score;
   document.getElementById('summary-total-score').textContent = total;
@@ -342,9 +315,9 @@ function showSummary() {
 
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';
-  const unansweredText = I18N.pick('Unanswered', 'ยังไม่ตอบ');
-  const correctLabel   = I18N.pick('Correct', 'ถูก');
-  const wrongLabel     = I18N.pick('Wrong', 'ผิด');
+  const unansweredText = I18N.t('dyn.unanswered');
+  const correctLabel   = I18N.t('dyn.correct');
+  const wrongLabel     = I18N.t('dyn.wrong');
 
   questions.forEach((rawQ, i) => {
     const q = translateQuestion(rawQ, I18N.getLanguage(), 'moto');

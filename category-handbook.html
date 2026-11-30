@@ -71,13 +71,13 @@
     </div>
 
     <div class="en-notice-banner" id="en-notice-banner" role="note" style="display:none;">
-      <strong>Official English California DMV Handbook &amp; Full English Practice</strong>
-      <span>
-        The summarized audio study guide below is currently available in Thai. You can read the official English handbook directly on the California DMV website — and all 200 practice, test-set, and mock exam questions for this category are available in full English!
+      <strong data-i18n="hb.notice.title">Official California DMV Handbook:</strong>
+      <span data-i18n="hb.notice.body">
+        The audio study guide below is our Thai-narrated summary. Read the official California DMV Handbook in your language here:
       </span>
       <div class="en-notice-actions">
-        <a class="en-notice-primary" href="https://www.dmv.ca.gov/portal/driver-handbooks/" target="_blank" rel="noopener noreferrer">📘 Official CA DMV Handbooks (English) ↗</a>
-        <a class="en-notice-secondary" id="en-notice-practice" href="category-practice.html">📝 Practice 200 Questions in English →</a>
+        <a class="en-notice-primary" href="https://www.dmv.ca.gov/portal/driver-handbooks/" target="_blank" rel="noopener noreferrer" data-i18n="hb.notice.link">Official California DMV Handbooks ↗</a>
+        <a class="en-notice-secondary" id="en-notice-practice" href="category-practice.html" data-i18n="hb.notice.practice">Start Practice Questions in Your Language →</a>
       </div>
     </div>
 
@@ -136,19 +136,17 @@
       function updateChrome() {
         const loc = getLicenseLocalized(meta);
         const hbMode = loc.mode ? loc.mode('handbook') : null;
-        document.getElementById('hb-back-link').textContent = I18N.pick('← Back to Category', '← กลับหน้าหมวด');
-        document.getElementById('hb-header-sub').textContent = I18N.pick(
-          `${meta.code} — Study Handbook`,
-          `${meta.code} — คู่มือภาษาไทย`
-        );
+        document.getElementById('hb-back-link').textContent = I18N.t('nav.back.category');
+        document.getElementById('hb-header-sub').textContent = `${meta.code} — ${I18N.t('mode.handbook.label')}`;
         noticeBanner.style.display = I18N.isThai() ? 'none' : 'block';
+        I18N.apply(noticeBanner);
 
         if (hb) {
-          const enTitle = `${loc.name} — ${hbMode ? hbMode.label : 'Study Handbook'}`;
-          const enSub = hbMode ? hbMode.desc : loc.desc;
-          document.title = I18N.pick(enTitle, hb.title);
-          document.getElementById('hb-title').textContent = I18N.pick(enTitle, hb.title);
-          document.getElementById('hb-subtitle').textContent = I18N.pick(enSub, hb.subtitle || '');
+          const localizedTitle = `${loc.name} — ${hbMode ? hbMode.label : I18N.t('mode.handbook.label')}`;
+          const localizedSub = hbMode ? hbMode.desc : loc.desc;
+          document.title = I18N.isThai() ? hb.title : localizedTitle;
+          document.getElementById('hb-title').textContent = I18N.isThai() ? hb.title : localizedTitle;
+          document.getElementById('hb-subtitle').textContent = I18N.isThai() ? (hb.subtitle || '') : localizedSub;
         } else {
           document.getElementById('hb-title').textContent = I18N.pick('Loading handbook...', 'กำลังโหลดคู่มือ...');
         }

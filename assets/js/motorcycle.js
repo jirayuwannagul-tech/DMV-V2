@@ -7,9 +7,19 @@ let wrongCount   = 0;
 
 /* ── Bootstrap ──────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace('moto');
   questions = shuffleArray([...MOTO_TESTS]);
   initUI();
   renderQuestion(0);
+  const lang = I18N.getLanguage();
+  if (window.ensureQuestionTranslations && lang !== 'en' && lang !== 'th') {
+    window.ensureQuestionTranslations('moto', lang).then(() => {
+      if (I18N.getLanguage() === lang) {
+        renderQuestion(currentIndex);
+        if (document.getElementById('summary-area').style.display !== 'none') showSummary();
+      }
+    });
+  }
 });
 
 document.addEventListener('dmv:languagechange', () => {
@@ -36,7 +46,7 @@ function initUI() {
     const dot = document.createElement('button');
     dot.className = 'q-dot';
     dot.textContent = i + 1;
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
     dot.addEventListener('click', () => goToQuestion(i));
     dotsEl.appendChild(dot);
   });
@@ -44,7 +54,7 @@ function initUI() {
 
 function updateDotAriaLabels() {
   document.querySelectorAll('.q-dot').forEach((dot, i) => {
-    dot.setAttribute('aria-label', I18N.pick(`Question ${i + 1}`, `ข้อที่ ${i + 1}`));
+    dot.setAttribute('aria-label', I18N.tf('dyn.q_of', { cur: i + 1, total: questions.length }));
   });
 }
 
@@ -57,12 +67,9 @@ function renderQuestion(index) {
 
   document.getElementById('progress-fill').style.width  = pct + '%';
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
-  document.getElementById('question-num-label').textContent = I18N.pick(
-    `Question ${index + 1} of ${total}`,
-    `คำถามที่ ${index + 1} จาก ${total}`
-  );
+  document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: index + 1, total });
   document.getElementById('question-text').textContent  = q.question;
-  document.getElementById('exam-title').textContent     = I18N.pick(`${total} Questions`, `${total} ข้อ`);
+  document.getElementById('exam-title').textContent     = I18N.tf('dyn.n_questions', { n: total });
 
   renderQuestionMedia(q);
   renderChoices(q);
@@ -153,10 +160,10 @@ function showFeedbackForAnswered(q) {
   let html;
   if (isCorrect) {
     box.className = 'practice-feedback feedback-correct';
-    html = `<strong>${I18N.pick('✓ Correct!', '✓ ถูกต้อง!')}</strong>`;
+    html = `<strong>✓ ${I18N.t('dyn.correct_excl')}</strong>`;
   } else {
     box.className = 'practice-feedback feedback-wrong';
-    html = `<strong>${I18N.pick('✗ Incorrect', '✗ ผิด')}</strong> — ${I18N.pick('Answer', 'เฉลย')}: <span class="feedback-answer">${correctText}</span>`;
+    html = `<strong>✗ ${I18N.t('dyn.incorrect')}</strong> — ${I18N.t('dyn.answer_label')}: <span class="feedback-answer">${correctText}</span>`;
   }
 
   // Explanation (เหตุผล)
@@ -219,10 +226,7 @@ function updateDots() {
 }
 
 function updateScoreLabel() {
-  document.getElementById('score-label').textContent = I18N.pick(
-    `Correct ${correctCount} | Wrong ${wrongCount}`,
-    `ถูก ${correctCount} | ผิด ${wrongCount}`
-  );
+  document.getElementById('score-label').textContent = I18N.tf('dyn.score_cw', { c: correctCount, w: wrongCount });
 }
 
 /* ── Summary ────────────────────────────────────────────────── */
@@ -243,9 +247,9 @@ function showSummary() {
 
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';
-  const unansweredText = I18N.pick('Unanswered', 'ยังไม่ตอบ');
-  const correctLabel   = I18N.pick('Correct', 'ถูก');
-  const wrongLabel     = I18N.pick('Wrong', 'ผิด');
+  const unansweredText = I18N.t('dyn.unanswered');
+  const correctLabel   = I18N.t('dyn.correct');
+  const wrongLabel     = I18N.t('dyn.wrong');
 
   questions.forEach((rawQ, i) => {
     const q = translateQuestion(rawQ, I18N.getLanguage(), 'moto');

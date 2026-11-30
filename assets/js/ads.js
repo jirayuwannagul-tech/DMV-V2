@@ -5,11 +5,12 @@
 (function () {
   'use strict';
 
-  function isTh() {
-    return typeof I18N !== 'undefined' && I18N.isThai();
-  }
-  function pick(enText, thText) {
-    return isTh() ? thText : enText;
+  function t(key, fallback) {
+    if (typeof I18N !== 'undefined' && typeof I18N.t === 'function') {
+      var val = I18N.t(key);
+      if (val && val !== key) return val;
+    }
+    return fallback || key;
   }
 
   /* ── 1. DONATION CONFIG ─────────────────────────────────────────────── */
@@ -18,48 +19,20 @@
     zelleQrUrl: 'assets/img/support-zelle-qr.jpg',
     zelleAccountName: 'Jirayu Wannagul',
     stripePaymentLinkUrl: 'https://donate.stripe.com/6oUaEQaIW5Yhc4RfMc04800',
-    passHeading: {
-      en: '🎉 Congratulations! You Passed!',
-      th: '🎉 ยินดีด้วย! คุณสอบผ่านแล้ว'
-    },
-    passText: {
-      en: 'This practice site is 100% free. If it helped you pass, feel free to buy the creator a coffee or help cover server costs.',
-      th: 'เว็บนี้เปิดให้ซ้อมฟรี 100% หากมีประโยชน์ สามารถเลี้ยงกาแฟหรือช่วยค่าเซิร์ฟเวอร์ผู้พัฒนาได้ตามสมัครใจครับ'
-    },
-    zelleBtnText: {
-      en: 'Scan Zelle QR',
-      th: 'สแกน Zelle QR'
-    },
-    stripeBtnText: {
-      en: 'Credit Card / Apple Pay',
-      th: 'บัตรเครดิต / Apple Pay'
-    },
-    stripePendingText: {
-      en: 'Card / Apple Pay (Pending Stripe)',
-      th: 'บัตร / Apple Pay (รอเชื่อมต่อ Stripe)'
-    }
+    passHeadingKey: 'ads.pass.heading',
+    passTextKey: 'ads.pass.text',
+    zelleBtnKey: 'ads.zelle.btn',
+    stripeBtnKey: 'ads.stripe.btn'
   };
 
   /* ── 2. SPONSOR CONFIG (.sponsor-slot) ──────────────────────────────── */
   var SPONSOR_CONFIG = {
     enabled: true,
     mode: 'banner',
-    badge: {
-      en: 'STATESIDE THAILAND · USA → THAILAND',
-      th: 'STATESIDE THAILAND · USA → THAILAND'
-    },
-    title: {
-      en: 'Stateside Secondhand Finder — US Vintage & Secondhand Sourcing to Thailand',
-      th: 'Stateside Secondhand Finder — ฝากหาของมือสอง & ส่งของจากอเมริกากลับไทย'
-    },
-    description: {
-      en: 'Find guitars, basses, Sony/Nikon/Canon cameras & vintage collectibles from eBay & Reverb, or shop yourself and ship to Thailand.',
-      th: 'ตามหาเบส กีตาร์ กล้อง Sony, Nikon, Canon และของสะสมวินเทจจาก eBay & Reverb หรือสั่งซื้อเองแล้วฝากส่งกลับไทยก็ได้'
-    },
-    ctaText: {
-      en: 'Visit Website ↗',
-      th: 'ฝากหาของ / ดูเว็บ ↗'
-    },
+    badge: 'STATESIDE THAILAND · USA → THAILAND',
+    titleKey: 'ads.sponsor1.title',
+    descriptionKey: 'ads.sponsor1.desc',
+    ctaKey: 'ads.sponsor1.cta',
     url: 'https://statesidethailand.com/?utm_source=openbot',
     imageUrl: 'assets/img/stateside-cover.webp',
     imageAlt: 'Stateside Secondhand Finder'
@@ -68,23 +41,11 @@
   var SPONSOR_INQUIRY_CONFIG = {
     enabled: true,
     mode: 'inquiry',
-    badge: {
-      en: 'SPONSOR SPOT · ADVERTISE HERE',
-      th: 'เปิดรับสปอนเซอร์ · SPONSOR SPOT'
-    },
-    title: {
-      en: 'Want to sponsor or advertise on cadmvthai.com?',
-      th: 'สนใจลงโฆษณา / สปอนเซอร์บน cadmvthai.com?'
-    },
-    description: {
-      en: 'Reach California DMV test-takers directly — ideal for driving schools, auto insurance agents, attorneys, and local businesses.',
-      th: 'เข้าถึงคนไทยในแคลิฟอร์เนียที่กำลังเตรียมสอบใบขับขี่โดยตรง เหมาะสำหรับโรงเรียนสอนขับรถ ประกันรถยนต์ ทนายความ และธุรกิจคนไทยใน CA'
-    },
+    badgeKey: 'ads.sponsor2.badge',
+    titleKey: 'ads.sponsor2.title',
+    descriptionKey: 'ads.sponsor2.desc',
     contactEmail: 'jirayuwannagul@gmail.com',
-    ctaText: {
-      en: '✉️ Contact to Sponsor',
-      th: '✉️ ติดต่อลงโฆษณา'
-    },
+    ctaKey: 'ads.sponsor2.cta',
     url: 'mailto:jirayuwannagul@gmail.com?subject=Sponsor%20Inquiry%20on%20cadmvthai.com',
     icon: '📢',
     imageUrl: '',
@@ -120,8 +81,8 @@
     return /^ca-pub-\d{10,}$/.test((id || '').trim());
   }
 
-  function txt(val) {
-    if (val && typeof val === 'object') return isTh() ? (val.th || val.en || '') : (val.en || val.th || '');
+  function txt(val, key) {
+    if (key) return t(key, typeof val === 'string' ? val : '');
     return val || '';
   }
 
@@ -139,17 +100,11 @@
         '<div class="support-backdrop" data-support-close></div>' +
         '<section class="support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">' +
           '<button class="support-close" type="button" data-support-close data-i18n-attr="aria-label:home.support.close" aria-label="Close">×</button>' +
-          '<h2 id="support-title" data-i18n="home.support.modal.title">' + pick('Support the Creator', 'สนับสนุนผู้พัฒนา') + '</h2>' +
-          '<p data-i18n="home.support.modal.text">' + pick(
-            'This site is 100% free to help everyone prepare for the California DMV exam. If you found it helpful, you can optionally support server costs below.',
-            'เว็บไซต์นี้จัดทำขึ้นเพื่อช่วยผู้สอบใบขับขี่ฟรี 100% หากมีประโยชน์ สามารถสนับสนุนค่าเว็บไซต์ได้ตามสมัครใจครับ'
-          ) + '</p>' +
+          '<h2 id="support-title" data-i18n="home.support.modal.title">' + t('home.support.modal.title', 'Support the Creator') + '</h2>' +
+          '<p data-i18n="home.support.modal.text">' + t('home.support.modal.text', 'This site is 100% free.') + '</p>' +
           '<img src="' + DONATION_CONFIG.zelleQrUrl + '" alt="Zelle QR — ' + DONATION_CONFIG.zelleAccountName + '" class="support-qr">' +
           '<div class="support-modal-stripe-wrap" data-stripe-modal-slot></div>' +
-          '<p class="support-note" data-i18n="home.support.modal.note">' + pick(
-            'Not an official California DMV website. No payment is ever required to use this site.',
-            'ไม่ใช่เว็บไซต์ทางการของ California DMV และไม่มีการบังคับชำระเงินเพื่อใช้งาน'
-          ) + '</p>' +
+          '<p class="support-note" data-i18n="home.support.modal.note">' + t('home.support.modal.note', 'Not an official California DMV website.') + '</p>' +
         '</section>';
       document.body.appendChild(modal);
     }
@@ -199,7 +154,7 @@
       a.href = stripeUrl;
       a.target = '_blank';
       a.rel = 'noopener noreferrer';
-      a.textContent = '💳 ' + txt(DONATION_CONFIG.stripeBtnText);
+      a.textContent = '💳 ' + t(DONATION_CONFIG.stripeBtnKey, 'Credit Card / Apple Pay');
       wrap.appendChild(a);
     }
   }
@@ -235,7 +190,7 @@
       box = document.createElement('div');
       box.className = 'pass-donation-box';
       box.setAttribute('role', 'region');
-      box.setAttribute('aria-label', pick('Support the Creator', 'สนับสนุนผู้พัฒนา'));
+      box.setAttribute('aria-label', t('home.support.modal.title', 'Support the Creator'));
 
       var anchor = summaryCard.querySelector('.summary-table');
       if (anchor && anchor.parentNode && anchor.parentNode !== summaryCard) {
@@ -255,12 +210,12 @@
 
     var heading = document.createElement('div');
     heading.className = 'pass-donation-title';
-    heading.textContent = txt(DONATION_CONFIG.passHeading);
+    heading.textContent = t(DONATION_CONFIG.passHeadingKey, '🎉 Congratulations! You Passed!');
     info.appendChild(heading);
 
     var desc = document.createElement('p');
     desc.className = 'pass-donation-text';
-    desc.textContent = txt(DONATION_CONFIG.passText);
+    desc.textContent = t(DONATION_CONFIG.passTextKey, 'This practice site is 100% free.');
     info.appendChild(desc);
 
     var actions = document.createElement('div');
@@ -269,7 +224,7 @@
     var zelleBtn = document.createElement('button');
     zelleBtn.type = 'button';
     zelleBtn.className = 'btn-donate-zelle';
-    zelleBtn.textContent = '💜 ' + txt(DONATION_CONFIG.zelleBtnText);
+    zelleBtn.textContent = '💜 ' + t(DONATION_CONFIG.zelleBtnKey, 'Scan Zelle QR');
     zelleBtn.addEventListener('click', openSupportModal);
     actions.appendChild(zelleBtn);
 
@@ -280,7 +235,7 @@
       stripeLink.href = stripeUrl;
       stripeLink.target = '_blank';
       stripeLink.rel = 'noopener noreferrer';
-      stripeLink.textContent = '💳 ' + txt(DONATION_CONFIG.stripeBtnText);
+      stripeLink.textContent = '💳 ' + t(DONATION_CONFIG.stripeBtnKey, 'Credit Card / Apple Pay');
       actions.appendChild(stripeLink);
     } else {
       var pendingBtn = document.createElement('button');
@@ -288,7 +243,7 @@
       pendingBtn.className = 'btn-donate-stripe is-pending';
       pendingBtn.disabled = true;
       pendingBtn.setAttribute('aria-disabled', 'true');
-      pendingBtn.textContent = '💳 ' + txt(DONATION_CONFIG.stripePendingText);
+      pendingBtn.textContent = '💳 ' + t(DONATION_CONFIG.stripeBtnKey, 'Credit Card / Apple Pay');
       actions.appendChild(pendingBtn);
     }
 
@@ -331,7 +286,7 @@
     var body = document.createElement('div');
     body.className = 'sponsor-body';
 
-    var badgeText = txt(cfg.badge);
+    var badgeText = txt(cfg.badge, cfg.badgeKey);
     if (badgeText) {
       var badge = document.createElement('span');
       badge.className = 'sponsor-badge';
@@ -341,10 +296,10 @@
 
     var title = document.createElement('div');
     title.className = 'sponsor-title';
-    title.textContent = txt(cfg.title);
+    title.textContent = txt(cfg.title, cfg.titleKey);
     body.appendChild(title);
 
-    var descText = txt(cfg.description);
+    var descText = txt(cfg.description, cfg.descriptionKey);
     if (descText) {
       var desc = document.createElement('div');
       desc.className = 'sponsor-desc';
@@ -355,7 +310,7 @@
     if (cfg.contactEmail) {
       var meta = document.createElement('div');
       meta.className = 'sponsor-contact';
-      meta.textContent = pick('Email: ', 'ติดต่ออีเมล: ') + cfg.contactEmail;
+      meta.textContent = t('ads.email_prefix', 'Email: ') + cfg.contactEmail;
       body.appendChild(meta);
     }
 
@@ -363,7 +318,7 @@
     left.appendChild(body);
     link.appendChild(left);
 
-    var ctaText = txt(cfg.ctaText);
+    var ctaText = txt(cfg.ctaText, cfg.ctaKey);
     if (ctaText) {
       var cta = document.createElement('span');
       cta.className = 'sponsor-cta';

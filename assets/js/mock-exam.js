@@ -12,13 +12,14 @@ let remainingSeconds = EXAM_SECONDS;
 
 /* ── Bootstrap ──────────────────────────────────────────────── */
 document.addEventListener('DOMContentLoaded', () => {
+  if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace('car');
   pickQuestions();
   document.getElementById('btn-start').addEventListener('click', startExam);
 });
 
 document.addEventListener('dmv:languagechange', () => {
   const hdrTitle = document.getElementById('mock-header-title');
-  if (hdrTitle) hdrTitle.textContent = I18N.pick(`California DMV — ${TOTAL_QUESTIONS} Questions`, `California DMV — ${TOTAL_QUESTIONS} ข้อ`);
+  if (hdrTitle) hdrTitle.textContent = 'California DMV — ' + I18N.tf('dyn.n_questions', { n: TOTAL_QUESTIONS });
   if (!questions.length) return;
   if (document.getElementById('exam-area').style.display !== 'none') renderQuestion(currentIndex);
   if (document.getElementById('summary-area').style.display !== 'none') showSummary();
@@ -94,12 +95,9 @@ function renderQuestion(index) {
 
   document.getElementById('progress-fill').style.width  = pct + '%';
   document.getElementById('progress-label').textContent = `${index + 1} / ${total}`;
-  document.getElementById('question-num-label').textContent = I18N.pick(
-    `Question ${index + 1} of ${total}`,
-    `คำถามที่ ${index + 1} จาก ${total}`
-  );
+  document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: index + 1, total });
   const hdrTitle = document.getElementById('mock-header-title');
-  if (hdrTitle) hdrTitle.textContent = I18N.pick(`California DMV — ${TOTAL_QUESTIONS} Questions`, `California DMV — ${TOTAL_QUESTIONS} ข้อ`);
+  if (hdrTitle) hdrTitle.textContent = 'California DMV — ' + I18N.tf('dyn.n_questions', { n: TOTAL_QUESTIONS });
   document.getElementById('question-text').textContent = q.question;
 
   renderQuestionMedia(q);
@@ -170,10 +168,10 @@ function showMockFeedback(q, chosenIndex) {
 
   if (isCorrect) {
     box.className = 'mock-feedback feedback-correct';
-    box.innerHTML = `<strong>✓ ${I18N.pick('Correct!', 'ถูกต้อง!')}</strong>`;
+    box.innerHTML = `<strong>✓ ${I18N.t('dyn.correct_excl')}</strong>`;
   } else {
     box.className = 'mock-feedback feedback-wrong';
-    box.innerHTML = `<strong>✗ ${I18N.pick('Incorrect', 'ผิด')}</strong> — ${I18N.pick('Answer', 'เฉลย')}: <span class="feedback-answer">${correctText}</span>`;
+    box.innerHTML = `<strong>✗ ${I18N.t('dyn.incorrect')}</strong> — ${I18N.t('dyn.answer_label')}: <span class="feedback-answer">${correctText}</span>`;
     if (q.explanation) {
       box.innerHTML += `<div class="feedback-explanation">💡 ${q.explanation}</div>`;
     }
@@ -213,12 +211,7 @@ function updateDots() {
 function submitExam() {
   const unanswered = questions.length - Object.keys(answers).length;
   if (unanswered > 0) {
-    const ok = window.confirm(
-      I18N.pick(
-        `You have ${unanswered} unanswered question(s).\nSubmit exam anyway?`,
-        `ท่านยังไม่ได้ตอบ ${unanswered} ข้อ\nต้องการส่งข้อสอบหรือไม่?`
-      )
-    );
+    const ok = window.confirm(I18N.tf('dyn.confirm_submit', { n: unanswered }));
     if (!ok) return;
   }
   if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
@@ -226,7 +219,7 @@ function submitExam() {
 }
 
 function confirmExit() {
-  if (window.confirm(I18N.pick('Exit the mock exam? Your progress will be lost.', 'ออกจากการสอบ? คำตอบทั้งหมดจะหายไป'))) {
+  if (window.confirm(I18N.t('dyn.confirm_exit'))) {
     window.location.href = 'index.html';
   }
 }
@@ -247,13 +240,8 @@ function showSummary() {
   const banner = document.getElementById('result-banner');
   banner.className = 'result-banner ' + (passed ? 'pass' : 'fail');
   document.getElementById('result-icon').textContent  = passed ? '🎉' : '❌';
-  document.getElementById('result-label').textContent = passed
-    ? I18N.pick('PASS', 'ผ่าน (PASS)')
-    : I18N.pick('FAIL', 'ไม่ผ่าน (FAIL)');
-  document.getElementById('result-note').textContent  = I18N.pick(
-    `Score ${score}/${total} (${pct}%) — Passing score: ${PASS_THRESHOLD}/${total}`,
-    `คะแนน ${score}/${total} — ${pct}% — เกณฑ์ผ่าน ${PASS_THRESHOLD} ข้อ`
-  );
+  document.getElementById('result-label').textContent = passed ? I18N.t('dyn.pass') : I18N.t('dyn.fail');
+  document.getElementById('result-note').textContent  = I18N.tf('dyn.result_note', { score, total, pct, pass: PASS_THRESHOLD });
 
   document.getElementById('summary-score').textContent       = score;
   document.getElementById('summary-total-score').textContent = total;
@@ -278,13 +266,13 @@ function showSummary() {
       <td>
         ${hasAnswer
           ? `<span class="badge-answered">${q.choices[answers[q.id]]}</span>`
-          : `<span class="badge-skipped">${I18N.pick('Unanswered', 'ยังไม่ตอบ')}</span>`
+          : `<span class="badge-skipped">${I18N.t('dyn.unanswered')}</span>`
         }
       </td>
       <td><span class="badge-answer">${q.answerText || q.choices[q.answer]}</span></td>
       <td>
         <span class="${isCorrect ? 'badge-correct' : 'badge-incorrect'}">
-          ${isCorrect ? I18N.pick('Correct', 'ถูก') : I18N.pick('Wrong', 'ผิด')}
+          ${isCorrect ? I18N.t('dyn.correct') : I18N.t('dyn.wrong')}
         </span>
       </td>
     `;
