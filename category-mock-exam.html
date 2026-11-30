@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DMV — สอบจำลอง</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="logo-seal" aria-hidden="true"><span>CA<br>DMV</span></div>
+    <div class="header-text">
+      <span class="header-title">Department of Motor Vehicles</span>
+      <span class="header-sub" id="header-sub">State of California — สอบจำลอง</span>
+    </div>
+  </header>
+
+  <main class="page-wrapper" role="main">
+    <div id="start-area" style="display:flex; width:100%; justify-content:center;">
+      <div class="mock-start-card">
+        <div class="mock-start-icon" aria-hidden="true">🎯</div>
+        <h1 class="mock-start-title" id="start-title">สอบจำลอง</h1>
+        <p class="mock-start-subtitle">
+          สุ่มคำถาม <strong>46 ข้อ</strong> จากคลัง 200 ข้อ • เกณฑ์ผ่าน <strong>38 ข้อ (≥83%)</strong> • เวลา <strong>40 นาที</strong>
+        </p>
+        <button class="btn btn-primary" id="btn-start" style="width:100%; padding:14px 0; font-size:1rem; margin-bottom:12px;">เริ่มสอบจำลอง</button>
+        <a id="start-back" href="index.html" class="btn btn-outline" style="width:100%; display:flex; justify-content:center;">← กลับหน้าหมวด</a>
+      </div>
+    </div>
+
+    <div class="exam-container" id="exam-area" style="display:none;">
+      <div class="exam-header">
+        <div class="exam-header-left">
+          <span class="exam-header-label">สอบจำลอง</span>
+          <span class="exam-header-title" id="exam-title">46 ข้อ</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="progress-label" id="progress-label">1 / 46</span>
+          <div class="timer-box" id="timer-box"><span id="timer-display">40:00</span></div>
+        </div>
+      </div>
+
+      <nav class="question-dots" id="question-dots"></nav>
+
+      <article class="question-card">
+        <div class="question-card-top"><span id="question-num-label">คำถามที่ 1 จาก 46</span></div>
+        <div class="question-card-body">
+          <p class="question-text" id="question-text"></p>
+          <div class="choices-list" id="choices-list"></div>
+        </div>
+      </article>
+
+      <nav class="exam-nav">
+        <button class="btn btn-outline" id="btn-prev">← ก่อนหน้า</button>
+        <button class="btn btn-primary" id="btn-next">ถัดไป →</button>
+        <button class="btn btn-submit" id="btn-submit" style="display:none;">ส่งข้อสอบ</button>
+      </nav>
+    </div>
+
+    <div id="summary-area" style="display:none; width:100%; max-width:960px;">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🎉</div>
+        <h2 class="summary-title" id="summary-title">ผลสอบจำลอง</h2>
+        <p class="summary-subtitle" id="summary-subtitle"></p>
+        <div style="overflow-x:auto;margin:16px 0;">
+          <table class="summary-table">
+            <thead><tr><th>ข้อ</th><th>คำถาม</th><th>คำตอบของคุณ</th><th>เฉลย</th></tr></thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;">
+          <button class="btn btn-primary" id="btn-retry">สอบจำลองอีกครั้ง</button>
+          <a id="summary-back" href="index.html" class="btn btn-outline">กลับหน้าหมวด</a>
+        </div>
+      </div>
+      <div class="sponsor-slot" data-ad-slot="exam-summary" aria-label="พื้นที่โฆษณา"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo" data-i18n="footer.text">
+    California DMV Written Test Practice — ภาษาไทย
+  </footer>
+
+  <script src="assets/js/license-data.js"></script>
+  <script src="assets/js/category-runner.js"></script>
+  <script src="assets/js/ads.js"></script>
+  <script>
+    (async function () {
+      const LETTERS = ['ก', 'ข', 'ค'];
+      const typeId = DMVCategory.getType();
+      const meta = DMVCategory.getLicenseMeta(typeId);
+      document.getElementById('start-back').href = `license.html?type=${typeId}`;
+      document.getElementById('summary-back').href = `license.html?type=${typeId}`;
+      document.getElementById('start-title').textContent = `สอบจำลอง — ${meta.code}`;
+      document.getElementById('header-sub').textContent = `${meta.code} — สอบจำลอง`;
+      document.title = `DMV — สอบจำลอง ${meta.code}`;
+
+      await DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`);
+      const bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
+
+      let questions = [];
+      let currentIndex = 0;
+      let answers = {};
+      let secondsLeft = 40 * 60;
+      let timer = null;
+
+      function startExam() {
+        questions = DMVCategory.shuffleArray(bank).slice(0, 46);
+        answers = {};
+        currentIndex = 0;
+        secondsLeft = 40 * 60;
+        document.getElementById('start-area').style.display = 'none';
+        document.getElementById('summary-area').style.display = 'none';
+        document.getElementById('exam-area').style.display = 'block';
+
+        const dots = document.getElementById('question-dots');
+        dots.innerHTML = '';
+        questions.forEach((_, i) => {
+          const b = document.createElement('button');
+          b.className = 'q-dot';
+          b.textContent = i + 1;
+          b.addEventListener('click', () => render(i));
+          dots.appendChild(b);
+        });
+
+        clearInterval(timer);
+        timer = setInterval(() => {
+          secondsLeft--;
+          const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+          const s = String(secondsLeft % 60).padStart(2, '0');
+          document.getElementById('timer-display').textContent = `${m}:${s}`;
+          if (secondsLeft <= 0) submitExam();
+        }, 1000);
+        render(0);
+      }
+
+      function render(idx) {
+        currentIndex = idx;
+        const q = questions[idx];
+        const total = questions.length;
+        document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
+        document.getElementById('question-num-label').textContent = `คำถามที่ ${idx + 1} จาก ${total}`;
+        document.getElementById('question-text').textContent = q.question;
+
+        const list = document.getElementById('choices-list');
+        list.innerHTML = '';
+        q.choices.forEach((text, ci) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn' + (answers[q.id] === ci ? ' is-selected' : '');
+          btn.innerHTML = `<span class="choice-letter">${LETTERS[ci]}</span><span class="choice-text">${text}</span>`;
+          btn.addEventListener('click', () => { answers[q.id] = ci; render(idx); });
+          list.appendChild(btn);
+        });
+
+        document.getElementById('btn-prev').disabled = idx === 0;
+        document.getElementById('btn-next').style.display = idx < total - 1 ? 'inline-flex' : 'none';
+        document.getElementById('btn-submit').style.display = idx === total - 1 ? 'inline-flex' : 'none';
+
+        const dots = document.getElementById('question-dots').children;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle('is-current', i === idx);
+          dots[i].classList.toggle('is-answered', answers[questions[i].id] !== undefined);
+        }
+      }
+
+      function submitExam() {
+        clearInterval(timer);
+        let correct = 0;
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = '';
+        questions.forEach((q, i) => {
+          const chosen = answers[q.id];
+          const ok = chosen === q.answer;
+          if (ok) correct++;
+          const tr = document.createElement('tr');
+          tr.innerHTML = `<td>${i + 1}</td><td>${q.question}</td><td style="color:${ok ? 'var(--dmv-green)' : 'var(--dmv-red)'}">${chosen !== undefined ? q.choices[chosen] : 'ไม่ตอบ'}</td><td>${q.answerText}</td>`;
+          tbody.appendChild(tr);
+        });
+        const passed = correct >= 38;
+        document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
+        document.getElementById('summary-title').textContent = passed ? 'สอบผ่าน!' : 'ยังไม่ผ่านเกณฑ์';
+        document.getElementById('summary-subtitle').textContent = `ได้ ${correct} / ${questions.length} ข้อ (เกณฑ์ผ่าน 38 ข้อ / 83%)`;
+        document.getElementById('exam-area').style.display = 'none';
+        document.getElementById('summary-area').style.display = 'block';
+      }
+
+      document.getElementById('btn-start').addEventListener('click', startExam);
+      document.getElementById('btn-retry').addEventListener('click', startExam);
+      document.getElementById('btn-prev').addEventListener('click', () => { if (currentIndex > 0) render(currentIndex - 1); });
+      document.getElementById('btn-next').addEventListener('click', () => { if (currentIndex < questions.length - 1) render(currentIndex + 1); });
+      document.getElementById('btn-submit').addEventListener('click', submitExam);
+    })();
+  </script>
+</body>
+</html>

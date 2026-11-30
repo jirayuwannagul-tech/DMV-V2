@@ -74,7 +74,7 @@ function renderLicenseGrid() {
       <div class="lcc-code">หมวดอื่น ๆ</div>
       <div class="lcc-name">ใบขับขี่ประเภทอื่น</div>
       <div class="lcc-footer">
-        <span class="lcc-status is-soon">เร็ว ๆ นี้</span>
+        <span class="lcc-status is-ready">พร้อมใช้งาน</span>
         <span class="lcc-chevron" aria-hidden="true">›</span>
       </div>
     `;

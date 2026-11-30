@@ -39,10 +39,10 @@ const LICENSE_TYPES = [
     name: 'Class M2 — Moped / จักรยานยนต์ไฟฟ้า',
     desc: 'Motorized bicycle, moped, electric bicycle (≤ 30 mph)',
     modes: {
-      handbook: { url: null, label: 'คู่มือผู้ขับขี่',   desc: 'California Motorcycle Handbook (M2 section)', available: false },
-      practice: { url: null, label: 'ฝึกซ้อม',          desc: 'ข้อสอบ Class M2',                            available: false },
-      exam:     { url: null, label: 'ข้อสอบเป็นชุด',    desc: 'ทำข้อสอบเป็นชุด แบบ Class M2',               available: false },
-      mock:     { url: null, label: 'สอบจำลอง',         desc: 'จำลองการสอบ Class M2 แบบจับเวลา',            available: false },
+      handbook: { url: 'category-handbook.html?type=m2',  label: 'คู่มือผู้ขับขี่',   desc: 'California Motorcycle & E-Bike Handbook',       available: true },
+      practice: { url: 'category-practice.html?type=m2',  label: 'ฝึกซ้อม',          desc: 'สุ่ม 200 ข้อ ตอบแล้วเห็นเฉลยทันที',               available: true },
+      exam:     { url: 'category-exam.html?type=m2',      label: 'ข้อสอบเป็นชุด',    desc: '20 ชุด ๆ ละ 10 ข้อ แบบ Class M2',                available: true },
+      mock:     { url: 'category-mock-exam.html?type=m2', label: 'สอบจำลอง',         desc: '46 ข้อ จับเวลา 40 นาที (≥ 83%)',                 available: true },
     },
   },
   {
@@ -53,10 +53,10 @@ const LICENSE_TYPES = [
     name: 'Non-commercial Class A — ลากรถพ่วง',
     desc: 'ลาก Travel Trailer / 5th-wheel น้ำหนักเกินเกณฑ์ (> 10,000–15,000 ปอนด์)',
     modes: {
-      handbook: { url: null, label: 'คู่มือผู้ขับขี่',   desc: 'Non-commercial Class A Handbook', available: false },
-      practice: { url: null, label: 'ฝึกซ้อม',          desc: 'ข้อสอบ Non-commercial Class A',   available: false },
-      exam:     { url: null, label: 'ข้อสอบเป็นชุด',    desc: 'ทำข้อสอบเป็นชุด',                available: false },
-      mock:     { url: null, label: 'สอบจำลอง',         desc: 'จำลองการสอบ แบบจับเวลา',         available: false },
+      handbook: { url: 'category-handbook.html?type=nc-a',  label: 'คู่มือผู้ขับขี่',   desc: 'California RV & Trailers Handbook (DL 648)',    available: true },
+      practice: { url: 'category-practice.html?type=nc-a',  label: 'ฝึกซ้อม',          desc: 'สุ่ม 200 ข้อ ตอบแล้วเห็นเฉลยทันที',               available: true },
+      exam:     { url: 'category-exam.html?type=nc-a',      label: 'ข้อสอบเป็นชุด',    desc: '20 ชุด ๆ ละ 10 ข้อ Non-com Class A',             available: true },
+      mock:     { url: 'category-mock-exam.html?type=nc-a', label: 'สอบจำลอง',         desc: '46 ข้อ จับเวลา 40 นาที (≥ 83%)',                 available: true },
     },
   },
   {
@@ -67,10 +67,10 @@ const LICENSE_TYPES = [
     name: 'Non-commercial Class B — รถบ้านขนาดใหญ่',
     desc: 'Motorhome ยาว 40–45 ฟุต (ไม่ใช่เพื่อการพาณิชย์)',
     modes: {
-      handbook: { url: null, label: 'คู่มือผู้ขับขี่',   desc: 'Non-commercial Class B Handbook', available: false },
-      practice: { url: null, label: 'ฝึกซ้อม',          desc: 'ข้อสอบ Non-commercial Class B',   available: false },
-      exam:     { url: null, label: 'ข้อสอบเป็นชุด',    desc: 'ทำข้อสอบเป็นชุด',                available: false },
-      mock:     { url: null, label: 'สอบจำลอง',         desc: 'จำลองการสอบ แบบจับเวลา',         available: false },
+      handbook: { url: 'category-handbook.html?type=nc-b',  label: 'คู่มือผู้ขับขี่',   desc: 'California RV & Trailers Handbook (DL 648)',    available: true },
+      practice: { url: 'category-practice.html?type=nc-b',  label: 'ฝึกซ้อม',          desc: 'สุ่ม 200 ข้อ ตอบแล้วเห็นเฉลยทันที',               available: true },
+      exam:     { url: 'category-exam.html?type=nc-b',      label: 'ข้อสอบเป็นชุด',    desc: '20 ชุด ๆ ละ 10 ข้อ Non-com Class B',             available: true },
+      mock:     { url: 'category-mock-exam.html?type=nc-b', label: 'สอบจำลอง',         desc: '46 ข้อ จับเวลา 40 นาที (≥ 83%)',                 available: true },
     },
   },
   {
@@ -81,10 +81,10 @@ const LICENSE_TYPES = [
     name: 'CDL Class A & B — รถพาณิชย์ขนาดใหญ่',
     desc: 'รถบรรทุกพ่วง (GCWR ≥ 26,001 ปอนด์) และรถบัสโดยสาร',
     modes: {
-      handbook: { url: null, label: 'คู่มือผู้ขับขี่',   desc: 'CDL General Knowledge Handbook',  available: false },
-      practice: { url: null, label: 'ฝึกซ้อม',          desc: 'ข้อสอบ CDL General Knowledge',    available: false },
-      exam:     { url: null, label: 'ข้อสอบเป็นชุด',    desc: 'ทำข้อสอบเป็นชุด แบบ CDL',        available: false },
-      mock:     { url: null, label: 'สอบจำลอง',         desc: 'จำลองการสอบ CDL แบบจับเวลา',     available: false },
+      handbook: { url: 'category-handbook.html?type=cdl-ab',  label: 'คู่มือผู้ขับขี่',   desc: 'California Commercial Driver Handbook (DL 650)', available: true },
+      practice: { url: 'category-practice.html?type=cdl-ab',  label: 'ฝึกซ้อม',          desc: 'สุ่ม 200 ข้อ ตอบแล้วเห็นเฉลยทันที',               available: true },
+      exam:     { url: 'category-exam.html?type=cdl-ab',      label: 'ข้อสอบเป็นชุด',    desc: '20 ชุด ๆ ละ 10 ข้อ CDL Class A & B',             available: true },
+      mock:     { url: 'category-mock-exam.html?type=cdl-ab', label: 'สอบจำลอง',         desc: '46 ข้อ จับเวลา 40 นาที (≥ 83%)',                 available: true },
     },
   },
   {
@@ -95,10 +95,10 @@ const LICENSE_TYPES = [
     name: 'CDL Class C — HazMat & รถโดยสาร',
     desc: 'ขนวัตถุอันตราย (HazMat) หรือรถโดยสารที่บรรทุกผู้โดยสาร ≥ 16 คน',
     modes: {
-      handbook: { url: null, label: 'คู่มือผู้ขับขี่',   desc: 'CDL Class C & HazMat Handbook',   available: false },
-      practice: { url: null, label: 'ฝึกซ้อม',          desc: 'ข้อสอบ CDL Class C / HazMat',     available: false },
-      exam:     { url: null, label: 'ข้อสอบเป็นชุด',    desc: 'ทำข้อสอบเป็นชุด',                available: false },
-      mock:     { url: null, label: 'สอบจำลอง',         desc: 'จำลองการสอบ แบบจับเวลา',         available: false },
+      handbook: { url: 'category-handbook.html?type=cdl-c',  label: 'คู่มือผู้ขับขี่',   desc: 'CDL Class C, HazMat & Passenger (DL 650)',       available: true },
+      practice: { url: 'category-practice.html?type=cdl-c',  label: 'ฝึกซ้อม',          desc: 'สุ่ม 200 ข้อ ตอบแล้วเห็นเฉลยทันที',               available: true },
+      exam:     { url: 'category-exam.html?type=cdl-c',      label: 'ข้อสอบเป็นชุด',    desc: '20 ชุด ๆ ละ 10 ข้อ CDL Class C',                 available: true },
+      mock:     { url: 'category-mock-exam.html?type=cdl-c', label: 'สอบจำลอง',         desc: '46 ข้อ จับเวลา 40 นาที (≥ 83%)',                 available: true },
     },
   },
 ];
