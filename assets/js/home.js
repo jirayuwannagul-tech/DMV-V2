@@ -126,15 +126,17 @@ function initSampleExam() {
 }
 
 function initSupportModal() {
-  const openBtn = document.getElementById('support-open');
+  const openBtns = document.querySelectorAll('#support-open, [data-support-open]');
   const modal = document.getElementById('support-modal');
-  if (!openBtn || !modal) return;
+  if (!openBtns.length || !modal) return;
 
   const closeTargets = modal.querySelectorAll('[data-support-close]');
 
-  openBtn.addEventListener('click', () => {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
+  openBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      modal.classList.add('is-open');
+      modal.setAttribute('aria-hidden', 'false');
+    });
   });
 
   closeTargets.forEach((target) => {
