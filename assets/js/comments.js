@@ -558,7 +558,7 @@
     try {
       var params = new URLSearchParams(window.location.search);
       var from = params.get('from') || '';
-      if (/^[a-z0-9_-]+\.html(\?[a-z0-9=&_%-]*)?$/i.test(from) && !/^community\.html/i.test(from)) {
+      if (/^[a-z0-9_-]+(\.html)?(\?[a-z0-9=&_%-]*)?$/i.test(from) && !/^community(\.html)?(\?|$)/i.test(from)) {
         return from;
       }
     } catch (e) {}
