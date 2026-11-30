@@ -5,8 +5,20 @@
  */
 
 const STATE_KEY = 'community:state_v1';
-const ALLOWED_TAGS = new Set(['cheer', 'passed', 'studying', 'feedback']);
+const ALLOWED_TAGS = new Set(['passed', 'failed', 'cheer', 'studying', 'feedback']);
 const MAX_COMMENTS = 200;
+
+function computeStats(comments) {
+  let passed = 0;
+  let failed = 0;
+  let cheer = 0;
+  for (const c of comments) {
+    if (c.tag === 'passed') passed++;
+    else if (c.tag === 'failed') failed++;
+    else cheer++;
+  }
+  return { total: comments.length, passed, failed, cheer };
+}
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -49,6 +61,7 @@ export async function onRequestGet(context) {
   return jsonResponse({
     ok: true,
     totalHearts: state.totalHearts,
+    stats: computeStats(state.comments),
     comments: state.comments.slice(0, 60),
   });
 }
@@ -140,6 +153,7 @@ export async function onRequestPost(context) {
     return jsonResponse({
       ok: true,
       totalHearts: state.totalHearts,
+      stats: computeStats(state.comments),
       comment: newComment,
       comments: state.comments.slice(0, 60),
     });

@@ -214,73 +214,6 @@
 
     </div>
 
-    <!-- ═══ COMMUNITY CHEER & COMMENTS ═══════════════════════════ -->
-    <section class="community-section" id="community-section" aria-labelledby="community-heading">
-      <div class="community-header">
-        <div class="community-header-text">
-          <h2 class="split-heading" id="community-heading">ส่งกำลังใจ &amp; คอมเมนต์จากผู้ใช้งาน</h2>
-          <p class="split-sub">ร่วมกดหัวใจเป็นกำลังใจให้ผู้สร้าง หรือแชร์ประสบการณ์สอบใบขับขี่แคลิฟอร์เนียให้เพื่อน ๆ ได้เลยครับ</p>
-        </div>
-
-        <div class="community-cheer-box">
-          <button type="button" class="btn-send-heart" id="btn-send-heart" aria-label="กดหัวใจส่งกำลังใจให้ผู้สร้าง">
-            <span class="heart-icon" aria-hidden="true">❤️</span>
-            <span>กดหัวใจส่งกำลังใจ</span>
-            <span class="heart-counter-pill" id="community-heart-count">0</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="community-grid">
-        <!-- Form -->
-        <form class="community-form-card" id="community-form" novalidate>
-          <div class="community-form-title">เขียนข้อความถึงผู้สร้าง / เพื่อนผู้สอบ</div>
-
-          <div class="community-field">
-            <label for="community-name">ชื่อหรือนามแฝง <span class="field-opt">(ไม่บังคับ)</span></label>
-            <input type="text" id="community-name" maxlength="32" placeholder="เช่น น้องเมย์ LA, พี่ต้น SF" autocomplete="nickname" />
-          </div>
-
-          <div class="community-field">
-            <label>หมวดข้อความ</label>
-            <div class="community-tag-grid" role="radiogroup" aria-label="เลือกหมวดข้อความ">
-              <button type="button" class="community-tag-opt is-selected" data-tag="cheer">💖 ส่งกำลังใจ</button>
-              <button type="button" class="community-tag-opt" data-tag="passed">🎉 สอบผ่านแล้ว!</button>
-              <button type="button" class="community-tag-opt" data-tag="studying">📚 กำลังเตรียมสอบ</button>
-              <button type="button" class="community-tag-opt" data-tag="feedback">💡 แนะนำติชม</button>
-            </div>
-          </div>
-
-          <div class="community-field">
-            <div class="community-label-row">
-              <label for="community-message">ข้อความคอมเมนต์</label>
-              <span class="community-char-count" id="community-char-count">0 / 280</span>
-            </div>
-            <textarea id="community-message" rows="3" maxlength="280" required
-                      placeholder="เขียนส่งกำลังใจ แชร์เทคนิคการจำข้อสอบ หรือเล่าบรรยากาศวันไปสอบจริงได้เลยครับ..."></textarea>
-          </div>
-
-          <button type="submit" class="community-submit-btn" id="community-submit-btn">
-            ❤️ ส่งคอมเมนต์และกำลังใจ
-          </button>
-          <div class="community-form-status" id="community-form-status" role="status" aria-live="polite"></div>
-        </form>
-
-        <!-- Feed -->
-        <div class="community-feed-wrap">
-          <div class="community-feed-head">
-            <span>ข้อความล่าสุดจากทางบ้าน (<strong id="community-comment-count">0</strong>)</span>
-          </div>
-          <div class="community-comments-list" id="community-comments-list" aria-live="polite">
-            <!-- injected by comments.js -->
-          </div>
-          <button type="button" class="community-load-more" id="community-load-more" style="display:none">
-            ดูคอมเมนต์เพิ่มเติม
-          </button>
-        </div>
-      </div>
-    </section>
-
     <!-- Sponsor / Ad space -->
     <div class="sponsor-slot" data-ad-slot="home-bottom" aria-label="พื้นที่โฆษณา"></div>
   </main>
@@ -363,7 +296,6 @@
   <script src="assets/js/license-data.js"></script>
   <script src="assets/js/i18n.js"></script>
   <script src="assets/js/home.js"></script>
-  <script src="assets/js/comments.js"></script>
   <script src="assets/js/ads.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "fc0050c87f024d8ab27a82caa3b9b9db"}'></script><!-- End Cloudflare Web Analytics -->
