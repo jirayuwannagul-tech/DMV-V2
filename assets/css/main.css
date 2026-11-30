@@ -3076,3 +3076,149 @@ body:not(.canva-theme) {
 .cbar-send-btn {
   background: linear-gradient(135deg, #0066ff 0%, #0047d6 100%);
 }
+
+
+/* ============================================================
+   MONETIZATION: PASS DONATION BOX, SPONSOR INQUIRY & ADSENSE
+   ============================================================ */
+.pass-donation-box {
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 55%, #ecfdf5 100%);
+  border: 1.5px solid #fcd34d;
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  flex-wrap: wrap;
+}
+.pass-donation-info {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.pass-donation-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+.pass-donation-text {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 0;
+}
+.pass-donation-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.btn-donate-zelle,
+.btn-donate-stripe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+}
+.btn-donate-zelle {
+  background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+}
+.btn-donate-zelle:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.btn-donate-stripe {
+  background: linear-gradient(135deg, #0057ff 0%, #0041c4 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 87, 255, 0.25);
+}
+.btn-donate-stripe:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.btn-donate-stripe.is-pending,
+.btn-donate-stripe:disabled {
+  background: #e2e8f0;
+  color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+  border: 1px dashed #94a3b8;
+}
+.support-modal-stripe-wrap {
+  margin: 4px 0 12px;
+}
+.support-modal-stripe-wrap:empty {
+  display: none;
+}
+.btn-donate-stripe--modal {
+  width: 100%;
+}
+
+/* Sponsor Inquiry Card Variant */
+.sponsor-card--inquiry {
+  background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #1d4ed8 100%);
+  border: 1.5px solid rgba(250, 204, 21, 0.55);
+}
+.sponsor-media--icon {
+  width: 72px;
+  height: 72px;
+  aspect-ratio: 1 / 1;
+  border-radius: 16px;
+  background: rgba(250, 204, 21, 0.16);
+  border: 1px solid rgba(250, 204, 21, 0.45);
+  font-size: 2rem;
+}
+.sponsor-contact {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #fde68a;
+  margin-top: 2px;
+}
+
+/* Google AdSense Container (hidden when empty / unconfigured) */
+.adsense-slot {
+  width: 100%;
+  max-width: 1120px;
+  margin: 14px auto 22px;
+  text-align: center;
+}
+.adsense-slot:empty {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .sponsor-media--icon {
+    width: 56px;
+    height: 56px;
+    aspect-ratio: 1 / 1;
+    font-size: 1.6rem;
+  }
+  .pass-donation-box {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px;
+  }
+  .pass-donation-actions {
+    width: 100%;
+  }
+  .btn-donate-zelle,
+  .btn-donate-stripe {
+    flex: 1 1 auto;
+  }
+}

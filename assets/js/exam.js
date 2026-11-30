@@ -298,6 +298,12 @@ function showSummary() {
   document.getElementById('summary-answered').textContent   = answered;
   document.getElementById('summary-unanswered').textContent = unanswered;
 
+  const pct = total > 0 ? Math.round((score / total) * 100) : 0;
+  const passed = pct >= 83;
+  if (window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
+    window.DMVMonetization.renderPassDonation(passed, { score, total });
+  }
+
   // build detail table
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';

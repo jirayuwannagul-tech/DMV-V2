@@ -193,6 +193,9 @@
         document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
         document.getElementById('summary-title').textContent = passed ? `ผ่านเกณฑ์! (${pct}%)` : `ยังไม่ผ่านเกณฑ์ (${pct}%)`;
         document.getElementById('summary-subtitle').textContent = `ชุดที่ ${testNum}: ถูก ${correct} จาก ${questions.length} ข้อ (เกณฑ์ผ่าน 83%)`;
+        if (window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
+          window.DMVMonetization.renderPassDonation(passed, { score: correct, total: questions.length });
+        }
         document.getElementById('btn-next-set').style.display = testNum < maxTest ? 'inline-flex' : 'none';
         document.getElementById('exam-area').style.display = 'none';
         document.getElementById('summary-area').style.display = 'block';

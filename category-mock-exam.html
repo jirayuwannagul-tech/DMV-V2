@@ -187,6 +187,9 @@
         document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
         document.getElementById('summary-title').textContent = passed ? 'สอบผ่าน!' : 'ยังไม่ผ่านเกณฑ์';
         document.getElementById('summary-subtitle').textContent = `ได้ ${correct} / ${questions.length} ข้อ (เกณฑ์ผ่าน 38 ข้อ / 83%)`;
+        if (window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
+          window.DMVMonetization.renderPassDonation(passed, { score: correct, total: questions.length });
+        }
         document.getElementById('exam-area').style.display = 'none';
         document.getElementById('summary-area').style.display = 'block';
       }

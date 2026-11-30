@@ -271,6 +271,10 @@ function showSummary() {
   document.getElementById('summary-answered').textContent    = answered;
   document.getElementById('summary-unanswered').textContent  = total - answered;
 
+  if (window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
+    window.DMVMonetization.renderPassDonation(passed, { score, total });
+  }
+
   const tbody = document.getElementById('summary-tbody');
   tbody.innerHTML = '';
   questions.forEach((rawQ, i) => {
