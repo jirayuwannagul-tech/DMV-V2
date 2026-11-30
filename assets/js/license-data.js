@@ -25,10 +25,10 @@ const LICENSE_TYPES = [
     name: 'Class M1 — มอเตอร์ไซค์',
     desc: 'รถจักรยานยนต์ทุกประเภท รวมถึง scooter ขนาดใหญ่',
     modes: {
-      handbook: { url: null,                       label: 'คู่มือผู้ขับขี่',   desc: 'California Motorcycle Handbook', available: false },
-      practice: { url: 'motorcycle.html',          label: 'ฝึกซ้อม',          desc: 'สุ่มข้อสอบมอเตอร์ไซค์ ตอบแล้วเห็นเฉลยทันที',   available: true },
-      exam:     { url: 'motorcycle-exam.html?test=1', label: 'ข้อสอบเป็นชุด', desc: 'ทำข้อสอบเป็นชุด แบบ Class M1',                   available: true },
-      mock:     { url: 'motorcycle-mock-exam.html',label: 'สอบจำลอง',         desc: 'จำลองการสอบ Class M1 แบบจับเวลา',                available: true },
+      handbook: { url: 'motorcycle-handbook.html',  label: 'คู่มือผู้ขับขี่',   desc: 'California Motorcycle Handbook + เสียง AI', available: true },
+      practice: { url: 'motorcycle.html',          label: 'ฝึกซ้อม',          desc: 'สุ่มข้อสอบ 200 ข้อ ตอบแล้วเห็นเฉลยทันที',   available: true },
+      exam:     { url: 'motorcycle-exam.html?test=1', label: 'ข้อสอบเป็นชุด', desc: '20 ชุด ๆ ละ 10 ข้อ แบบ Class M1',           available: true },
+      mock:     { url: 'motorcycle-mock-exam.html',label: 'สอบจำลอง',         desc: 'จำลองการสอบ Class M1 แบบจับเวลา',            available: true },
     },
   },
   {

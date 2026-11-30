@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คู่มือผู้ขับขี่มอเตอร์ไซค์ California — ฉบับภาษาไทย</title>
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .handbook-wrapper {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+    .handbook-hero {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px 28px 24px;
+      margin-bottom: 28px;
+    }
+    .handbook-hero h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 6px;
+    }
+    .handbook-hero p {
+      margin: 0;
+      opacity: .85;
+      font-size: .92rem;
+    }
+    .toc-box {
+      background: #f0f4ff;
+      border: 1px solid #c7d7f5;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin-bottom: 32px;
+    }
+    .toc-box h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      margin: 0 0 12px;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+    .toc-box ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .toc-box li {
+      margin-bottom: 5px;
+    }
+    .toc-box a {
+      color: #2563eb;
+      text-decoration: none;
+      font-size: .93rem;
+    }
+    .toc-box a:hover { text-decoration: underline; }
+    .hb-section {
+      margin-bottom: 44px;
+    }
+    .hb-section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-left: 4px solid #2563eb;
+      padding-left: 12px;
+      margin: 0 0 18px;
+    }
+    .hb-sub {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e40af;
+      margin: 22px 0 8px;
+    }
+    .hb-sub2 {
+      font-size: .97rem;
+      font-weight: 700;
+      color: #374151;
+      margin: 16px 0 6px;
+    }
+    .hb-section p {
+      margin: 0 0 10px;
+      line-height: 1.7;
+      color: #1f2937;
+      font-size: .94rem;
+    }
+    .hb-section ul, .hb-section ol {
+      margin: 0 0 12px;
+      padding-left: 22px;
+    }
+    .hb-section li {
+      margin-bottom: 5px;
+      line-height: 1.65;
+      color: #1f2937;
+      font-size: .94rem;
+    }
+    .note-box {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .9rem;
+      color: #713f12;
+    }
+    .note-box strong { color: #92400e; }
+    .important-box {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: .9rem;
+      color: #7f1d1d;
+    }
+    .speed-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: .9rem;
+    }
+    .speed-table th {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .speed-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .speed-table tr:nth-child(even) td { background: #f9fafb; }
+    .curb-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: .9rem;
+    }
+    .curb-table th {
+      background: #374151;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .curb-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .curb-white td:first-child { background: #fff; border: 1px solid #ccc; font-weight: 700; }
+    .curb-green td:first-child { background: #16a34a; color: #fff; font-weight: 700; }
+    .curb-yellow td:first-child { background: #eab308; color: #000; font-weight: 700; }
+    .curb-red td:first-child { background: #dc2626; color: #fff; font-weight: 700; }
+    .curb-blue td:first-child { background: #2563eb; color: #fff; font-weight: 700; }
+    .bac-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px;
+      font-size: .9rem;
+    }
+    .bac-table th {
+      background: #1e3a5f;
+      color: #fff;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    .bac-table td {
+      padding: 8px 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 32px 0;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #2563eb;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .9rem;
+      margin-bottom: 20px;
+    }
+    .back-btn:hover { background: #1d4ed8; }
+
+    /* ── TTS control bar (Neural AI Audio) ───────────────────── */
+    .tts-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .tts-bar-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: .78rem;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 3px 10px;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .tts-speed-group {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .tts-speed-btn {
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 4px 9px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #475569;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .tts-speed-btn:hover { background: #e2e8f0; }
+    .tts-speed-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+    .tts-divider {
+      width: 1px;
+      height: 24px;
+      background: #e2e8f0;
+    }
+    .tts-controls-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .tts-all-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e3a5f;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .tts-all-btn:hover { background: #2563eb; }
+    .tts-all-btn.reading { background: #2563eb; }
+    .tts-all-btn.reading:hover { background: #1d4ed8; }
+    .tts-stop-btn {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background .15s;
+      white-space: nowrap;
+    }
+    .tts-stop-btn:hover { background: #fecaca; }
+    .tts-stop-btn.visible { display: inline-flex; }
+    .tts-status {
+      font-size: .8rem;
+      color: #334155;
+      font-weight: 500;
+      flex: 1;
+      min-width: 160px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .hb-speak-btn {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 0.82rem;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      color: #334155;
+      opacity: 0.8;
+      transition: all .15s;
+      font-family: inherit;
+    }
+    .hb-speak-btn:hover {
+      opacity: 1;
+      background: #eff6ff;
+      border-color: #93c5fd;
+    }
+    .hb-speak-btn.is-playing {
+      opacity: 1;
+      background: #dbeafe;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+    .is-speaking-heading {
+      background: linear-gradient(90deg, rgba(219, 234, 254, 0.65) 0%, rgba(219, 234, 254, 0) 100%);
+      border-radius: 6px;
+      transition: background .25s;
+    }
+
+    @media (max-width: 600px) {
+      .handbook-wrapper { padding: 16px 14px 48px; }
+      .handbook-hero { padding: 20px; }
+      .tts-bar { gap: 8px; padding: 9px 11px; }
+      .tts-divider { display: none; }
+      .tts-status { flex-basis: 100%; font-size: .76rem; }
+      .tts-status:empty { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+  <header class="site-header" role="banner">
+    <div class="logo-seal" aria-hidden="true">
+      <span>CA<br>DMV</span>
+    </div>
+    <div class="header-text">
+      <span class="header-title">Department of Motor Vehicles</span>
+      <span class="header-sub">California Motorcycle Handbook (DL 600M) — ภาษาไทย</span>
+    </div>
+    <a class="header-home-btn" href="motorcycle.html" aria-label="กลับหน้าหมวดมอเตอร์ไซค์">
+      ← หมวดมอเตอร์ไซค์
+    </a>
+  </header>
+
+  <main class="handbook-wrapper" role="main">
+
+    <div class="handbook-hero">
+      <h1>คู่มือผู้ขับขี่มอเตอร์ไซค์ California</h1>
+      <p>สรุปเนื้อหาสำคัญ 8 บทจาก California Motorcycle Handbook (DL 600M) พร้อมเสียงบรรยาย AI</p>
+    </div>
+
+    <div class="tts-toolbar" role="region" aria-label="ตัวเล่นเสียงบรรยายคู่มือ">
+      <button type="button" class="tts-all-btn" id="tts-all-btn">🔊 อ่านทั้งหมด</button>
+      <button type="button" class="tts-stop-btn" id="tts-stop-btn" hidden>⏹ หยุด</button>
+      <label class="tts-speed-label" for="tts-speed">ความเร็ว:</label>
+      <select class="tts-speed-select" id="tts-speed">
+        <option value="0.75">0.75×</option>
+        <option value="1" selected>1×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.5">1.5×</option>
+        <option value="2">2×</option>
+      </select>
+      <span class="tts-status" id="tts-status">พร้อมอ่านเสียงพากย์ AI ภาษาไทย</span>
+    </div>
+
+    
+  <!-- ── สารบัญ ── -->
+  <div class="toc-box">
+    <h2>สารบัญ — California Motorcycle Handbook (DL 600M)</h2>
+    <ol>
+      <li><a href="#ch1">บทที่ 1 — การเตรียมความพร้อมและใบขับขี่มอเตอร์ไซค์ (Class M1/M2)</a></li>
+      <li><a href="#ch2">บทที่ 2 — อุปกรณ์ป้องกันและการตรวจเช็กสภาพรถ (T-CLOCS)</a></li>
+      <li><a href="#ch3">บทที่ 3 — การควบคุมรถ การเบรก และการเข้าโค้ง</a></li>
+      <li><a href="#ch4">บทที่ 4 — ตำแหน่งเลน การมองเห็น และกลยุทธ์ SEE</a></li>
+      <li><a href="#ch5">บทที่ 5 — ระยะห่าง การแซง Lane Splitting และการขี่เป็นกลุ่ม</a></li>
+      <li><a href="#ch6">บทที่ 6 — พื้นผิวถนนอันตราย สภาพอากาศ และเหตุฉุกเฉิน</a></li>
+      <li><a href="#ch7">บทที่ 7 — การรับผู้ซ้อนท้าย สัมภาระ และรถสามล้อ</a></li>
+      <li><a href="#ch8">บทที่ 8 — กฎหมายจราจร แอลกอฮอล์ และการจอดรถมอเตอร์ไซค์</a></li>
+    </ol>
+  </div>
+
+  <!-- ══ บทที่ 1 ══ -->
+  <section class="hb-section" id="ch1">
+    <h2 class="hb-section-title">บทที่ 1 — การเตรียมความพร้อมและใบขับขี่มอเตอร์ไซค์</h2>
+    <p>การขับขี่รถจักรยานยนต์ในรัฐแคลิฟอร์เนียต้องใช้ทักษะ การทรงตัว และการสังเกตการณ์มากกว่าการขับรถยนต์ ผู้ขับขี่จึงต้องมีความเข้าใจกฎจราจรและคุณสมบัติของใบขับขี่อย่างถูกต้อง</p>
+
+    <h3 class="hb-sub">ประเภทใบขับขี่ Class M1 และ Class M2</h3>
+    <ul>
+      <li><strong>Class M1:</strong> ขับขี่รถจักรยานยนต์ได้ทุกประเภท ทั้งรถ 2 ล้อ และรถในกลุ่ม Class M2</li>
+      <li><strong>Class M2:</strong> ขับขี่ได้เฉพาะรถจักรยานติดเครื่องยนต์ (Motorized bicycle), Moped, และสกู๊ตเตอร์ความเร็วต่ำ</li>
+      <li><strong>ผู้ถือ Motorcycle Learner's Permit:</strong> ห้ามขับขี่บนฟรีเวย์ ห้ามขับขี่เวลากลางคืน และห้ามมีผู้ซ้อนท้ายโดยเด็ดขาด</li>
+    </ul>
+
+    <h3 class="hb-sub">หลักสูตรฝึกอบรม CMSP และผู้สมัครอายุต่ำกว่า 21 ปี</h3>
+    <p>ผู้สมัครที่มีอายุต่ำกว่า 21 ปีทุกคนต้องเรียนจบหลักสูตร California Motorcyclist Safety Program (CMSP) และถือ Permit อย่างน้อย 6 เดือนก่อนสอบรับใบขับขี่ ส่วนผู้ใหญ่ที่ผ่านหลักสูตร CMSP จะได้รับใบรับรอง DL 389 เพื่อยกเว้นการสอบทักษะขับขี่ภาคสนามที่ DMV</p>
+  </section>
+
+  <!-- ══ บทที่ 2 ══ -->
+  <section class="hb-section" id="ch2">
+    <h2 class="hb-section-title">บทที่ 2 — อุปกรณ์ป้องกันและการตรวจเช็กสภาพรถ</h2>
+
+    <h3 class="hb-sub">หมวกนิรภัยมาตรฐาน U.S. DOT และอุปกรณ์ป้องกัน</h3>
+    <ul>
+      <li><strong>หมวกนิรภัย:</strong> กฎหมายแคลิฟอร์เนียบังคับให้ผู้ขับขี่และผู้ซ้อนท้ายทุกคนสวมหมวกนิรภัยที่ได้มาตรฐาน U.S. DOT โดยหมวกแบบเต็มใบ (Full-face) ป้องกันศีรษะ ใบหน้า และคางได้ดีที่สุด</li>
+      <li><strong>การป้องกันดวงตา:</strong> ใช้ชิลด์หน้าหรือแว่นกันลมที่ทนแรงกระแทก ไม่เป็นรอย และไม่ใช้ชิลด์สีเข้มในเวลากลางคืน</li>
+      <li><strong>ชุดและรองเท้า:</strong> สวมเสื้อแจ็กเก็ต กางเกงขายาว ถุงมือหนัง และรองเท้าบูทหุ้มข้อพื้นกันลื่นส้นเตี้ย สีเสื้อผ้าที่สว่างหรือมีแถบสะท้อนแสงช่วยให้รถคันอื่นมองเห็นได้ง่ายขึ้น</li>
+    </ul>
+
+    <h3 class="hb-sub">การตรวจเช็กสภาพรถก่อนขี่ (T-CLOCS)</h3>
+    <ul>
+      <li><strong>T (Tires &amp; Wheels):</strong> ตรวจลมยางขณะยางเย็น ดอกยางไม่สึกถึงสะพานยาง และไม่มีรอยแตกบวม</li>
+      <li><strong>C (Controls):</strong> ตรวจสายคันเร่งให้หมุนลื่นและดีดกลับสนิท ตรวจก้านคลัตช์ ก้านเบรก และความสูงแฮนด์ (ไม่เกิน 6 นิ้วเหนือไหล่)</li>
+      <li><strong>L (Lights &amp; Electrics):</strong> ตรวจไฟหน้า ไฟท้าย ไฟเบรกทั้งมือและเท้า ไฟเลี้ยว และแตร</li>
+      <li><strong>O (Oil &amp; Fluids):</strong> ตรวจระดับน้ำมันเครื่อง น้ำมันเบรก และรอยรั่วซึม</li>
+      <li><strong>C (Chassis) &amp; S (Stands):</strong> ตรวจความตึงโซ่ขับเคลื่อน โช้คอัพ และสปริงขาตั้งข้างให้พับเก็บได้สนิท</li>
+    </ul>
+  </section>
+
+  <!-- ══ บทที่ 3 ══ -->
+  <section class="hb-section" id="ch3">
+    <h2 class="hb-section-title">บทที่ 3 — การควบคุมรถ การเบรก และการเข้าโค้ง</h2>
+
+    <h3 class="hb-sub">การใช้เบรกหน้าและเบรกหลังอย่างถูกต้อง</h3>
+    <p>เบรกหน้าให้พลังในการหยุดรถสูงถึงประมาณ 70 เปอร์เซ็นต์ วิธีเบรกที่ดีที่สุดคือใช้ทั้งเบรกหน้าและเบรกหลังพร้อมกันอย่างนุ่มนวลและต่อเนื่อง หลีกเลี่ยงการกระชากเบรกหน้ากะทันหันเพราะอาจทำให้ล้อหน้าล็อก หากล้อหน้าล็อกให้รีบปล่อยเบรกหน้าทันทีแล้วบีบใหม่</p>
+
+    <h3 class="hb-sub">เทคนิคการเข้าโค้ง (Slow, Look, Press, Roll)</h3>
+    <ul>
+      <li><strong>Slow:</strong> ชะลอความเร็วก่อนเข้าโค้ง และลดเกียร์ลงให้สัมพันธ์กับความเร็ว</li>
+      <li><strong>Look:</strong> มองผ่านโค้งไปยังทางออกโค้ง หลีกเลี่ยงอาการจ้องติดสิ่งกีดขวาง (Target fixation)</li>
+      <li><strong>Press (Countersteering):</strong> กดแฮนด์ด้านที่จะเลี้ยวไปข้างหน้าเบาๆ เช่น อยากเลี้ยวขวาให้กดแฮนด์ขวา เพื่อเอียงรถเข้าโค้ง</li>
+      <li><strong>Roll:</strong> เปิดคันเร่งเบาๆ ต่อเนื่องเพื่อรักษาสมดุลของรถตลอดโค้ง</li>
+    </ul>
+    <p>หากจำเป็นต้องเบรกฉุกเฉินในโค้ง ให้ตั้งรถให้ตรงก่อนแล้วจึงเบรกเต็มที่</p>
+  </section>
+
+  <!-- ══ บทที่ 4 ══ -->
+  <section class="hb-section" id="ch4">
+    <h2 class="hb-section-title">บทที่ 4 — ตำแหน่งเลน การมองเห็น และกลยุทธ์ SEE</h2>
+
+    <h3 class="hb-sub">ตำแหน่ง 3 ช่องในเลนและกลยุทธ์ SEE</h3>
+    <p>เลนจราจร 1 เลนแบ่งออกเป็น 3 ตำแหน่ง คือ ซ้าย กลาง และขวา ผู้ขับขี่ควรเลือกตำแหน่งที่มองเห็นทางข้างหน้าได้ไกล 10 ถึง 15 วินาที และให้รถคันอื่นเห็นท่านชัดที่สุด โดยใช้กลยุทธ์ SEE คือ Search (มองหาอันตราย), Evaluate (ประเมินความเสี่ยง), และ Execute (ปรับความเร็วหรือตำแหน่งเลน)</p>
+
+    <h3 class="hb-sub">การระวังทางแยกและจุดอับสายตา</h3>
+    <ul>
+      <li>ทางแยกเป็นจุดที่เกิดอุบัติเหตุบ่อยที่สุด โดยเฉพาะรถยนต์เลี้ยวซ้ายตัดหน้า ควรวางนิ้วและเท้าเตรียมไว้ที่เบรกเสมอ</li>
+      <li>เปิดไฟหน้าตลอดเวลาในเวลากลางวัน และกดปิดไฟเลี้ยวเองทุกครั้งหลังเลี้ยวหรือเปลี่ยนเลนเสร็จ</li>
+      <li>ก่อนเปลี่ยนเลนทุกครั้ง ต้องเปิดไฟเลี้ยว ตรวจกระจก และหันศีรษะมองข้ามไหล่ (Head check) เพื่อเช็กจุดอับสายตา</li>
+      <li>หลีกเลี่ยงการขี่ในจุดอับสายตา (No-Zone) ของรถบรรทุกขนาดใหญ่</li>
+    </ul>
+  </section>
+
+  <!-- ══ บทที่ 5 ══ -->
+  <section class="hb-section" id="ch5">
+    <h2 class="hb-section-title">บทที่ 5 — ระยะห่าง การแซง Lane Splitting และการขี่เป็นกลุ่ม</h2>
+
+    <h3 class="hb-sub">ระยะห่างปลอดภัยและ Lane Splitting</h3>
+    <p>ในสภาพถนนปกติให้เว้นระยะห่างจากรถคันหน้าอย่างน้อย 2 วินาที และเพิ่มเป็น 3 ถึง 4 วินาทีเมื่อถนนเปียกหรือถูกขับจี้ท้าย ในรัฐแคลิฟอร์เนียการขี่แทรกระหว่างเลน (Lane splitting) ถูกกฎหมายหากทำอย่างปลอดภัย ไม่ขับเร็วต่างจากกระแสจราจรมากเกินไป หลีกเลี่ยงการแทรกข้างรถบรรทุกใหญ่ และห้ามขับบนไหล่ทาง</p>
+
+    <h3 class="hb-sub">การขี่เป็นกลุ่ม (Group Riding)</h3>
+    <ul>
+      <li>แบ่งกลุ่มย่อยไม่เกิน 4 ถึง 5 คัน เพื่อไม่ให้กีดขวางจราจร</li>
+      <li>บนถนนทางตรงให้ขี่แบบสลับฟันปลา (Staggered formation) เว้นระยะ 1 วินาทีแนวทแยง และ 2 วินาทีในแถวเดียวกัน</li>
+      <li>เมื่อเข้าทางโค้งหรือทางขึ้นลงฟรีเวย์ ให้เปลี่ยนเป็นขบวนเรียงเดี่ยว (Single-file)</li>
+    </ul>
+  </section>
+
+  <!-- ══ บทที่ 6 ══ -->
+  <section class="hb-section" id="ch6">
+    <h2 class="hb-section-title">บทที่ 6 — พื้นผิวถนนอันตราย สภาพอากาศ และเหตุฉุกเฉิน</h2>
+
+    <h3 class="hb-sub">ถนนลื่น รางรถไฟ และสิ่งกีดขวาง</h3>
+    <ul>
+      <li>ช่วงไม่กี่นาทีแรกที่ฝนเริ่มตกเป็นช่วงที่ถนนลื่นที่สุดเพราะคราบน้ำมันลอยตัว ให้ขี่ตามร่องล้อของรถยนต์และหลีกเลี่ยงเส้นทาสีกับฝาท่อโลหะ</li>
+      <li>การข้ามรางรถไฟหรือขอบต่างระดับ ควรตัดข้ามในมุมตั้งฉากหรือมุมชัน 45 ถึง 90 องศา</li>
+      <li>เมื่อเจอถนนร่องขูด (Grooved pavement) หรือตะแกรงเหล็ก อย่าเกร็งแฮนด์ ให้ประคองความเร็วคงที่</li>
+      <li>หากต้องข้ามสิ่งกีดขวางที่หลบไม่พ้น ให้ตั้งรถตรง ยกตัวจากเบาะ และเปิดคันเร่งเบาๆ ก่อนล้อหน้าสัมผัส</li>
+    </ul>
+
+    <h3 class="hb-sub">การรับมือเหตุฉุกเฉิน</h3>
+    <ul>
+      <li><strong>ยางหน้าระเบิด:</strong> จับแฮนด์ให้มั่น ปิดคันเร่ง ห้ามใช้เบรกหน้า ให้ค่อยๆ ใช้เบรกหลังชะลอเข้าข้างทาง</li>
+      <li><strong>ยางหลังระเบิด:</strong> จับแฮนด์ให้มั่น ปิดคันเร่ง ห้ามใช้เบรกหลัง ให้ใช้เบรกหน้าอย่างนุ่มนวล</li>
+      <li><strong>คันเร่งค้างหรือเครื่องยนต์ดับติดขัด:</strong> รีบกำคลัตช์ทันที กดสวิตช์ดับเครื่องฉุกเฉิน (Kill switch) แล้วประคองรถเข้าข้างทาง</li>
+      <li><strong>อาการรถส่าย (Wobble):</strong> จับแฮนด์ให้มั่นแต่อย่าฝืนสู้ ค่อยๆ ปิดคันเร่ง ถ่ายน้ำหนักไปด้านหน้า และอย่าเบรกแรง</li>
+    </ul>
+  </section>
+
+  <!-- ══ บทที่ 7 ══ -->
+  <section class="hb-section" id="ch7">
+    <h2 class="hb-section-title">บทที่ 7 — การรับผู้ซ้อนท้าย สัมภาระ และรถสามล้อ</h2>
+
+    <h3 class="hb-sub">ข้อกำหนดสำหรับผู้ซ้อนท้ายและสัมภาระ</h3>
+    <p>การรับผู้ซ้อนท้ายต้องมีเบาะนั่งผู้ซ้อนและที่พักเท้าเฉพาะ ผู้ซ้อนต้องสวมหมวก DOT วางเท้าถึงที่พักเท้า นั่งชิดผู้ขับขี่ และเอียงตัวตามผู้ขับขี่ในโค้งเสมอ ส่วนสัมภาระต้องวางให้ต่ำและใกล้จุดศูนย์ถ่วงของรถ มัดให้แน่นสมดุลทั้งสองข้าง และเผื่อระยะเบรกให้มากขึ้น</p>
+
+    <h3 class="hb-sub">รถจักรยานยนต์ 3 ล้อและรถพ่วงข้าง</h3>
+    <p>รถ 3 ล้อหรือรถติดพ่วงข้างไม่สามารถเอียงตัวเข้าโค้งเหมือนรถ 2 ล้อได้ ผู้ขับขี่ต้องใช้การหักแฮนด์ควบคุมทิศทางโดยตรงและลดความเร็วลงมากก่อนเข้าโค้งเพื่อป้องกันรถพลิกคว่ำ</p>
+  </section>
+
+  <!-- ══ บทที่ 8 ══ -->
+  <section class="hb-section" id="ch8">
+    <h2 class="hb-section-title">บทที่ 8 — กฎหมายจราจร แอลกอฮอล์ และการจอดรถมอเตอร์ไซค์</h2>
+
+    <h3 class="hb-sub">แอลกอฮอล์ กฎหมายสำคัญ และการใช้ไฟ</h3>
+    <ul>
+      <li>ผู้ใหญ่อายุ 21 ปีขึ้นไป ห้ามมีระดับแอลกอฮอล์ในเลือด (BAC) ตั้งแต่ 0.08 เปอร์เซ็นต์ขึ้นไป ส่วนผู้มีอายุต่ำกว่า 21 ปี ห้ามมีตั้งแต่ 0.01 เปอร์เซ็นต์ขึ้นไป</li>
+      <li>เวลากลางคืนต้องลดเป็นไฟต่ำเมื่อมีรถสวนมาในระยะ 500 ฟุต และเมื่อขับตามหลังในระยะ 300 ฟุต</li>
+      <li>รถจักรยานยนต์สามารถใช้เลน HOV หรือ Carpool ได้แม้มีผู้ขับขี่เพียงคนเดียว</li>
+      <li>เมื่อจอดริมขอบทาง ให้จอดทำมุม 45 ถึง 90 องศาโดยเอาล้อหลังชิดขอบถนน เข้าเกียร์ 1 ไว้ และวางแผ่นรองขาตั้งหากพื้นนิ่มหรือร้อนจัด</li>
+    </ul>
+  </section>
+
+
+    <div class="sponsor-slot" data-ad-slot="handbook-bottom" aria-label="พื้นที่โฆษณา"></div>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    California DMV Motorcycle Test Practice — ภาษาไทย &nbsp;|&nbsp; อ้างอิงจาก California Motorcycle Handbook (DL 600M)
+  </footer>
+
+  <script>
+(function () {
+  let initialized   = false;
+  let allHeadings   = [];
+  let headingBtns   = [];
+  let currentBtn    = null;
+  let activeHeading = null;
+  let ttsRate       = 1.0;
+  let queue         = [];
+  let isPlaying     = false;
+  let isPaused      = false;
+  let readAllMode   = false;
+  let generation    = 0;
+  let timerId       = null;
+
+  const audio       = new Audio();
+  audio.preload     = 'auto';
+  let preloadNext   = null;
+
+  const allBtn      = document.getElementById('tts-all-btn');
+  const stopBtn     = document.getElementById('tts-stop-btn');
+  const statusEl    = document.getElementById('tts-status');
+
+  const NOVELTY_VOICES = new Set([
+    'Albert', 'Bad News', 'Bahh', 'Bells', 'Boing', 'Bubbles', 'Cellos',
+    'Fred', 'Good News', 'Jester', 'Junior', 'Kathy', 'Organ', 'Princess',
+    'Ralph', 'Superstar', 'Trinoids', 'Whisper', 'Wobble', 'Zarvox'
+  ]);
+
+  function audioUrl(idx) {
+    return 'assets/audio/motorcycle-handbook/b' + String(idx).padStart(3, '0') + '.mp3';
+  }
+
+  function applyPlaybackRate(el) {
+    if (!el) return;
+    el.preservesPitch = true;
+    el.mozPreservesPitch = true;
+    el.webkitPreservesPitch = true;
+    el.playbackRate = ttsRate;
+  }
+
+  function getHeadingText(heading) {
+    let t = '';
+    heading.childNodes.forEach(n => {
+      if (n.nodeType === Node.TEXT_NODE) t += n.textContent;
+    });
+    return t.replace(/\s+/g, ' ').trim();
+  }
+
+  function setStatus(text) {
+    if (statusEl) statusEl.textContent = text;
+  }
+
+  function highlightHeading(heading, shouldScroll) {
+    if (activeHeading && activeHeading !== heading) {
+      activeHeading.classList.remove('is-speaking-heading');
+    }
+    activeHeading = heading || null;
+    if (activeHeading) {
+      activeHeading.classList.add('is-speaking-heading');
+      if (shouldScroll) {
+        const rect = activeHeading.getBoundingClientRect();
+        if (rect.top < 70 || rect.bottom > window.innerHeight - 60) {
+          activeHeading.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+  }
+
+  function getRangeForHeading(startIdx) {
+    const startEl  = allHeadings[startIdx];
+    const cls      = startEl.className || '';
+    const isMain   = cls.includes('hb-section-title');
+    const isSub    = cls.includes('hb-sub') && !cls.includes('hb-sub2');
+    const startSec = startEl.closest('.hb-section');
+
+    if (!isMain && !isSub) return [startIdx];
+
+    const indices = [startIdx];
+    for (let i = startIdx + 1; i < allHeadings.length; i++) {
+      const h = allHeadings[i];
+      if (h.closest('.hb-section') !== startSec) break;
+      const hc = h.className || '';
+      if (hc.includes('hb-section-title')) break;
+      if (isSub && hc.includes('hb-sub') && !hc.includes('hb-sub2')) break;
+      indices.push(i);
+    }
+    return indices;
+  }
+
+  /* ── Clean Web Speech fallback (only if MP3 is unreachable) ── */
+  function getSmartFallbackVoice(lang) {
+    if (!window.speechSynthesis) return null;
+    const voices = window.speechSynthesis.getVoices().filter(v => !NOVELTY_VOICES.has(v.name));
+    if (lang === 'th-TH') {
+      return voices.find(v => v.lang.startsWith('th') && /Premium|Enhanced|Natural|Google|Narisa/i.test(v.name)) ||
+             voices.find(v => v.lang.startsWith('th')) ||
+             null;
+    }
+    return voices.find(v => v.lang === 'en-US' && /Premium|Enhanced|Natural|Google|Samantha|Ava/i.test(v.name)) ||
+           voices.find(v => v.lang === 'en-US') ||
+           voices.find(v => v.lang.startsWith('en')) ||
+           null;
+  }
+
+  function extractBlockPlainText(idx) {
+    const h = allHeadings[idx];
+    const parts = [getHeadingText(h)];
+    let el = h.nextElementSibling;
+    while (el) {
+      const ec = el.className || '';
+      if (el.tagName === 'HR' || ec.includes('hb-section-title') || ec.includes('hb-sub')) break;
+      const clone = el.cloneNode(true);
+      clone.querySelectorAll('button').forEach(b => b.remove());
+      const txt = (clone.textContent || '').replace(/\s+/g, ' ').trim();
+      if (txt) parts.push(txt);
+      el = el.nextElementSibling;
+    }
+    return parts.join('. ');
+  }
+
+  function fallbackSpeakBlock(idx, myGen, onDone) {
+    if (!window.speechSynthesis) { onDone(); return; }
+    const text = extractBlockPlainText(idx);
+    const utt = new SpeechSynthesisUtterance(text);
+    window.__dmvActiveUtterance = utt;
+    const thVoice = getSmartFallbackVoice('th-TH');
+    if (thVoice) utt.voice = thVoice;
+    utt.lang = 'th-TH';
+    utt.rate = ttsRate;
+    utt.onend = () => { if (generation === myGen) onDone(); };
+    utt.onerror = () => { if (generation === myGen) onDone(); };
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(utt);
+  }
+
+  /* ── Stop & UI sync ───────────────────────────────────────── */
+  function updateToolbarUI() {
+    if (!allBtn || !stopBtn) return;
+    if (isPlaying && !isPaused) {
+      allBtn.textContent = '⏸ พักเสียง';
+      allBtn.classList.add('reading');
+      stopBtn.classList.add('visible');
+    } else if (isPlaying && isPaused) {
+      allBtn.textContent = '▶️ เล่นต่อ';
+      allBtn.classList.add('reading');
+      stopBtn.classList.add('visible');
+    } else {
+      allBtn.textContent = '🔊 อ่านทั้งหมด';
+      allBtn.classList.remove('reading');
+      stopBtn.classList.remove('visible');
+    }
+  }
+
+  function stopAll() {
+    generation++;
+    if (timerId) { clearTimeout(timerId); timerId = null; }
+    queue       = [];
+    isPlaying   = false;
+    isPaused    = false;
+    readAllMode = false;
+
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+
+    if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+    if (currentBtn) {
+      currentBtn.textContent = '🔊';
+      currentBtn.title = 'อ่านออกเสียง AI';
+      currentBtn.classList.remove('is-playing');
+      currentBtn = null;
+    }
+    highlightHeading(null, false);
+    updateToolbarUI();
+    setStatus('');
+  }
+
+  function togglePauseResume() {
+    if (!isPlaying) return;
+    if (!isPaused) {
+      isPaused = true;
+      audio.pause();
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        window.speechSynthesis.pause();
+      }
+      if (statusEl && statusEl.textContent) {
+        setStatus(statusEl.textContent.replace(/^กำลังอ่าน:/, 'พักเสียง:'));
+      }
+    } else {
+      isPaused = false;
+      applyPlaybackRate(audio);
+      if (audio.src) {
+        audio.play().catch(() => {});
+      } else if (window.speechSynthesis && window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      if (statusEl && statusEl.textContent) {
+        setStatus(statusEl.textContent.replace(/^พักเสียง:/, 'กำลังอ่าน:'));
+      }
+    }
+    updateToolbarUI();
+  }
+
+  /* ── Queue player ─────────────────────────────────────────── */
+  function playQueue(indices, triggerBtn, autoScroll) {
+    stopAll();
+    if (!indices || !indices.length) return;
+
+    const myGen = generation;
+    queue       = indices.slice();
+    isPlaying   = true;
+    isPaused    = false;
+
+    if (triggerBtn) {
+      currentBtn = triggerBtn;
+      currentBtn.textContent = '⏹';
+      currentBtn.title = 'หยุดอ่าน';
+      currentBtn.classList.add('is-playing');
+    }
+    updateToolbarUI();
+
+    function playNext(isFirst) {
+      if (generation !== myGen) return;
+      if (!queue.length) {
+        stopAll();
+        return;
+      }
+
+      const idx     = queue.shift();
+      const heading = allHeadings[idx];
+      const title   = getHeadingText(heading);
+
+      setStatus('กำลังอ่าน: ' + title);
+      highlightHeading(heading, autoScroll || !isFirst);
+
+      // Preload upcoming MP3 for gapless feel
+      if (queue.length > 0) {
+        preloadNext = new Audio();
+        preloadNext.preload = 'auto';
+        preloadNext.src = audioUrl(queue[0]);
+      }
+
+      audio.onended = () => {
+        if (generation !== myGen) return;
+        const nextIsMain = queue.length > 0 && allHeadings[queue[0]].className.includes('hb-section-title');
+        const pauseMs = nextIsMain ? 550 : 220;
+        timerId = setTimeout(() => playNext(false), pauseMs);
+      };
+
+      audio.onerror = () => {
+        if (generation !== myGen) return;
+        fallbackSpeakBlock(idx, myGen, () => {
+          if (generation !== myGen) return;
+          timerId = setTimeout(() => playNext(false), 250);
+        });
+      };
+
+      audio.src = audioUrl(idx);
+      applyPlaybackRate(audio);
+      const p = audio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(err => {
+          if (generation !== myGen) return;
+          if (err && err.name === 'AbortError') return;
+          fallbackSpeakBlock(idx, myGen, () => {
+            if (generation !== myGen) return;
+            timerId = setTimeout(() => playNext(false), 250);
+          });
+        });
+      }
+    }
+
+    playNext(true);
+  }
+
+  /* ── Handlers ─────────────────────────────────────────────── */
+  function onSectionBtnClick(idx, btn) {
+    if (isPlaying && currentBtn === btn) {
+      stopAll();
+      return;
+    }
+    readAllMode = false;
+    playQueue(getRangeForHeading(idx), btn, false);
+  }
+
+  function onAllBtnClick() {
+    if (isPlaying) {
+      togglePauseResume();
+      return;
+    }
+    readAllMode = true;
+    const allIndices = allHeadings.map((_, i) => i);
+    playQueue(allIndices, null, true);
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+
+    allHeadings = Array.from(document.querySelectorAll('.hb-section-title, .hb-sub, .hb-sub2'));
+
+    document.querySelectorAll('.tts-speed-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ttsRate = parseFloat(btn.dataset.rate) || 1.0;
+        document.querySelectorAll('.tts-speed-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyPlaybackRate(audio);
+      });
+    });
+
+    if (allBtn) allBtn.addEventListener('click', onAllBtnClick);
+    if (stopBtn) stopBtn.addEventListener('click', stopAll);
+
+    allHeadings.forEach((heading, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hb-speak-btn';
+      btn.textContent = '🔊';
+      btn.title = 'อ่านออกเสียง AI';
+      btn.setAttribute('aria-label', 'อ่านออกเสียงหัวข้อ ' + getHeadingText(heading));
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        onSectionBtnClick(idx, btn);
+      });
+      heading.appendChild(btn);
+      headingBtns.push(btn);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+  <script src="assets/js/ads.js"></script>
+</body>
+</html>
