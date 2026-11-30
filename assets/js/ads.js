@@ -27,16 +27,14 @@
   /* ── 2. SPONSOR CONFIG (.sponsor-slot) ──────────────────────────────── */
   var SPONSOR_CONFIG = {
     enabled: true,
-    mode: 'inquiry', // 'inquiry' (เปิดรับสปอนเซอร์) หรือ 'banner' (แสดงแบนเนอร์สปอนเซอร์จริง)
-    badge: 'เปิดรับสปอนเซอร์ · SPONSOR SPOT',
-    title: 'สนใจลงโฆษณา / สปอนเซอร์บน cadmvthai.com?',
-    description: 'เข้าถึงคนไทยในแคลิฟอร์เนียที่กำลังเตรียมสอบใบขับขี่โดยตรง เหมาะสำหรับโรงเรียนสอนขับรถ ประกันรถยนต์ ทนายความ และธุรกิจคนไทยใน CA',
-    contactEmail: 'jirayuwannagul@gmail.com',
-    ctaText: '✉️ ติดต่อลงโฆษณา',
-    url: 'mailto:jirayuwannagul@gmail.com?subject=%E0%B8%AA%E0%B8%99%E0%B9%83%E0%B8%88%E0%B8%A5%E0%B8%87%E0%B8%AA%E0%B8%9B%E0%B8%AD%E0%B8%99%E0%B9%80%E0%B8%8B%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%9A%E0%B8%99%20cadmvthai.com',
-    icon: '📢',
-    imageUrl: '',
-    imageAlt: 'พื้นที่เปิดรับสปอนเซอร์บน cadmvthai.com'
+    mode: 'banner',
+    badge: 'STATESIDE THAILAND · USA → THAILAND',
+    title: 'Stateside Secondhand Finder — ฝากหาของมือสอง & ส่งของจากอเมริกากลับไทย',
+    description: 'ตามหาเบส กีตาร์ กล้อง Sony, Nikon, Canon และของสะสมวินเทจจาก eBay & Reverb หรือสั่งซื้อเองแล้วฝากส่งกลับไทยก็ได้',
+    ctaText: 'ฝากหาของ / ดูเว็บ ↗',
+    url: 'https://statesidethailand.com/?utm_source=openbot',
+    imageUrl: 'assets/img/stateside-cover.webp',
+    imageAlt: 'Stateside Secondhand Finder — เบส กีตาร์ กล้อง และของสะสมบนโต๊ะไม้'
   };
 
   /* ── 3. GOOGLE ADSENSE CONFIG (ยังไม่ยิง request จนกว่าจะมีรหัสจริง) ── */
