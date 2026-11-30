@@ -1219,6 +1219,9 @@ a { color: inherit; text-decoration: none; }
    SPONSOR / AD SLOT
    ============================================================ */
 .sponsor-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   width: 100%;
   max-width: 1120px;
   margin: 22px auto 26px;
