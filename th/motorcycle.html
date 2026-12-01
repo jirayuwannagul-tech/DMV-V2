@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ซ้อมข้อสอบใบขับขี่มอเตอร์ไซค์แคลิฟอร์เนีย Class M1 ครบ 200 ข้อ ภาษาไทยและอังกฤษ (California Motorcycle Permit Test Thai) พร้อมเฉลยทันที">
+  <title data-i18n="moto.title">CA DMV Motorcycle Practice (M1) — ข้อสอบใบขับขี่มอเตอร์ไซค์แคลิฟอร์เนีย ภาษาไทย</title>
+  <link rel="canonical" href="https://cadmvthai.com/th/motorcycle">
+  <link rel="alternate" hreflang="en" href="https://cadmvthai.com/motorcycle">
+  <link rel="alternate" hreflang="th" href="https://cadmvthai.com/th/motorcycle">
+  <link rel="alternate" hreflang="x-default" href="https://cadmvthai.com/motorcycle">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="cadmvthai.com — CA DMV Practice Test">
+  <meta property="og:title" content="CA DMV Motorcycle Practice (M1) — ข้อสอบใบขับขี่มอเตอร์ไซค์แคลิฟอร์เนีย ภาษาไทย">
+  <meta property="og:description" content="ซ้อมข้อสอบใบขับขี่มอเตอร์ไซค์แคลิฟอร์เนีย Class M1 ครบ 200 ข้อ ภาษาไทยและอังกฤษ (California Motorcycle Permit Test Thai) พร้อมเฉลยทันที">
+  <meta property="og:url" content="https://cadmvthai.com/th/motorcycle">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+
+  <header class="site-header" role="banner">
+    <div class="logo-seal" aria-hidden="true">
+      <span>CA<br>DMV</span>
+    </div>
+    <div class="header-text">
+      <span class="header-title">Department of Motor Vehicles</span>
+      <span class="header-sub" data-i18n="header.sub">State of California — ซ้อมสอบใบขับขี่</span>
+    </div>
+  </header>
+
+  <main class="page-wrapper" role="main">
+
+    <!-- ─── EXAM AREA ──────────────────────────────────────────── -->
+    <div class="exam-container" id="exam-area">
+
+      <div class="exam-header" role="region" aria-label="Practice Info">
+        <div class="exam-header-left">
+          <span class="exam-header-label" data-i18n="moto.label">มอเตอร์ไซค์</span>
+          <span class="exam-header-title" id="exam-title">Practice</span>
+        </div>
+        <div class="exam-progress" role="status" aria-live="polite">
+          <span class="progress-label" id="progress-label">1 / 1</span>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Progress">
+            <div class="progress-fill" id="progress-fill" style="width:1%"></div>
+          </div>
+        </div>
+      </div>
+
+      <nav class="question-dots" id="question-dots" aria-label="Question numbers" role="navigation">
+      </nav>
+
+      <article class="question-card" aria-label="Question">
+        <div class="question-card-top">
+          <span id="question-num-label">Question 1 of 1</span>
+          <span id="score-label" style="font-size:.82rem;font-weight:600;color:var(--dmv-green);">Correct 0 | Wrong 0</span>
+        </div>
+        <div class="question-card-body">
+          <p class="question-text" id="question-text" role="heading" aria-level="2"></p>
+          <div class="question-media" id="question-media" aria-hidden="true"></div>
+          <div class="choices-list" id="choices-list" role="radiogroup" aria-labelledby="question-text"></div>
+          <div id="feedback-box" class="practice-feedback" style="display:none;" aria-live="assertive"></div>
+        </div>
+      </article>
+
+      <nav class="exam-nav" aria-label="Exam Navigation">
+        <a href="index.html" class="btn btn-outline" aria-label="กลับหน้าหลัก" data-i18n-attr="aria-label:nav.back">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8l6-6 6 6M4 6v7h3v-4h2v4h3V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-i18n="nav.home">หน้าแรก</span>
+        </a>
+        <button class="btn btn-primary" id="btn-next" style="display:none;" onclick="nextQuestion()">
+          <span data-i18n="btn.next">ข้อถัดไป</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3l4 5-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+        <button class="btn btn-submit" id="btn-finish" style="display:none;" onclick="showSummary()">
+          <span data-i18n="btn.finish">ดูสรุปผล</span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 8h12M9 4l5 4-5 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </button>
+      </nav>
+
+    </div>
+
+    <!-- ─── SUMMARY AREA ───────────────────────────────────────── -->
+    <div id="summary-area" style="display:none; width:100%; max-width:960px;">
+      <div class="summary-card" role="region" aria-label="Practice Summary">
+        <div class="summary-icon" aria-hidden="true">🏍️</div>
+        <h2 class="summary-title" data-i18n="moto.summary.title">สรุปผลการฝึกซ้อม — ใบขับขี่มอเตอร์ไซค์</h2>
+        <p class="summary-subtitle">
+          <span data-i18n="summary.stat.score">คะแนนที่ได้</span> <strong id="summary-score">0</strong>/<strong id="summary-total-score">0</strong>
+          &nbsp;|&nbsp;
+          <span data-i18n="summary.stat.correct">ตอบถูก</span> <strong id="summary-correct">0</strong>
+          &nbsp;/&nbsp;
+          <span data-i18n="summary.stat.wrong">ตอบผิด</span> <strong id="summary-wrong">0</strong>
+          &nbsp;/&nbsp;
+          <span data-i18n="summary.stat.skipped">ข้าม/ยังไม่ตอบ</span> <strong id="summary-skipped">0</strong>
+        </p>
+
+        <table class="summary-table" role="table" aria-label="Answer Details">
+          <thead>
+            <tr>
+              <th scope="col" style="width:48px" data-i18n="summary.th.num">ข้อ</th>
+              <th scope="col" data-i18n="summary.th.question">คำถาม</th>
+              <th scope="col" style="width:180px" data-i18n="summary.th.yours">คำตอบของคุณ</th>
+              <th scope="col" style="width:180px" data-i18n="summary.th.correct">เฉลยที่ถูกต้อง</th>
+              <th scope="col" style="width:80px" data-i18n="summary.th.result">ผล</th>
+            </tr>
+          </thead>
+          <tbody id="summary-tbody"></tbody>
+        </table>
+
+        <div class="summary-actions">
+          <button class="btn btn-outline" onclick="restartPractice()">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8a6 6 0 1 0 1.5-4M2 4v4h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-i18n="btn.restart">ฝึกซ้อมรอบใหม่</span>
+          </button>
+          <button class="btn btn-primary" onclick="window.location.href='index.html'">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 8l6-6 6 6M4 6v7h3v-4h2v4h3V6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span data-i18n="nav.back">กลับหน้าหลัก</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-inline-bar" data-community-bar="">
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+    </div>
+
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <span data-i18n="footer.text">California DMV Written Test Practice — ซ้อมสอบใบขับขี่ 6 ภาษา | ข้อมูลอ้างอิงจาก California Driver Handbook</span>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+  </footer>
+
+  <script src="/assets/js/motorcycle-data.js"></script>
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/question-i18n.js"></script>
+  <script src="/assets/js/translations/m1-en.js"></script>
+  <script src="/assets/js/motorcycle.js"></script>
+  <script src="/assets/js/comments.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fc0050c87f024d8ab27a82caa3b9b9db&quot;}"></script><!-- End Cloudflare Web Analytics -->
+
+
+</body></html>

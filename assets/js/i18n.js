@@ -323,6 +323,8 @@ const I18N = (function () {
   const localePromises = {};
 
   function readInitialLang() {
+    // Pages under /th/ are the crawlable Thai version: always start in Thai.
+    try { if (/^\/th(\/|$)/.test(location.pathname)) return 'th'; } catch (_) {}
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved && supported.includes(saved)) return saved;
@@ -347,7 +349,7 @@ const I18N = (function () {
 
     localePromises[lang] = new Promise(resolve => {
       const script = document.createElement('script');
-      script.src = 'assets/js/locales/ui-' + lang + '.js';
+      script.src = '/assets/js/locales/ui-' + lang + '.js';
       script.async = true;
       script.onload = () => { loadedLocales[lang] = true; resolve(); };
       script.onerror = () => resolve();

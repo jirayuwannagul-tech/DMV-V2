@@ -57,7 +57,7 @@ window.ensureQuestionTranslations = function (namespace, lang) {
 
   _qLoadPromises[key] = new Promise(function (resolve) {
     var script = document.createElement('script');
-    script.src = 'assets/js/translations/' + fileBase + '-' + lang + '.js';
+    script.src = '/assets/js/translations/' + fileBase + '-' + lang + '.js';
     script.async = true;
     script.onload = function () { resolve(); };
     script.onerror = function () { resolve(); };

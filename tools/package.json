@@ -1,0 +1,6 @@
+{
+  "name": "dmv-tools",
+  "private": true,
+  "scripts": { "build-th": "node build-th.js" },
+  "dependencies": { "cheerio": "^1.0.0" }
+}

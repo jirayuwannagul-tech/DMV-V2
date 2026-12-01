@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="อ่านรีวิวผลสอบ แชร์ประสบการณ์สอบใบขับขี่แคลิฟอร์เนีย (CA DMV) และส่งกำลังใจให้เพื่อนคนไทยที่กำลังเตรียมสอบ">
+  <title data-i18n="community.title">CA DMV Exam Reviews &amp; Community — รีวิวผลสอบใบขับขี่แคลิฟอร์เนีย</title>
+  <link rel="canonical" href="https://cadmvthai.com/th/community">
+  <link rel="alternate" hreflang="en" href="https://cadmvthai.com/community">
+  <link rel="alternate" hreflang="th" href="https://cadmvthai.com/th/community">
+  <link rel="alternate" hreflang="x-default" href="https://cadmvthai.com/community">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="cadmvthai.com — CA DMV Practice Test">
+  <meta property="og:title" content="CA DMV Exam Reviews &amp; Community — รีวิวผลสอบใบขับขี่แคลิฟอร์เนีย">
+  <meta property="og:description" content="อ่านรีวิวผลสอบ แชร์ประสบการณ์สอบใบขับขี่แคลิฟอร์เนีย (CA DMV) และส่งกำลังใจให้เพื่อนคนไทยที่กำลังเตรียมสอบ">
+  <meta property="og:url" content="https://cadmvthai.com/th/community">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script async="" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7182598237675011" crossorigin="anonymous" data-dmv-adsense="1"></script>
+</head>
+<body class="canva-theme">
+
+  <!-- ═══ HEADER ═══════════════════════════════════════════════ -->
+  <header class="site-header site-header-light" role="banner">
+    <a class="header-brand" href="index.html">
+      <div class="logo-seal" aria-hidden="true">
+        <span>CA<br>DMV</span>
+      </div>
+      <div class="header-text">
+        <span class="header-title" data-i18n="header.title">ข้อสอบใบขับขี่ California DMV</span>
+        <span class="header-sub-link">cadmvthai.com</span>
+      </div>
+    </a>
+
+    <nav class="header-nav" aria-label="เมนูหลัก" data-i18n-attr="aria-label:nav.main">
+      <a href="index.html" class="nav-link" data-i18n="nav.home">หน้าแรก</a>
+      <a href="license.html?type=c" class="nav-link" data-i18n="nav.classc">ข้อสอบ Class C</a>
+      <a href="mock-exam.html" class="nav-link" data-i18n="nav.mock">Mock Exam</a>
+      <button type="button" class="nav-link nav-link-btn nav-link-support" id="support-open" data-support-open="" data-i18n="home.support.chip">สนับสนุนผู้พัฒนา</button>
+    </nav>
+  </header>
+
+  <main class="main-content canva-main" role="main">
+    <div class="community-back-wrap">
+      <a href="license.html?type=c" id="community-back-link" class="community-back-link" data-community-back="">
+        ← Back to Previous Page
+      </a>
+    </div>
+
+    <!-- ═══ COMMUNITY PAGE: COMPACT SINGLE-LINE BAR + READABLE FEED ═══ -->
+    <section class="community-page-section" id="community-section" aria-labelledby="community-heading">
+      <div class="community-compact-header">
+        <h1 class="community-page-title" id="community-heading" data-i18n="community.heading">แชร์ผลสอบ &amp; ส่งกำลังใจให้ผู้สร้าง</h1>
+        <button type="button" class="btn-send-heart" id="btn-send-heart" aria-label="Send a heart">
+          <span class="heart-icon" aria-hidden="true">❤️</span>
+          <span data-i18n="community.send.heart">กดส่งกำลังใจ</span>
+          <span class="heart-counter-pill" id="community-heart-count">0</span>
+        </button>
+      </div>
+
+      <!-- Single-line compact composer: category + comment only -->
+      <form class="cbar-form cbar-form-page" id="community-form" novalidate="">
+        <select class="cbar-tag-select" id="community-tag-select" aria-label="Category">
+          <option value="passed">✅ Passed</option>
+          <option value="failed">💪 Not Passed</option>
+          <option value="cheer">💖 Cheer</option>
+          <option value="studying">📚 Studying</option>
+          <option value="feedback">💡 Feedback</option>
+        </select>
+        <input type="text" class="cbar-input" id="community-message" maxlength="280" required="" placeholder="Share your exam result or a quick tip..." aria-label="Comment message">
+        <button type="submit" class="cbar-send-btn" id="community-submit-btn">Post</button>
+      </form>
+      <div class="community-form-status" id="community-form-status" role="status" aria-live="polite"></div>
+
+      <!-- Full-width readable feed -->
+      <div class="community-feed-wrap">
+        <div class="community-feed-head">
+          <span><span data-community-all-label="">All Posts</span> (<strong id="community-comment-count">0</strong>)</span>
+          <div class="community-filter-bar" role="tablist" aria-label="Filter by result">
+            <button type="button" class="community-filter-tab is-active" data-filter="all"><span data-i18n="community.filter.all">ทั้งหมด</span> (<span class="community-filter-count" data-filter-count="all">0</span>)</button>
+            <button type="button" class="community-filter-tab" data-filter="passed">✅ <span data-i18n="community.filter.passed">สอบผ่าน</span> (<span class="community-filter-count" data-filter-count="passed">0</span>)</button>
+            <button type="button" class="community-filter-tab" data-filter="failed">💪 <span data-i18n="community.filter.failed">ยังไม่ผ่าน</span> (<span class="community-filter-count" data-filter-count="failed">0</span>)</button>
+            <button type="button" class="community-filter-tab" data-filter="cheer">💖 <span data-i18n="community.filter.cheer">กำลังใจ/อื่น ๆ</span> (<span class="community-filter-count" data-filter-count="cheer">0</span>)</button>
+          </div>
+        </div>
+
+        <div class="community-comments-list" id="community-comments-list" aria-live="polite"></div>
+
+        <button type="button" class="community-load-more" id="community-load-more" style="display:none" data-i18n="community.load.more">ดูคอมเมนต์เพิ่มเติม</button>
+      </div>
+    </section>
+
+    <!-- Sponsor / Ad space -->
+    <div class="sponsor-slot" data-ad-slot="home-bottom" aria-label="พื้นที่โฆษณา" data-i18n-attr="aria-label:ad.label"></div>
+  </main>
+
+  <!-- ═══ SUPPORT MODAL ═════════════════════════════════════════ -->
+  <div class="support-modal" id="support-modal" aria-hidden="true">
+    <div class="support-backdrop" data-support-close=""></div>
+    <section class="support-dialog" role="dialog" aria-modal="true" aria-labelledby="support-title">
+      <button class="support-close" type="button" data-support-close="" data-i18n-attr="aria-label:home.support.close" aria-label="ปิดหน้าต่างสนับสนุน">×</button>
+      <h2 id="support-title" data-i18n="home.support.modal.title">สนับสนุนผู้พัฒนา</h2>
+      <p data-i18n="home.support.modal.text">เว็บไซต์นี้จัดทำขึ้นเพื่อช่วยผู้สอบใบขับขี่ฟรี 100% หากมีประโยชน์ สามารถสนับสนุนค่าเว็บไซต์ได้ตามสมัครใจครับ</p>
+      <img src="/assets/img/support-zelle-qr.jpg" alt="Zelle QR — Jirayu Wannagul" class="support-qr">
+      <p class="support-note" data-i18n="home.support.modal.note">ไม่ใช่เว็บไซต์ทางการของ California DMV และไม่มีการบังคับชำระเงินเพื่อใช้งาน</p>
+    </section>
+  </div>
+
+  <footer class="site-footer-canva" role="contentinfo">
+    <div class="footer-canva-inner">
+      <div class="footer-brand">
+        <div class="logo-seal logo-seal-sm" aria-hidden="true"><span>CA<br>DMV</span></div>
+        <div>
+          <div class="footer-brand-title" data-i18n="header.title">ข้อสอบใบขับขี่ California DMV</div>
+          <div class="footer-brand-sub">cadmvthai.com</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="index.html" data-i18n="nav.home">หน้าแรก</a>
+        <a href="license.html?type=c" data-i18n="nav.classc">ข้อสอบ Class C</a>
+        <a href="mock-exam.html" data-i18n="nav.mock">Mock Exam</a>
+        <a href="handbook.html" data-i18n="nav.handbook">คู่มือผู้ขับขี่</a>
+        <a href="about.html">About</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="contact.html">Contact</a>
+        <button type="button" class="footer-link-btn" data-support-open="" data-i18n="home.support.chip">สนับสนุนผู้พัฒนา</button>
+      </div>
+      <div class="footer-copy" data-i18n="footer.text">California DMV Written Test Practice — ซ้อมสอบใบขับขี่ 6 ภาษา | ข้อมูลอ้างอิงจาก California Driver Handbook</div>
+    </div>
+  </footer>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/home.js"></script>
+  <script src="/assets/js/comments.js"></script>
+  <script src="/assets/js/ads.js"></script>
+  <!-- Cloudflare Web Analytics -->
+  <script defer="" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;fc0050c87f024d8ab27a82caa3b9b9db&quot;}"></script>
+
+
+</body></html>

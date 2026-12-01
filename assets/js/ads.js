@@ -16,7 +16,7 @@
   /* ── 1. DONATION CONFIG ─────────────────────────────────────────────── */
   var DONATION_CONFIG = {
     enabled: true,
-    zelleQrUrl: 'assets/img/support-zelle-qr.jpg',
+    zelleQrUrl: '/assets/img/support-zelle-qr.jpg',
     zelleAccountName: 'Jirayu Wannagul',
     stripePaymentLinkUrl: 'https://donate.stripe.com/6oUaEQaIW5Yhc4RfMc04800',
     passHeadingKey: 'ads.pass.heading',
@@ -34,7 +34,7 @@
     descriptionKey: 'ads.sponsor1.desc',
     ctaKey: 'ads.sponsor1.cta',
     url: 'https://statesidethailand.com/?utm_source=openbot',
-    imageUrl: 'assets/img/stateside-cover.webp',
+    imageUrl: '/assets/img/stateside-cover.webp',
     imageAlt: 'Stateside Secondhand Finder'
   };
 

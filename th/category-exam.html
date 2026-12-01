@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ทำชุดข้อสอบใบขับขี่แคลิฟอร์เนียหมวด CDL, M2 และรถพ่วง/RV แบ่ง 20 ชุด พร้อมเฉลยภาษาไทยและอังกฤษ">
+  <title>CA DMV CDL &amp; M2 Test Sets — ชุดข้อสอบใบขับขี่แคลิฟอร์เนีย หมวด CDL / M2 ภาษาไทย</title>
+  <link rel="canonical" href="https://cadmvthai.com/th/category-exam">
+  <link rel="alternate" hreflang="en" href="https://cadmvthai.com/category-exam">
+  <link rel="alternate" hreflang="th" href="https://cadmvthai.com/th/category-exam">
+  <link rel="alternate" hreflang="x-default" href="https://cadmvthai.com/category-exam">
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="cadmvthai.com — CA DMV Practice Test">
+  <meta property="og:title" content="CA DMV CDL &amp; M2 Test Sets — ชุดข้อสอบใบขับขี่แคลิฟอร์เนีย หมวด CDL / M2 ภาษาไทย">
+  <meta property="og:description" content="ทำชุดข้อสอบใบขับขี่แคลิฟอร์เนียหมวด CDL, M2 และรถพ่วง/RV แบ่ง 20 ชุด พร้อมเฉลยภาษาไทยและอังกฤษ">
+  <meta property="og:url" content="https://cadmvthai.com/th/category-exam">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="/assets/css/main.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="logo-seal" aria-hidden="true"><span>CA<br>DMV</span></div>
+    <div class="header-text">
+      <span class="header-title">Department of Motor Vehicles</span>
+      <span class="header-sub" id="header-sub">State of California — Practice Test Sets</span>
+    </div>
+  </header>
+
+  <main class="page-wrapper" role="main">
+    <div class="exam-container" id="exam-area">
+      <div class="exam-header">
+        <div class="exam-header-left">
+          <span class="exam-header-label" id="cat-label">Test Sets</span>
+          <span class="exam-header-title" id="exam-title">Set 1</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <select id="test-select" aria-label="Select test set" style="padding:6px 10px;border-radius:8px;border:1px solid #cbd5e1;font-family:inherit;font-weight:600;"></select>
+          <span class="progress-label" id="progress-label">1 / 10</span>
+        </div>
+      </div>
+
+      <div class="progress-track" style="width:100%;margin-bottom:14px;">
+        <div class="progress-fill" id="progress-fill" style="width:10%"></div>
+      </div>
+
+      <nav class="question-dots" id="question-dots" aria-label="Question numbers"></nav>
+
+      <article class="question-card" aria-label="Question">
+        <div class="question-card-top">
+          <span id="question-num-label">Question 1 of 10</span>
+        </div>
+        <div class="question-card-body">
+          <p class="question-text" id="question-text" role="heading" aria-level="2"></p>
+          <div class="choices-list" id="choices-list" role="radiogroup"></div>
+        </div>
+      </article>
+
+      <nav class="exam-nav" aria-label="Exam Navigation">
+        <a id="back-link" href="index.html" class="btn btn-outline">← Back to Category</a>
+        <button class="btn btn-outline" id="btn-prev">← Previous</button>
+        <button class="btn btn-primary" id="btn-next">Next →</button>
+        <button class="btn btn-submit" id="btn-submit" style="display:none;">Submit Exam</button>
+      </nav>
+    </div>
+
+    <div id="summary-area" style="display:none; width:100%; max-width:960px;">
+      <div class="summary-card">
+        <div class="summary-icon" id="summary-icon">🎉</div>
+        <h2 class="summary-title" id="summary-title">Exam Summary</h2>
+        <p class="summary-subtitle" id="summary-subtitle"></p>
+        <div style="overflow-x:auto;margin:16px 0;">
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th data-i18n="summary.th.num">ข้อ</th>
+                <th data-i18n="summary.th.question">คำถาม</th>
+                <th data-i18n="summary.th.yours">คำตอบของคุณ</th>
+                <th data-i18n="summary.th.correct">เฉลยที่ถูกต้อง</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-retry">Retake This Set</button>
+          <button class="btn btn-outline" id="btn-next-set">Next Set →</button>
+          <a id="summary-back-link" href="index.html" class="btn btn-outline">Back to Category</a>
+        </div>
+      </div>
+      <div class="sponsor-slot" data-ad-slot="exam-summary" aria-label="พื้นที่โฆษณา" data-i18n-attr="aria-label:ad.label"></div>
+    </div>
+
+    <div class="community-inline-bar" data-community-bar="">
+      <a href="community.html" class="cbar-fallback-link" data-i18n="cbar.fallback">💬 พิมพ์แชร์ผลสอบ / ส่งกำลังใจ และอ่านคอมเมนต์ทั้งหมด →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <span data-i18n="footer.text">California DMV Written Test Practice — ซ้อมสอบใบขับขี่ 6 ภาษา | ข้อมูลอ้างอิงจาก California Driver Handbook</span>
+    <span class="footer-sep" aria-hidden="true">|</span>
+    <a href="community.html" class="footer-community-link" data-i18n="footer.community">❤️ รีวิวผลสอบ &amp; ส่งกำลังใจผู้สร้าง</a>
+  </footer>
+
+  <script src="/assets/js/i18n.js"></script>
+  <script src="/assets/js/question-i18n.js"></script>
+  <script src="/assets/js/license-data.js"></script>
+  <script src="/assets/js/category-runner.js"></script>
+  <script src="/assets/js/comments.js"></script>
+  <script src="/assets/js/ads.js"></script>
+  <script>
+    (async function () {
+      const typeId = DMVCategory.getType();
+      const meta = DMVCategory.getLicenseMeta(typeId);
+      const params = new URLSearchParams(window.location.search);
+      let testNum = parseInt(params.get('test'), 10) || 1;
+
+      document.getElementById('back-link').href = `license.html?type=${typeId}`;
+      document.getElementById('summary-back-link').href = `license.html?type=${typeId}`;
+
+      let bank = [];
+      let maxTest = 20;
+      let questions = [];
+      let currentIndex = 0;
+      let answers = {};
+      let inSummary = false;
+
+      const sel = document.getElementById('test-select');
+
+      function getLetters() {
+        return I18N.isThai() ? ['ก', 'ข', 'ค', 'ง'] : ['A', 'B', 'C', 'D'];
+      }
+
+      function populateSetSelect() {
+        sel.innerHTML = '';
+        for (let t = 1; t <= maxTest; t++) {
+          const opt = document.createElement('option');
+          opt.value = t;
+          opt.textContent = I18N.tf('dyn.set_n', { n: t });
+          if (t === testNum) opt.selected = true;
+          sel.appendChild(opt);
+        }
+      }
+
+      function updateChrome() {
+        const loc = getLicenseLocalized(meta);
+        document.getElementById('cat-label').textContent = `${I18N.t('exam.label')} — ${meta.code}`;
+        document.getElementById('header-sub').textContent = `${loc.name} — ${I18N.t('exam.label')}`;
+        document.getElementById('exam-title').textContent = I18N.tf('dyn.set_n', { n: testNum });
+        document.title = `DMV ${meta.code} — ${I18N.tf('dyn.set_n', { n: testNum })}`;
+        sel.setAttribute('aria-label', I18N.t('exam.label'));
+        document.getElementById('back-link').textContent = I18N.t('nav.back.category');
+        document.getElementById('btn-prev').textContent = `← ${I18N.t('btn.prev')}`;
+        document.getElementById('btn-next').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('btn-submit').textContent = I18N.t('btn.submit');
+        document.getElementById('btn-retry').textContent = I18N.t('btn.retake');
+        document.getElementById('btn-next-set').textContent = `${I18N.t('btn.next')} →`;
+        document.getElementById('summary-back-link').textContent = I18N.t('nav.back.category');
+        populateSetSelect();
+      }
+
+      if (window.registerActiveQuestionNamespace) window.registerActiveQuestionNamespace(typeId);
+      updateChrome();
+
+      await Promise.all([
+        DMVCategory.loadScript(`assets/js/banks/${typeId}-data.js`),
+        window.ensureQuestionTranslations
+          ? window.ensureQuestionTranslations(typeId, I18N.getLanguage())
+          : DMVCategory.loadScript(`assets/js/translations/${typeId}-en.js`).catch(() => {}),
+      ]);
+
+      bank = (window.DMV_CATEGORY_BANK || {})[typeId] || [];
+      maxTest = bank.length ? Math.max(...bank.map(q => q.test)) : 1;
+      if (testNum < 1 || testNum > maxTest) testNum = 1;
+      sel.addEventListener('change', () => loadSet(parseInt(sel.value, 10)));
+
+      function loadSet(num) {
+        testNum = num;
+        inSummary = false;
+        questions = bank.filter(q => q.test === num);
+        answers = {};
+        currentIndex = 0;
+        updateChrome();
+        document.getElementById('summary-area').style.display = 'none';
+        document.getElementById('exam-area').style.display = 'block';
+
+        const dots = document.getElementById('question-dots');
+        dots.innerHTML = '';
+        questions.forEach((_, i) => {
+          const b = document.createElement('button');
+          b.className = 'q-dot';
+          b.textContent = i + 1;
+          b.addEventListener('click', () => render(i));
+          dots.appendChild(b);
+        });
+        render(0);
+      }
+
+      function render(idx) {
+        if (!questions.length) return;
+        currentIndex = idx;
+        const rawQ = questions[idx];
+        const q = translateQuestion(rawQ, I18N.getLanguage(), typeId);
+        const total = questions.length;
+        const letters = getLetters();
+
+        document.getElementById('progress-fill').style.width = Math.round(((idx + 1) / total) * 100) + '%';
+        document.getElementById('progress-label').textContent = `${idx + 1} / ${total}`;
+        document.getElementById('question-num-label').textContent = I18N.tf('dyn.q_of', { cur: idx + 1, total });
+        document.getElementById('question-text').textContent = q.question;
+
+        const list = document.getElementById('choices-list');
+        list.innerHTML = '';
+        q.choices.forEach((text, ci) => {
+          const btn = document.createElement('button');
+          btn.className = 'choice-btn' + (answers[q.id] === ci ? ' is-selected' : '');
+          btn.innerHTML = `<span class="choice-letter">${letters[ci] || (ci + 1)}</span><span class="choice-text"></span>`;
+          btn.querySelector('.choice-text').textContent = text;
+          btn.addEventListener('click', () => {
+            answers[q.id] = ci;
+            render(idx);
+          });
+          list.appendChild(btn);
+        });
+
+        document.getElementById('btn-prev').disabled = idx === 0;
+        document.getElementById('btn-next').style.display = idx < total - 1 ? 'inline-flex' : 'none';
+        document.getElementById('btn-submit').style.display = idx === total - 1 ? 'inline-flex' : 'none';
+
+        const dots = document.getElementById('question-dots').children;
+        for (let i = 0; i < dots.length; i++) {
+          dots[i].classList.toggle('is-current', i === idx);
+          dots[i].classList.toggle('is-answered', answers[questions[i].id] !== undefined);
+        }
+      }
+
+      function renderSummary(triggerDonation) {
+        inSummary = true;
+        let correct = 0;
+        const tbody = document.getElementById('summary-tbody');
+        tbody.innerHTML = '';
+        const lang = I18N.getLanguage();
+        questions.forEach((rawQ, i) => {
+          const q = translateQuestion(rawQ, lang, typeId);
+          const chosen = answers[q.id];
+          const ok = chosen === q.answer;
+          if (ok) correct++;
+          const tr = document.createElement('tr');
+          const tdNum = document.createElement('td');
+          tdNum.textContent = i + 1;
+          const tdQ = document.createElement('td');
+          tdQ.textContent = q.question;
+          const tdAns = document.createElement('td');
+          tdAns.style.color = ok ? 'var(--dmv-green)' : 'var(--dmv-red)';
+          tdAns.textContent = chosen !== undefined ? q.choices[chosen] : I18N.t('dyn.unanswered');
+          const tdCorrect = document.createElement('td');
+          tdCorrect.textContent = q.answerText;
+          tr.append(tdNum, tdQ, tdAns, tdCorrect);
+          tbody.appendChild(tr);
+        });
+        const pct = Math.round((correct / questions.length) * 100);
+        const passScore = Math.ceil(questions.length * 0.83);
+        const passed = pct >= 83;
+        document.getElementById('summary-icon').textContent = passed ? '🎉' : '📚';
+        document.getElementById('summary-title').textContent = `${passed ? I18N.t('dyn.pass') : I18N.t('dyn.fail')} (${pct}%)`;
+        document.getElementById('summary-subtitle').textContent = `${I18N.tf('dyn.set_n', { n: testNum })}: ${I18N.tf('dyn.result_note', { score: correct, total: questions.length, pct, pass: passScore })}`;
+        if (triggerDonation && window.DMVMonetization && typeof window.DMVMonetization.renderPassDonation === 'function') {
+          window.DMVMonetization.renderPassDonation(passed, { score: correct, total: questions.length });
+        }
+        document.getElementById('btn-next-set').style.display = testNum < maxTest ? 'inline-flex' : 'none';
+        document.getElementById('exam-area').style.display = 'none';
+        document.getElementById('summary-area').style.display = 'block';
+      }
+
+      document.getElementById('btn-prev').addEventListener('click', () => { if (currentIndex > 0) render(currentIndex - 1); });
+      document.getElementById('btn-next').addEventListener('click', () => { if (currentIndex < questions.length - 1) render(currentIndex + 1); });
+      document.getElementById('btn-submit').addEventListener('click', () => renderSummary(true));
+      document.getElementById('btn-retry').addEventListener('click', () => loadSet(testNum));
+      document.getElementById('btn-next-set').addEventListener('click', () => { if (testNum < maxTest) loadSet(testNum + 1); });
+
+      document.addEventListener('dmv:languagechange', () => {
+        updateChrome();
+        if (inSummary) renderSummary(false);
+        else render(currentIndex);
+      });
+
+      loadSet(testNum);
+    })();
+  </script>
+
+
+</body></html>

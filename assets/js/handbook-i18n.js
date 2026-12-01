@@ -60,7 +60,7 @@
 
     loadPromises[key] = new Promise(function (resolve) {
       var s = document.createElement('script');
-      s.src = 'assets/js/handbooks/' + hbId + '-' + lang + '.js';
+      s.src = '/assets/js/handbooks/' + hbId + '-' + lang + '.js';
       s.async = true;
       s.onload = function () {
         resolve((window.DMV_HANDBOOK_I18N[hbId] && window.DMV_HANDBOOK_I18N[hbId][lang]) || null);
